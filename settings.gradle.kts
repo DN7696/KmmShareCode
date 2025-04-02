@@ -32,3 +32,4 @@ includeBuild("plugins")
 
 include(":composeApp")
 include(":feature:auth:presentation")
+include(":core:nativelib")

@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.feature.auth.presentation)
+            implementation(projects.core.nativelib)
 
             // Limitation: Hiện tại cái này chưa đưa vào plugin được
             // Dòng viết ở đây nó = depend + generate Res behind the scene
