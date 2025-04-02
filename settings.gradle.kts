@@ -31,5 +31,11 @@ dependencyResolutionManagement {
 includeBuild("plugins")
 
 include(":composeApp")
-include(":feature:auth:presentation")
 include(":core:nativelib")
+include(":core:data")
+include(":core:domain")
+include(":core:network")
+
+include(":feature:auth:presentation")
+include(":feature:auth:domain")
+include(":feature:auth:data")

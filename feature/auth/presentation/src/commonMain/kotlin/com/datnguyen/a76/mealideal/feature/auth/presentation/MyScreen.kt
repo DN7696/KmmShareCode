@@ -8,32 +8,32 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import io.ktor.client.HttpClient
+import com.datnguyen.a76.mealideal.core.domain.result.AppResult
+import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.LoginSuspendUseCase
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.launch
 
 @Composable
-fun MyScreen() {
+fun MyScreen(loginSuspendUseCase: LoginSuspendUseCase) {
     val scope = rememberCoroutineScope()
     var text by remember { mutableStateOf("Loading") }
-//    LaunchedEffect(true) {
-//        scope.launch {
-//            text = try {
-//                MyScreenApi().greeting()
-//            } catch (e: Exception) {
-//                e.message ?: "error"
-//            }
-//        }
-//    }
+    LaunchedEffect(true) {
+        scope.launch {
+            text = try {
+                MyScreenApi(loginSuspendUseCase).greeting()
+            } catch (e: Exception) {
+                e.message ?: "error"
+            }
+        }
+    }
     Text(text)
 }
 
-class MyScreenApi {
-    private val client = HttpClient()
+class MyScreenApi(val loginSuspendUseCase: LoginSuspendUseCase) {
+
 
     suspend fun greeting(): String {
-        val response = client.get("https://ktor.io/docs/")
-        return response.bodyAsText()
+        return (loginSuspendUseCase.invoke() as? AppResult.TypeSuccess<String>)?.data ?: "sdfsdg"
     }
 }

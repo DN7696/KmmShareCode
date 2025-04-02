@@ -87,12 +87,15 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 dependencies {
 
                     implementation(libs.findLibrary("ktor-client-core").get())
+                    implementation(libs.findLibrary("ktor-client-auth").get())
+                    implementation(libs.findLibrary("ktor-client-logging-jvm").get())
                     implementation(libs.findLibrary("ktor-client-content-negotiation").get())
                     implementation(libs.findLibrary("ktor-serialization-kotlinx-json").get())
                     implementation(libs.findLibrary("kotlinx-coroutines-core").get())
+                    implementation(libs.findLibrary("kotlinx-datetime").get())
 
                     implementation(libs.findLibrary("koin-core").get())
-                    implementation(libs.findLibrary("koin-compose-multiplatform").get())
+                    implementation(libs.findLibrary("koin-composeVM-multiplatform").get())
 
                     implementation(libs.findLibrary("delight-runtime").get())
                 }
@@ -128,21 +131,5 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 }
             }
         }
-    }
-
-    /**
-     * Input: project ':feature:auth:presentation'
-     * Output expected: FeatureAuthPresentation
-     */
-    private fun formatProjectPathToPascalCase(input: String): String {
-        val regex = Regex("project\\s*'(:[\\w:-]+)'")
-        val matchResult = regex.find(input)
-
-        val path = matchResult?.groups?.get(1)?.value ?: return ""
-
-        return path
-            .split(":")
-            .filter { it.isNotBlank() }
-            .joinToString("") { it.replaceFirstChar { c -> c.uppercaseChar() } }
     }
 }

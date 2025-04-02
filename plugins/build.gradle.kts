@@ -36,10 +36,10 @@ gradlePlugin {
             id = "com.datnguyen.a76.mealideal.plugins.shared.data"
             implementationClass = "com.datnguyen.a76.mealideal.plugins.SharedDataLayerPlugin"
         }
-//        create("domainPlugin") {
-//            id = "com.datnguyen.a76.mealideal.plugins.domain"
-//            implementationClass = "com.datnguyen.a76.mealideal.plugins.DomainLayerPlugin"
-//        }
+        create("sharedDomainPlugin") {
+            id = "com.datnguyen.a76.mealideal.plugins.shared.domain"
+            implementationClass = "com.datnguyen.a76.mealideal.plugins.SharedDomainLayerPlugin"
+        }
 //        create("demandModulePlugin") {
 //            id = "com.datnguyen.a76.mealideal.plugins.demand.module"
 //            implementationClass = "com.datnguyen.a76.mealideal.plugins.DemandModulePlugin"

@@ -13,6 +13,9 @@ kotlin {
             // implementation(libs.findLibrary("compose-components-resources").get())
             // THIẾU PHẦN GENERATE CODE -> chưa làm đc
             implementation(compose.components.resources)
+
+            implementation(projects.feature.auth.domain)
+            implementation(projects.feature.auth.data)
         }
     }
 }

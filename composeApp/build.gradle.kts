@@ -5,9 +5,6 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.feature.auth.presentation)
-            implementation(projects.core.nativelib)
-
             // Limitation: Hiện tại cái này chưa đưa vào plugin được
             // Dòng viết ở đây nó = depend + generate Res behind the scene
             // import mealideal.composeapp.generated.resources.Res
@@ -16,6 +13,15 @@ kotlin {
             // implementation(libs.findLibrary("compose-components-resources").get())
             // THIẾU PHẦN GENERATE CODE -> chưa làm đc
             implementation(compose.components.resources)
+
+            implementation(projects.core.nativelib)
+            implementation(projects.core.data)
+            implementation(projects.core.domain)
+            implementation(projects.core.network)
+
+            implementation(projects.feature.auth.presentation)
+            implementation(projects.feature.auth.data)
+            implementation(projects.feature.auth.domain)
         }
     }
 }

@@ -98,6 +98,7 @@ class AppLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("koin-core").get())
                     implementation(libs.findLibrary("koin-compose-multiplatform").get())
+                    implementation(libs.findLibrary("koin-composeVM-multiplatform").get())
                 }
             }
         }
@@ -128,21 +129,5 @@ class AppLayerPlugin : Plugin<Project> {
                 }
             }
         }
-    }
-
-    /**
-     * Input: project ':feature:auth:presentation'
-     * Output expected: FeatureAuthPresentation
-     */
-    private fun formatProjectPathToPascalCase(input: String): String {
-        val regex = Regex("project\\s*'(:[\\w:-]+)'")
-        val matchResult = regex.find(input)
-
-        val path = matchResult?.groups?.get(1)?.value ?: return ""
-
-        return path
-            .split(":")
-            .filter { it.isNotBlank() }
-            .joinToString("") { it.replaceFirstChar { c -> c.uppercaseChar() } }
     }
 }
