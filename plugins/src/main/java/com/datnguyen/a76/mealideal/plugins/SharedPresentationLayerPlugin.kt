@@ -72,7 +72,7 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
             iosTarget.binaries?.framework {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
-                baseName = formatProjectPathToPascalCase(project.displayName)
+                baseName = "shared"
             }
         }
     }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <!-- Common -->
+    <string name="app_name">Ứng dụng của tôi</string>
+    <string name="welcome_message">Chào mừng đến với ứng dụng!</string>
+    <string name="new_mes">Đây là mes mới</string>
+
+    <!-- Auth -->
+    <string name="login_button">Đăng nhập</string>
+    <string name="signup_button">Đăng ký</string>
+    <string name="email_hint">Nhập email của bạn</string>
+    <string name="password_hint">Nhập mật khẩu của bạn</string>
+
+    <!-- Error Messages -->
+    <string name="error_invalid_email">Email không hợp lệ</string>
+    <string name="error_invalid_password">Mật khẩu phải có ít nhất 6 ký tự</string>
+
+    <!-- With Parameters -->
+    <string name="hello_user">Xin chào, %s!</string>
+    <string name="items_count">Bạn có %d mục</string>
+</resources>

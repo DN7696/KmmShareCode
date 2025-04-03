@@ -1,5 +1,7 @@
 plugins {
     id("com.datnguyen.a76.mealideal.plugins.application")
+    // Do not delete this moko, need enable in root here and :resources
+    alias(libs.plugins.moko)
 }
 
 kotlin {

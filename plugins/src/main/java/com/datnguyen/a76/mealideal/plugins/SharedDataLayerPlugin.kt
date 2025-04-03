@@ -54,6 +54,8 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
+                export("dev.icerock.moko:resources:0.24.5")
+                export("dev.icerock.moko:resources-compose:0.24.5")
             }
         }
     }

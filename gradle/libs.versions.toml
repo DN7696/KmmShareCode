@@ -22,7 +22,7 @@ kotlinStdlib = "2.1.10"
 runner = "1.6.2"
 core = "1.6.1"
 material3 = "1.3.1"
-composeForKmm="1.8.0-beta01"
+composeForKmm = "1.8.0-beta01"
 
 feature-delivery-ktx-version = "2.1.0"
 coil = "2.4.0"
@@ -36,6 +36,7 @@ koin = "4.0.0"
 dateTimeVersion = "0.6.0"
 sqlDelight = "2.0.1"
 decompose = "3.1.0"
+moko-resources = "0.24.5"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -60,7 +61,7 @@ androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-toolin
 # But for KMM that jetbrains does is: org.jetbrains.compose.runtime:runtime
 androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
-androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref="material3" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeForKmm" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeForKmm" }
 compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "composeForKmm" }
@@ -112,6 +113,11 @@ delight-native-driver = { module = "app.cash.sqldelight:native-driver", version.
 delight-runtime = { module = "app.cash.sqldelight:runtime", version.ref = "sqlDelight" }
 delight-android-driver = { module = "app.cash.sqldelight:android-driver", version.ref = "sqlDelight" }
 
+# moko - res
+moko-resources = { group = "dev.icerock.moko", name = "resources", version.ref = "moko-resources" }
+moko-resources-compose = { group = "dev.icerock.moko", name = "resources-compose", version.ref = "moko-resources" }
+moko-resources-generator = { group = "dev.icerock.moko", name = "resources-generator", version.ref = "moko-resources" }
+
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidLibrary = { id = "com.android.library", version.ref = "agp" }
@@ -122,3 +128,4 @@ androidKotlinMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.lib
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlinxSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 sqldelight = { id = "app.cash.sqldelight", version.ref = "sqlDelight" }
+moko = { id = "dev.icerock.mobile.multiplatform-resources", version.ref = "moko-resources" }

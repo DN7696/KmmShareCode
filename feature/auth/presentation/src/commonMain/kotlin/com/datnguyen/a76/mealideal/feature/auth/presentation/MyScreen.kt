@@ -1,16 +1,16 @@
 package com.datnguyen.a76.mealideal.feature.auth.presentation
 
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
+import com.datnguyen.a76.mealideal.core.presentation.extensions.appStringResource
+import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -26,8 +26,13 @@ fun MyScreen(viewModel: MyViewModel = koinViewModel()) {
                 color = MaterialTheme.colors.error
             )
         }
+
         state.data != null -> {
-            Text(text = "Data: ${state.data}")
+            Column {
+                Text(text = "Data: ${state.data}")
+                Text(text = appStringResource(SharedRes.strings.new_mes))
+                Text(text = appStringResource(SharedRes.strings.hello_user, "dat"))
+            }
         }
     }
 }
