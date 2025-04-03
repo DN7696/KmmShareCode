@@ -5,7 +5,11 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.core.domain)
+            api(projects.core.domain)
         }
     }
+}
+
+android {
+    namespace = "com.datnguyen.a76.mealideal.feature.auth.domain"
 }

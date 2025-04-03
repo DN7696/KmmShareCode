@@ -1,39 +1,57 @@
 package com.datnguyen.a76.mealideal.feature.auth.presentation
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import com.datnguyen.a76.mealideal.core.domain.result.AppResult
-import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.LoginSuspendUseCase
-import io.ktor.client.request.get
-import io.ktor.client.statement.bodyAsText
-import kotlinx.coroutines.launch
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
+import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun MyScreen(loginSuspendUseCase: LoginSuspendUseCase) {
-    val scope = rememberCoroutineScope()
-    var text by remember { mutableStateOf("Loading") }
-    LaunchedEffect(true) {
-        scope.launch {
-            text = try {
-                MyScreenApi(loginSuspendUseCase).greeting()
-            } catch (e: Exception) {
-                e.message ?: "error"
-            }
+fun MyScreen(viewModel: MyViewModel = koinViewModel()) {
+    val state by viewModel.loginFlow.collectAsState()
+    when {
+        state.isLoading -> {
+            CircularProgressIndicator()
+        }
+        state.error != null -> {
+            Text(
+                text = getErrorMessage(state.error),
+                color = MaterialTheme.colors.error
+            )
+        }
+        state.data != null -> {
+            Text(text = "Data: ${state.data}")
         }
     }
-    Text(text)
 }
 
-class MyScreenApi(val loginSuspendUseCase: LoginSuspendUseCase) {
+fun getErrorMessage(error: ErrorEntity?): String {
+    if (error == null) return ""
+    return when (error) {
+        is ErrorEntity.NetworkError -> "Network error. Please check your connection."
+        is ErrorEntity.ServerError -> "Server error. Please try again later."
+        is ErrorEntity.AuthError -> "Authentication error. Please login again."
+        is ErrorEntity.NotFoundError -> "Resource not found."
+        is ErrorEntity.TimeoutError -> "Connection timed out. Please try again."
+        is ErrorEntity.CommonError -> {
+            when (error.errorType) {
+                ErrorType.NETWORK -> "Network issue. Please check your connection."
+                ErrorType.SERVER -> "Server issue. Please try again later."
+                ErrorType.AUTH -> "Authentication issue. Please login again."
+                ErrorType.TIMEOUT -> "Connection timed out. Please try again."
+                ErrorType.UNKNOWN -> error.message ?: "Unknown error occurred."
+                ErrorType.IO -> "IO"
+                ErrorType.NOTE_APP_NOT_RETRY -> "retry"
+            }
+        }
 
-
-    suspend fun greeting(): String {
-        return (loginSuspendUseCase.invoke() as? AppResult.TypeSuccess<String>)?.data ?: "sdfsdg"
+        is ErrorEntity.DomainSpecificError -> "sgsdg"
     }
 }

@@ -1,9 +1,9 @@
 package com.datnguyen.a76.mealideal.core.domain.result
 
 sealed class AppResult<out R> {
-    data class TypeSuccess<T>(val data: T, var successDataType: SuccessDataType = SuccessDataType.FromApi) : AppResult<T>()
-
-    data class TypeError(val errorEntity: ErrorEntity) : AppResult<Nothing>()
+    data class Success<T>(val data: T, var successDataType: SuccessDataType = SuccessDataType.FromApi) : AppResult<T>()
+    data class Error(val errorEntity: ErrorEntity) : AppResult<Nothing>()
+    class Loading<T> : AppResult<T>()
 }
 
 sealed class SuccessDataType {

@@ -5,3 +5,11 @@ plugins {
 android {
     namespace = "com.datnguyen.a76.mealideal.core.data"
 }
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation(projects.core.domain)
+        }
+    }
+}

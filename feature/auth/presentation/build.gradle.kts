@@ -16,6 +16,7 @@ kotlin {
 
             implementation(projects.feature.auth.domain)
             implementation(projects.feature.auth.data)
+            implementation(projects.core.presentation)
         }
     }
 }

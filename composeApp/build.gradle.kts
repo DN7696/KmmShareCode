@@ -15,8 +15,6 @@ kotlin {
             implementation(compose.components.resources)
 
             implementation(projects.core.nativelib)
-            implementation(projects.core.data)
-            implementation(projects.core.domain)
             implementation(projects.core.network)
 
             implementation(projects.feature.auth.presentation)

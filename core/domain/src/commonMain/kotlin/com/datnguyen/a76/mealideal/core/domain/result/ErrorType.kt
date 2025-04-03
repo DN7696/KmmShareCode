@@ -5,5 +5,7 @@ enum class ErrorType {
     TIMEOUT,
     UNKNOWN,
     IO,
-    NOTE_APP_NOT_RETRY
+    NOTE_APP_NOT_RETRY,
+    SERVER,
+    AUTH,
 }

@@ -34,6 +34,7 @@ include(":composeApp")
 include(":core:nativelib")
 include(":core:data")
 include(":core:domain")
+include(":core:presentation")
 include(":core:network")
 
 include(":feature:auth:presentation")
