@@ -17,11 +17,15 @@ kotlin {
             implementation(projects.feature.auth.domain)
             implementation(projects.feature.auth.data)
             implementation(projects.core.presentation)
+            implementation(projects.core.appdesign)
         }
     }
 }
 
 android {
     namespace = "com.datnguyen.a76.mealideal.feature.auth.presentation"
+}
+dependencies {
+    implementation(libs.androidx.ui.android)
 }
 

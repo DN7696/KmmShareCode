@@ -37,6 +37,7 @@ include(":core:domain")
 include(":core:presentation")
 include(":core:network")
 include(":core:resources")
+include(":core:appdesign")
 
 include(":feature:auth:presentation")
 include(":feature:auth:domain")

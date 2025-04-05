@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <plural name="chars_count">
+        <item quantity="zero">0 Kí tự</item>
+        <item quantity="one">%d Kí tự</item>
+        <item quantity="two">%d Kí tự</item>
+        <item quantity="other">%d Kí tự</item>
+    </plural>
+</resources>
