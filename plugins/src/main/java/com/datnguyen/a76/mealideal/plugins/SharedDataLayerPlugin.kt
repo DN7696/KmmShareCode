@@ -100,6 +100,10 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-composeVM-multiplatform").get())
 
                     implementation(libs.findLibrary("delight-runtime").get())
+
+                    implementation(libs.findLibrary("multiplatform-settings").get())
+                    implementation(libs.findLibrary("multiplatform-settings-no-arg").get())
+                    implementation(libs.findLibrary("multiplatform-settings-coroutines").get())
                 }
             }
         }

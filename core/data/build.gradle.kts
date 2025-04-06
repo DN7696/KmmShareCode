@@ -11,5 +11,8 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.domain)
         }
+        androidMain.dependencies {
+            implementation(libs.androidx.security.crypto)
+        }
     }
 }
