@@ -1,6 +1,7 @@
 package com.datnguyen.a76.mealideal
 
 import android.app.Application
+import com.datnguyen.a76.mealideal.core.data.db.DatabaseDriver
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
@@ -35,5 +36,8 @@ private val androidFlatFormDataLayerModule = module {
     }
     single<EncryptedSettingsFactory> {
         EncryptedSettingsFactory(androidContext())
+    }
+    single<DatabaseDriver> {
+        DatabaseDriver(androidContext())
     }
 }

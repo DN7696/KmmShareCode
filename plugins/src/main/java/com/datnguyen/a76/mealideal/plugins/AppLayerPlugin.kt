@@ -72,7 +72,7 @@ class AppLayerPlugin : Plugin<Project> {
 
     private fun kmmSrcSetConfig(kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
         kotlinExt.sourceSets.apply {
-            getByName("androidMain") {
+            getByName("androidMain").apply {
                 dependencies {
                     implementation(libs.findLibrary("androidx-activity-compose").get())
                     implementation(libs.findLibrary("androidx-ui-tooling-preview").get())
@@ -83,7 +83,7 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-android-compose").get())
                 }
             }
-            getByName("commonMain") {
+            getByName("commonMain").apply {
                 dependencies {
                     implementation(libs.findLibrary("compose-runtime").get())
                     implementation(libs.findLibrary("compose-foundation").get())

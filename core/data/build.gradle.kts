@@ -1,5 +1,6 @@
 plugins {
     id("com.datnguyen.a76.mealideal.plugins.shared.data")
+    alias(libs.plugins.sqldelight)
 }
 
 android {
@@ -11,8 +12,18 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.domain)
         }
-        androidMain.dependencies {
-            implementation(libs.androidx.security.crypto)
+    }
+}
+
+sqldelight {
+    databases {
+        create("AppDatabase") {
+            // CAN NOT == namespace of this module
+            packageName.set("com.datnguyen.a76.db")
+            verifyMigrations.set(true)
+            version = 2
+            schemaOutputDirectory.set(file("src/commonMain/sqldelight/databases"))
+            migrationOutputDirectory.set(file("src/commonMain/sqldelight/migrations"))
         }
     }
 }

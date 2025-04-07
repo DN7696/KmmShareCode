@@ -5,7 +5,6 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.VersionCatalogsExtension
-import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -22,7 +21,6 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 apply("kotlin-kapt")
                 apply("org.jetbrains.kotlin.kapt")
                 apply("org.jetbrains.kotlin.plugin.serialization")
-                apply("app.cash.sqldelight")
             }
 
             val kotlinExt = extensions.getByType<KotlinMultiplatformExtension>()
@@ -62,7 +60,7 @@ class SharedDataLayerPlugin : Plugin<Project> {
 
     private fun kmmSrcSetConfig(kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
         kotlinExt.sourceSets.apply {
-            getByName("androidMain") {
+            getByName("androidMain").apply {
                 dependencies {
                     implementation(libs.findLibrary("ktor-client-okhttp").get())
                     implementation(libs.findLibrary("ktor-client-android").get())
@@ -71,21 +69,20 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-android").get())
                     implementation(libs.findLibrary("koin-android-compose").get())
                     implementation(libs.findLibrary("delight-android-driver").get())
+
+                    implementation(libs.findLibrary("androidx-security-crypto").get())
                 }
             }
-            listOf(
-                getByName("iosX64Main"),
-                getByName("iosArm64Main"),
-                getByName("iosSimulatorArm64Main")
-            ).forEach { iosTarget ->
-                with(iosTarget) {
-                    dependencies {
-                        implementation(libs.findLibrary("ktor-client-darwin").get())
-                        implementation(libs.findLibrary("delight-native-driver").get())
-                    }
+
+            // By default, we dont have iosMain
+            // Using maybeCreate (instead of getByName). it will create if it is not exist
+            maybeCreate("iosMain").apply {
+                dependencies {
+                    implementation(libs.findLibrary("ktor-client-darwin").get())
+                    implementation(libs.findLibrary("delight-native-driver").get())
                 }
             }
-            getByName("commonMain") {
+            getByName("commonMain").apply {
                 dependencies {
 
                     implementation(libs.findLibrary("ktor-client-core").get())
@@ -100,6 +97,7 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-composeVM-multiplatform").get())
 
                     implementation(libs.findLibrary("delight-runtime").get())
+                    implementation(libs.findLibrary("delight-coroutines").get())
 
                     implementation(libs.findLibrary("multiplatform-settings").get())
                     implementation(libs.findLibrary("multiplatform-settings-no-arg").get())
@@ -131,7 +129,7 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 }
 
                 buildTypes {
-                    getByName("release") {
+                    getByName("release").apply {
                         isMinifyEnabled = false
                     }
                 }

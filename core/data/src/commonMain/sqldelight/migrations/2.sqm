@@ -1,0 +1,4 @@
+import kotlin.Boolean;
+
+ALTER TABLE Launch ADD COLUMN launchDate INTEGER;
+ALTER TABLE Launch ADD COLUMN isBookmarked INTEGER AS Boolean DEFAULT 0;

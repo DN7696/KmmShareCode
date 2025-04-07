@@ -86,7 +86,7 @@ class SharedDomainLayerPlugin : Plugin<Project> {
 
     private fun kmmSrcSetConfig(kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
         kotlinExt.sourceSets.apply {
-            getByName("commonMain") {
+            getByName("commonMain").apply {
                 dependencies {
 
                     implementation(libs.findLibrary("kotlinx-coroutines-core").get())
@@ -120,7 +120,7 @@ class SharedDomainLayerPlugin : Plugin<Project> {
                 }
 
                 buildTypes {
-                    getByName("release") {
+                    getByName("release").apply {
                         isMinifyEnabled = false
                     }
                 }

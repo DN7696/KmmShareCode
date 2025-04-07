@@ -1,5 +1,7 @@
 package com.datnguyen.a76.mealideal.feature.auth.data.repository
 
+import com.datnguyen.a76.mealideal.core.data.db.LocalDatabase
+import com.datnguyen.a76.mealideal.core.data.db.RocketLaunch
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.safeApiCall
@@ -20,6 +22,7 @@ class AuthRepository(
     private val httpClient: HttpClient,
     private val defaultFactory: SettingsFactory,
     private val encryptedFactory: EncryptedSettingsFactory,
+    private val localDatabase: LocalDatabase
 ) : AuthGateway {
     private val normalSettings = defaultFactory.create("normal_settings")
     private val secureSettings = encryptedFactory.create("secure_settings")
@@ -37,10 +40,14 @@ class AuthRepository(
     }
 
     override fun loginFlow(): Flow<AppResult<String>> {
-        normalSettings.putInt("dark_theme", Random(10000000).nextInt())
-        secureSettings.putString("sdfgsdf", "he nho encrypt")
+        secureSettings.putString("mykey", "he nho encrypt")
+        normalSettings.putString("mykey", "he nho normal")
+
+        localDatabase.clearAndCreateLaunches(listOf(RocketLaunch(1, "mission db", "detail", true, com.datnguyen.a76.mealideal.core.data.db.Links(null, null))))
+
+        localDatabase.getAllLaunches().firstOrNull()?.missionName ?: "failed db"
         return flow {
-            emit(AppResult.Success(data = secureSettings["sdfgsdf", "sdf"].toString()))
+            emit(AppResult.Success(data = localDatabase.getAllLaunches().firstOrNull()?.missionName ?: "failed db"))
         }
         return safeApiCallFlow {
             httpClient.get(urlString = "https://ktor.io/docs/").toString()

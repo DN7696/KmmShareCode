@@ -79,7 +79,7 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
 
     private fun kmmSrcSetConfig(kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
         kotlinExt.sourceSets.apply {
-            getByName("androidMain") {
+            getByName("androidMain").apply {
                 dependencies {
                     implementation(libs.findLibrary("androidx-activity-compose").get())
                     implementation(libs.findLibrary("androidx-ui-tooling-preview").get())
@@ -90,17 +90,8 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-android-compose").get())
                 }
             }
-            listOf(
-                getByName("iosX64Main"),
-                getByName("iosArm64Main"),
-                getByName("iosSimulatorArm64Main")
-            ).forEach { iosTarget ->
-                with(iosTarget) {
-                    dependencies {
-                    }
-                }
-            }
-            getByName("commonMain") {
+
+            getByName("commonMain").apply {
                 dependencies {
                     implementation(libs.findLibrary("compose-runtime").get())
                     implementation(libs.findLibrary("compose-foundation").get())
@@ -150,7 +141,7 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                 }
 
                 buildTypes {
-                    getByName("release") {
+                    getByName("release").apply {
                         isMinifyEnabled = false
                     }
                 }
