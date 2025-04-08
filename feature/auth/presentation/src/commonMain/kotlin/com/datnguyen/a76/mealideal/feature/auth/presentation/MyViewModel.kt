@@ -32,7 +32,7 @@ class MyViewModel(
     val loginFlow = _loginFlow
 
     init {
-        loginSuspend()
+//        loginSuspend()
     }
 
     fun loginSuspend() {

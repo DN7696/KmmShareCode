@@ -26,7 +26,7 @@ composeForKmm = "1.8.0-beta01"
 
 feature-delivery-ktx-version = "2.1.0"
 coil = "2.4.0"
-coil3 = "3.0.0-alpha06"
+coil3 = "3.1.0"
 kotlinreflect = "2.0.0"
 
 ktor = "3.1.2"
@@ -84,7 +84,7 @@ coil-kt-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "
 coil-kt-svg = { group = "io.coil-kt", name = "coil-svg", version.ref = "coil" }
 coil3-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil3" }
 coil3-compose-core = { module = "io.coil-kt.coil3:coil-compose-core", version.ref = "coil3" }
-coil3-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor", version.ref = "coil3" }
+coil3-network-ktor = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil3" }
 coil3-mp = { module = "io.coil-kt.coil3:coil", version.ref = "coil3" }
 
 feature-delivery-ktx = { group = "com.google.android.play", name = "feature-delivery-ktx", version.ref = "feature-delivery-ktx-version" }

@@ -99,6 +99,11 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-core").get())
                     implementation(libs.findLibrary("koin-compose-multiplatform").get())
                     implementation(libs.findLibrary("koin-composeVM-multiplatform").get())
+
+                    implementation(libs.findLibrary("coil3-compose").get())
+                    implementation(libs.findLibrary("coil3-compose-core").get())
+                    implementation(libs.findLibrary("coil3-network-ktor").get())
+                    implementation(libs.findLibrary("coil3-mp").get())
                 }
             }
         }

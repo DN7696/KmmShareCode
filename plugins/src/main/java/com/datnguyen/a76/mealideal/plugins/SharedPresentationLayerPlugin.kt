@@ -88,11 +88,29 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("koin-android").get())
                     implementation(libs.findLibrary("koin-android-compose").get())
+
+                    implementation(libs.findLibrary("ktor-client-okhttp").get())
+                    implementation(libs.findLibrary("ktor-client-android").get())
+                }
+            }
+
+            // By default, we dont have iosMain
+            // Using maybeCreate (instead of getByName). it will create if it is not exist
+            maybeCreate("iosMain").apply {
+                dependencies {
+                    implementation(libs.findLibrary("ktor-client-darwin").get())
                 }
             }
 
             getByName("commonMain").apply {
                 dependencies {
+
+                    implementation(libs.findLibrary("ktor-client-core").get())
+                    implementation(libs.findLibrary("ktor-client-auth").get())
+                    implementation(libs.findLibrary("ktor-client-logging-jvm").get())
+                    implementation(libs.findLibrary("ktor-client-content-negotiation").get())
+                    implementation(libs.findLibrary("ktor-serialization-kotlinx-json").get())
+
                     implementation(libs.findLibrary("compose-runtime").get())
                     implementation(libs.findLibrary("compose-foundation").get())
                     implementation(libs.findLibrary("compose-material").get())
