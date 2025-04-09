@@ -104,6 +104,9 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("coil3-compose-core").get())
                     implementation(libs.findLibrary("coil3-network-ktor").get())
                     implementation(libs.findLibrary("coil3-mp").get())
+
+                    implementation(libs.findLibrary("decompose").get())
+                    implementation(libs.findLibrary("decompose-extensions-compose").get())
                 }
             }
         }

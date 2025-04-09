@@ -22,6 +22,7 @@ kotlin {
             implementation(projects.core.domain)
             implementation(projects.core.presentation)
             implementation(projects.core.appdesign)
+            implementation(projects.core.navigation)
 
             implementation(projects.feature.auth.presentation)
             implementation(projects.feature.auth.data)

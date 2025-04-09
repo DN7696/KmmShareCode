@@ -18,6 +18,8 @@ kotlin {
             implementation(projects.feature.auth.data)
             implementation(projects.core.presentation)
             implementation(projects.core.appdesign)
+
+            implementation(projects.core.navigation)
         }
     }
 }
@@ -27,5 +29,6 @@ android {
 }
 dependencies {
     implementation(libs.androidx.ui.android)
+    implementation(libs.androidx.material3.android)
 }
 

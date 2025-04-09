@@ -32,12 +32,18 @@ includeBuild("plugins")
 
 include(":composeApp")
 include(":core:nativelib")
+include(":core:common")
 include(":core:data")
 include(":core:domain")
 include(":core:presentation")
 include(":core:network")
 include(":core:resources")
 include(":core:appdesign")
+include(":core:navigation")
+
+include(":feature:main:wrapper")
+include(":feature:main:home:presentation")
+include(":feature:main:setting:presentation")
 
 include(":feature:auth:presentation")
 include(":feature:auth:domain")
