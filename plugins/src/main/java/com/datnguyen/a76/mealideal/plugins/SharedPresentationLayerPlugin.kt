@@ -111,8 +111,11 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("ktor-client-content-negotiation").get())
                     implementation(libs.findLibrary("ktor-serialization-kotlinx-json").get())
 
+                    implementation(libs.findLibrary("screen-size").get())
+
                     implementation(libs.findLibrary("compose-runtime").get())
                     implementation(libs.findLibrary("compose-foundation").get())
+                    implementation(libs.findLibrary("navigation-compose").get())
                     implementation(libs.findLibrary("compose-material").get())
                     implementation(libs.findLibrary("compose-ui").get())
                     implementation(libs.findLibrary("compose-components-resources").get())

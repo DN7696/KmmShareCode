@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.datnguyen.a76.mealideal.core.common"
+    namespace = "com.datnguyen.a76.mealideal.core.navigation"
 }
 
 kotlin {
@@ -11,7 +11,8 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.common)
 //            implementation(projects.core.data)
-//            implementation(projects.core.resources)
+            implementation(projects.core.resources)
+            implementation(projects.core.appdesign)
         }
     }
 }

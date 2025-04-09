@@ -18,4 +18,8 @@
     <!-- With Parameters -->
     <string name="hello_user">Xin chào, %s!</string>
     <string name="items_count">Bạn có %d mục</string>
+
+    <!-- Main -->
+    <string name="home_tab_title">Trang Chủ</string>
+    <string name="setting_tab_title">Cài Đặt</string>
 </resources>

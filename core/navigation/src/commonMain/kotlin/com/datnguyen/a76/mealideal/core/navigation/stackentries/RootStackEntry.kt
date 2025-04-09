@@ -16,6 +16,7 @@ import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IListScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigator
+import com.datnguyen.a76.mealideal.core.navigation.stackentries.main.MainWrapperStackEntry
 import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
 import org.koin.compose.koinInject
 
