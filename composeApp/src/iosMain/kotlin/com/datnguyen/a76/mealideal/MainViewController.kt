@@ -7,7 +7,7 @@ import com.arkivanov.essenty.lifecycle.ApplicationLifecycle
 import com.datnguyen.a76.mealideal.core.data.db.DatabaseDriver
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.stack.DefaultRootNavigator
+import com.datnguyen.a76.mealideal.core.navigation.DefaultAppStackHost
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
@@ -21,9 +21,9 @@ fun MainViewController() = ComposeUIViewController(
     }
 ) {
     val rootComponent = remember {
-        DefaultRootNavigator(DefaultComponentContext(ApplicationLifecycle()))
+        DefaultAppStackHost(DefaultComponentContext(ApplicationLifecycle()))
     }
-    App(rootNavigator = rootComponent)
+    App(appStackHost = rootComponent)
 }
 
 private val iosPlatformKoinModules: List<Module>

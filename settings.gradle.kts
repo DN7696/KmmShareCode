@@ -41,7 +41,6 @@ include(":core:resources")
 include(":core:appdesign")
 include(":core:navigation")
 
-include(":feature:main:wrapper")
 include(":feature:main:home:presentation")
 include(":feature:main:setting:presentation")
 

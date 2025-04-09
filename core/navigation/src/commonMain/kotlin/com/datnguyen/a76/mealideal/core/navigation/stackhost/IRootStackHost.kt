@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.core.navigation.navigators.stack
+package com.datnguyen.a76.mealideal.core.navigation.stackhost
 
 import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
@@ -9,17 +9,21 @@ import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
 import com.datnguyen.a76.mealideal.core.common.AnySerializer
 import com.datnguyen.a76.mealideal.core.navigation.IAppNavigator
-import com.datnguyen.a76.mealideal.core.navigation.navigators.normal.ICreateNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.normal.IDetailNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.normal.IListNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.navigators.main.IMainWrapperNavigator
 import kotlinx.serialization.Serializable
 import org.koin.mp.KoinPlatform.getKoin
 
-interface RootNavigator {
+interface IRootStackHost {
     val stackNavObservable: Value<ChildStack<*, IAppNavigator>>
 
     @Serializable
     sealed interface StackItem {
+
+        @Serializable
+        data object MainWrapper : StackItem
 
         @Serializable
         data object List : StackItem
@@ -40,24 +44,25 @@ interface RootNavigator {
     }
 }
 
-class DefaultRootNavigator(
+class DefaultRootStackHost(
     componentContext: ComponentContext,
-) : RootNavigator, ComponentContext by componentContext {
+) : IRootStackHost, ComponentContext by componentContext {
 
     // Push and pop Route here
     // Then stackNavObservable will be triggered
-    private val stackNavSource = StackNavigation<RootNavigator.StackItem>()
+    private val stackNavSource = StackNavigation<IRootStackHost.StackItem>()
 
     override val stackNavObservable: Value<ChildStack<*, IAppNavigator>> = childStack(
+        key = "RootStack",
         source = stackNavSource,
-        serializer = RootNavigator.StackItem.serializer(),
-        initialConfiguration = RootNavigator.StackItem.List,
+        serializer = IRootStackHost.StackItem.serializer(),
+        initialConfiguration = IRootStackHost.StackItem.MainWrapper,
         handleBackButton = true,
         childFactory = ::child,
     )
 
     private fun child(
-        stackItem: RootNavigator.StackItem,
+        stackItem: IRootStackHost.StackItem,
         componentContext: ComponentContext
     ): IAppNavigator {
         val listScreenNavigatorFactory = getKoin().get<IListNavigatorFactory>()
@@ -65,15 +70,17 @@ class DefaultRootNavigator(
         val createScreenNavigatorFactory = getKoin().get<ICreateNavigatorFactory>()
 
         return when (stackItem) {
-            RootNavigator.StackItem.List -> listScreenNavigatorFactory.getScreenNavigator(
+            is IRootStackHost.StackItem.MainWrapper -> IMainWrapperNavigator
+
+            IRootStackHost.StackItem.List -> listScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
                 postClicked = { post ->
-                    stackNavSource.pushNew(RootNavigator.StackItem.Detail(post))
+                    stackNavSource.pushNew(IRootStackHost.StackItem.Detail(post))
                 },
-                createNewPostClicked = { stackNavSource.pushNew(RootNavigator.StackItem.Create) }
+                createNewPostClicked = { stackNavSource.pushNew(IRootStackHost.StackItem.Create) }
             )
 
-            is RootNavigator.StackItem.Detail -> detailScreenNavigatorFactory.getScreenNavigator(
+            is IRootStackHost.StackItem.Detail -> detailScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
                 post = stackItem.post,
                 onFinished = {
@@ -81,7 +88,7 @@ class DefaultRootNavigator(
                 },
             )
 
-            RootNavigator.StackItem.Create -> createScreenNavigatorFactory.getScreenNavigator(
+            is IRootStackHost.StackItem.Create -> createScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
                 onFinished = { stackNavSource.pop() },
             )

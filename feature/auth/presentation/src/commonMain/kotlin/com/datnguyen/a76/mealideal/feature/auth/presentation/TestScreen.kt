@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.Button
 import androidx.compose.material.FloatingActionButton
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
@@ -26,19 +27,65 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
-import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import com.datnguyen.a76.mealideal.core.navigation.navigators.normal.ICreateNavigator
-import com.datnguyen.a76.mealideal.core.navigation.navigators.normal.IDetailNavigator
-import com.datnguyen.a76.mealideal.core.navigation.navigators.normal.IListNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigator
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.ICreateScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IDetailScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IListScreen
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.ILoginScreen
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.IRegisterScreen
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabhome.IHomeTabScreen
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabsetting.ISettingTabScreen
+import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.tabsetting.ISettingTabNavigator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.serialization.Serializable
 import org.koin.compose.viewmodel.koinViewModel
+
+class LoginScreen: ILoginScreen {
+    @Composable
+    override fun getScreen(navController: ILoginNavigator, modifier: Modifier) {
+        Column {
+            Text("Login Screen")
+            Button(onClick = {
+                navController.onGoToRegister()
+            }, content = {
+                Text("Go to register")
+            })
+        }
+    }
+}
+class RegisterScreen: IRegisterScreen {
+    @Composable
+    override fun getScreen(navController: IRegisterNavigator, modifier: Modifier) {
+        Column {
+            Text("Registerrrrrrrrrrrr Screen")
+            Button(onClick = {
+                navController.onGoToLogin()
+            }, content = {
+                Text("Go to LOGIN")
+            })
+        }
+    }
+
+}
+class HomeTabScreen: IHomeTabScreen {
+    @Composable
+    override fun getScreen(navController: IHomeTabNavigator, modifier: Modifier) {
+        Text("HOMMEEEE")
+    }
+}
+class SettingTabScreen: ISettingTabScreen {
+    @Composable
+    override fun getScreen(navController: ISettingTabNavigator, modifier: Modifier) {
+        Text("Settittingngg")
+    }
+}
 
 class ListScreen: IListScreen {
     @Composable

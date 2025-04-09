@@ -6,20 +6,22 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import coil3.compose.setSingletonImageLoaderFactory
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.AppImageLoader
-import com.datnguyen.a76.mealideal.core.navigation.navigators.stack.RootNavigator
+import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
+import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
 @Preview
-fun App(rootNavigator: RootNavigator) {
+fun App(appStackHost: AppStackHost) {
     MaterialTheme {
         setSingletonImageLoaderFactory { context ->
             AppImageLoader.createImageLoader(context)
         }
 
         RootStackEntry(
-            component = rootNavigator,
+            appStackHost = appStackHost,
+            authStateFactory = AuthStateFactory(),
             modifier = Modifier.fillMaxSize(),
         )
 //        var showContent by remember { mutableStateOf(false) }
@@ -36,5 +38,11 @@ fun App(rootNavigator: RootNavigator) {
 //                }
 //            }
 //        }
+    }
+}
+
+class AuthStateFactory : IAuthStateFactory {
+    override fun isAuthenticated(): Boolean {
+        return true
     }
 }
