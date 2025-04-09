@@ -80,6 +80,9 @@ class SharedDomainLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
+                freeCompilerArgs += listOf(
+                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
+                )
             }
         }
     }
@@ -122,6 +125,18 @@ class SharedDomainLayerPlugin : Plugin<Project> {
                 buildTypes {
                     getByName("release").apply {
                         isMinifyEnabled = false
+                    }
+                    debug {
+                        signingConfig = signingConfigs.getByName("debug")
+                    }
+                }
+
+                signingConfigs {
+                    getByName("debug") {
+                        storeFile = rootProject.file("debug.keystore")
+                        storePassword = "android"
+                        keyAlias = "AndroidDebugKey"
+                        keyPassword = "android"
                     }
                 }
             }

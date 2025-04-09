@@ -72,7 +72,10 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
             iosTarget.binaries?.framework {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
-                baseName = "shared"
+                baseName = formatProjectPathToPascalCase(project.displayName)
+                freeCompilerArgs += listOf(
+                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
+                )
             }
         }
     }
@@ -162,8 +165,20 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                 }
 
                 buildTypes {
+                    debug {
+                        signingConfig = signingConfigs.getByName("debug")
+                    }
                     getByName("release").apply {
                         isMinifyEnabled = false
+                    }
+                }
+
+                signingConfigs {
+                    getByName("debug") {
+                        storeFile = rootProject.file("debug.keystore")
+                        storePassword = "android"
+                        keyAlias = "AndroidDebugKey"
+                        keyPassword = "android"
                     }
                 }
             }

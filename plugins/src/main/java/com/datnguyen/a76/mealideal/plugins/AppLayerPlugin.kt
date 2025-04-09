@@ -28,6 +28,8 @@ class AppLayerPlugin : Plugin<Project> {
                 apply("org.jetbrains.compose")
                 apply("org.jetbrains.kotlin.kapt")
                 apply("org.jetbrains.kotlin.plugin.serialization")
+                apply("com.google.firebase.crashlytics")
+                apply("com.google.gms.google-services")
             }
 
             val kotlinExt = extensions.getByType<KotlinMultiplatformExtension>()
@@ -66,6 +68,9 @@ class AppLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
+                freeCompilerArgs += listOf(
+                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
+                )
             }
         }
     }
@@ -81,6 +86,9 @@ class AppLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("koin-android").get())
                     implementation(libs.findLibrary("koin-android-compose").get())
+
+                    implementation(libs.findLibrary("firebase-android-bom").get())
+//                    implementation(libs.findLibrary("firebase-android-crashlytics-ktx").get())
                 }
             }
             getByName("commonMain").apply {
@@ -107,6 +115,8 @@ class AppLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("decompose").get())
                     implementation(libs.findLibrary("decompose-extensions-compose").get())
+
+                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
                 }
             }
         }
@@ -133,6 +143,28 @@ class AppLayerPlugin : Plugin<Project> {
                 packaging {
                     resources {
                         excludes += "/META-INF/{AL2.0,LGPL2.1}"
+                    }
+                }
+
+                signingConfigs {
+                    getByName("debug") {
+                        storeFile = rootProject.file("debug.keystore")
+                        storePassword = "android"
+                        keyAlias = "AndroidDebugKey"
+                        keyPassword = "android"
+                    }
+                }
+
+                buildTypes {
+                    debug {
+                        signingConfig = signingConfigs.getByName("debug")
+                    }
+                    release {
+                        isMinifyEnabled = true
+                        proguardFiles(
+                            getDefaultProguardFile("proguard-android-optimize.txt"),
+                            "proguard-rules.pro"
+                        )
                     }
                 }
             }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "401008435511",
+    "project_id": "mealplanner-223e5",
+    "storage_bucket": "mealplanner-223e5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:401008435511:android:f12e9037b0d41b80a2bab2",
+        "android_client_info": {
+          "package_name": "com.datnguyen.a76.mealideal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSzcE0BywD2d4p0mwGm7HpVwt5hoJRIWU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
