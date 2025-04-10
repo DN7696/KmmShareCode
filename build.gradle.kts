@@ -18,5 +18,6 @@ plugins {
 buildscript {
     dependencies {
         classpath(libs.moko.resources.generator)
+        classpath(libs.buildkonfig.gradle.plugin.path)
     }
 }

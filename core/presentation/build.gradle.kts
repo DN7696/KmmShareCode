@@ -12,6 +12,7 @@ kotlin {
             implementation(projects.core.domain)
             implementation(projects.core.data)
             api(projects.core.resources)
+            api(projects.config)
         }
     }
 }
