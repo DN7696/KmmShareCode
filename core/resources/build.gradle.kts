@@ -74,6 +74,11 @@ android {
         getByName("release") {
             isMinifyEnabled = false
         }
+
+//        maybeCreate("stg").apply {
+//            initWith(buildTypes.getByName("debug"))
+//            matchingFallbacks += listOf("debug")
+//        }
     }
 
     signingConfigs {

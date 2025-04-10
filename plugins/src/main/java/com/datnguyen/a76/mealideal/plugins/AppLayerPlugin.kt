@@ -157,8 +157,13 @@ class AppLayerPlugin : Plugin<Project> {
 
                 buildTypes {
                     debug {
+                        applicationIdSuffix = ".debug"
                         signingConfig = signingConfigs.getByName("debug")
                     }
+//                    maybeCreate("stg").apply {
+//                        initWith(buildTypes.getByName("debug"))
+//                        matchingFallbacks += listOf("debug")
+//                    }
                     release {
                         isMinifyEnabled = true
                         proguardFiles(

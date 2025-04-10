@@ -107,46 +107,4 @@ class SharedDataLayerPlugin : Plugin<Project> {
             }
         }
     }
-
-    private fun androidPlatformConfig(target: Project, libs: VersionCatalog) {
-        with(target) {
-            extensions.getByType<LibraryExtension>().apply {
-                compileSdk = libs.findVersion("android-compileSdk").get().displayName.toInt()
-                defaultConfig {
-                    minSdk = libs.findVersion("android-minSdk").get().displayName.toInt()
-                    testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-                    consumerProguardFiles("consumer-rules.pro")
-                }
-                compileOptions {
-                    sourceCompatibility = JavaVersion.VERSION_17
-                    targetCompatibility = JavaVersion.VERSION_17
-                }
-                defaultConfig.targetSdk = libs.findVersion("android-targetSdk").get().displayName.toInt()
-
-                packaging {
-                    resources {
-                        excludes += "/META-INF/{AL2.0,LGPL2.1}"
-                    }
-                }
-
-                buildTypes {
-                    debug {
-                        signingConfig = signingConfigs.getByName("debug")
-                    }
-                    getByName("release").apply {
-                        isMinifyEnabled = false
-                    }
-                }
-
-                signingConfigs {
-                    getByName("debug") {
-                        storeFile = rootProject.file("debug.keystore")
-                        storePassword = "android"
-                        keyAlias = "AndroidDebugKey"
-                        keyPassword = "android"
-                    }
-                }
-            }
-        }
-    }
 }
