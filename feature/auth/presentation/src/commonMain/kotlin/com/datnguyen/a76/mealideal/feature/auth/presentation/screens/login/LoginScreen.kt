@@ -54,6 +54,7 @@ class LoginScreen : ILoginScreen {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            MyScreen()
             if (user == null) {
                 // Platform specific Google Sign In button
                 LoginWithGoogleView(viewModel) {

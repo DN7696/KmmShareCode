@@ -18,12 +18,14 @@ kotlin {
         defaultConfigs("dev") {
             val apiKey: String = getLocalProperty("MY_API_KEY_DEV")
             buildConfigField(FieldSpec.Type.STRING, "MY_API_KEY_DEV", apiKey)
+            buildConfigField(FieldSpec.Type.BOOLEAN, "IS_DEBUG", true.toString())
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_DEBUG"))
         }
 
         defaultConfigs("release") {
             val apiKey: String = getLocalProperty("MY_API_KEY_PRO")
             buildConfigField(FieldSpec.Type.STRING, "MY_API_KEY_PRO", apiKey)
+            buildConfigField(FieldSpec.Type.BOOLEAN, "IS_DEBUG", false.toString())
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_RELEASE"))
         }
 

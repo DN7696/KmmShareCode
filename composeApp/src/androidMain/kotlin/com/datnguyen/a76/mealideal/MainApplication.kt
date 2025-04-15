@@ -1,6 +1,7 @@
 package com.datnguyen.a76.mealideal
 
 import android.app.Application
+import com.datnguyen.a76.mealideal.config.AppPublicConfig
 import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAnalytics
 import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAuth
 import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbFireStore
@@ -16,6 +17,10 @@ import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.appcheck.FirebaseAppCheck
+import com.google.firebase.appcheck.appCheck
+import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.initialize
 //import dev.gitlive.firebase.initialize
@@ -38,6 +43,26 @@ class MainApplication : Application(), KoinComponent {
         FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
         FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(true)
 //        dev.gitlive.firebase.Firebase.initialize(this)
+
+        val firebaseAppCheck = FirebaseAppCheck.getInstance()
+        firebaseAppCheck.installAppCheckProviderFactory(
+            if (AppPublicConfig.IS_DEBUG) {
+                DebugAppCheckProviderFactory.getInstance()
+            } else {
+                PlayIntegrityAppCheckProviderFactory.getInstance()
+            }
+        )
+
+
+        if (AppPublicConfig.IS_DEBUG.not()) {
+            FirebaseAppCheck.getInstance().getAppCheckToken(false).addOnSuccessListener {
+                println("AppCheck Success: ${it.token}")
+            }.addOnCanceledListener {
+                println("AppCheck Cancel:")
+            }.addOnFailureListener {exception ->
+                println("AppCheck Failed: ${exception.message}")
+            }
+        }
 
         startKoin {
             androidLogger()

@@ -90,6 +90,8 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("firebase-android-auth").get())
                     implementation(libs.findLibrary("firebase-android-firestore").get())
                     implementation(libs.findLibrary("firebase-analytics-ktx").get())
+                    implementation(libs.findLibrary("firebase-android-appcheck").get())
+                    implementation(libs.findLibrary("firebase-android-appcheck-debug").get())
                     implementation(libs.findLibrary("firebase-android-google-auth").get())
                     implementation("com.google.android.gms:play-services-auth:20.7.0")
                 }
