@@ -1,10 +1,24 @@
 package com.datnguyen.a76.mealideal
 
 import android.app.Application
+import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAnalytics
+import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAuth
+import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbFireStore
+import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbMessenger
+import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
+import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
+import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
+import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
+import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
 import com.datnguyen.a76.mealideal.core.data.db.DatabaseDriver
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
+import com.google.firebase.Firebase
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.google.firebase.initialize
+//import dev.gitlive.firebase.initialize
 
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -13,9 +27,17 @@ import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
+
 class MainApplication : Application(), KoinComponent {
+
+
     override fun onCreate() {
         super.onCreate()
+
+        Firebase.initialize(this)
+        FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
+        FirebaseAnalytics.getInstance(this).setAnalyticsCollectionEnabled(true)
+//        dev.gitlive.firebase.Firebase.initialize(this)
 
         startKoin {
             androidLogger()
@@ -27,7 +49,8 @@ class MainApplication : Application(), KoinComponent {
 
 private val androidPlatformKoinModules: List<Module>
     get() = listOf(
-        androidFlatFormDataLayerModule
+        androidFlatFormDataLayerModule,
+        androidFlatFormFirebaseModule
     )
 
 private val androidFlatFormDataLayerModule = module {
@@ -39,5 +62,23 @@ private val androidFlatFormDataLayerModule = module {
     }
     single<DatabaseDriver> {
         DatabaseDriver(androidContext())
+    }
+}
+
+private val androidFlatFormFirebaseModule = module {
+    single<FbRemoteConfig> {
+        FbRemoteConfig()
+    }
+    single<FbMessenger> {
+        AndroidFbMessenger()
+    }
+    single<FbAuth> {
+        AndroidFbAuth()
+    }
+    single<FbAnalytics> {
+        AndroidFbAnalytics()
+    }
+    single<FbFireStore> {
+        AndroidFbFireStore()
     }
 }

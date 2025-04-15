@@ -12,7 +12,20 @@
           "package_name": "com.datnguyen.a76.mealideal.debug"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "290864059730-7k8edpd9341fevsngrkeibhp51o613vq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.datnguyen.a76.mealideal.debug",
+            "certificate_hash": "b66f0f0a0f85be95726d8b41ffe587fe43cb640b"
+          }
+        },
+        {
+          "client_id": "290864059730-gmnesjubbsgn1119p3ndai786ajmjfiu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyD3lWXVaibvKgJcNZNYOhIb7xp5oV8JIIY"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "290864059730-gmnesjubbsgn1119p3ndai786ajmjfiu.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "290864059730-qskeiv7ajdtfa2d6aisae9q2b0fas715.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.datnguyen.a76.mealideal.Mealideal"
+              }
+            }
+          ]
         }
       }
     }

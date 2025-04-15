@@ -12,6 +12,7 @@ kotlin {
         commonMain.dependencies {
             implementation(projects.core.domain)
             api(projects.config)
+            api(projects.core.appfirebase)
         }
     }
 }

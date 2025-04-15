@@ -73,9 +73,6 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
-                freeCompilerArgs += listOf(
-                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
-                )
             }
         }
     }
@@ -138,6 +135,15 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("coil3-compose-core").get())
                     implementation(libs.findLibrary("coil3-network-ktor").get())
                     implementation(libs.findLibrary("coil3-mp").get())
+
+//                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-common").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-firestore").get())
+////                    implementation(libs.findLibrary("gitlive-firebase-remote-config").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-auth").get())
+////                    implementation(libs.findLibrary("gitlive-firebase-analytics").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-functions").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-messaging").get())
                 }
             }
         }

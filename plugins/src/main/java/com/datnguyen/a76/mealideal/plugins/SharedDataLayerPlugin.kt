@@ -21,13 +21,14 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 apply("kotlin-kapt")
                 apply("org.jetbrains.kotlin.kapt")
                 apply("org.jetbrains.kotlin.plugin.serialization")
+                apply("com.google.gms.google-services")
             }
 
             val kotlinExt = extensions.getByType<KotlinMultiplatformExtension>()
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
             kmmTargetConfig(kotlinExt)
-            kmmSrcSetConfig(kotlinExt, libs)
+            kmmSrcSetConfig(target, kotlinExt, libs)
 
             androidPlatformConfig(target, libs)
         }
@@ -52,14 +53,11 @@ class SharedDataLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
-                freeCompilerArgs += listOf(
-                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
-                )
             }
         }
     }
 
-    private fun kmmSrcSetConfig(kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
+    private fun kmmSrcSetConfig(target: Project, kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
         kotlinExt.sourceSets.apply {
             getByName("androidMain").apply {
                 dependencies {
@@ -72,15 +70,30 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("delight-android-driver").get())
 
                     implementation(libs.findLibrary("androidx-security-crypto").get())
+
+                    implementation(target.dependencies.platform(libs.findLibrary("firebase-android-bom").get()))
+                    implementation(libs.findLibrary("firebase-android-crashlytics-ktx").get())
                 }
             }
 
-            // By default, we dont have iosMain
-            // Using maybeCreate (instead of getByName). it will create if it is not exist
-            maybeCreate("iosMain").apply {
-                dependencies {
-                    implementation(libs.findLibrary("ktor-client-darwin").get())
-                    implementation(libs.findLibrary("delight-native-driver").get())
+//            // By default, we dont have iosMain
+//            // Using maybeCreate (instead of getByName). it will create if it is not exist
+//            maybeCreate("iosMain").apply {
+//                dependencies {
+//                    implementation(libs.findLibrary("ktor-client-darwin").get())
+//                    implementation(libs.findLibrary("delight-native-driver").get())
+//                }
+//            }
+            listOf(
+                getByName("iosX64Main"),
+                getByName("iosArm64Main"),
+                getByName("iosSimulatorArm64Main")
+            ).forEach { iosTarget ->
+                with(iosTarget) {
+                    dependencies {
+                        implementation(libs.findLibrary("ktor-client-darwin").get())
+                        implementation(libs.findLibrary("delight-native-driver").get())
+                    }
                 }
             }
             getByName("commonMain").apply {
@@ -103,6 +116,15 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("multiplatform-settings").get())
                     implementation(libs.findLibrary("multiplatform-settings-no-arg").get())
                     implementation(libs.findLibrary("multiplatform-settings-coroutines").get())
+
+////                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-common").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-firestore").get())
+////                    implementation(libs.findLibrary("gitlive-firebase-remote-config").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-auth").get())
+////                    implementation(libs.findLibrary("gitlive-firebase-analytics").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-functions").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-messaging").get())
                 }
             }
         }

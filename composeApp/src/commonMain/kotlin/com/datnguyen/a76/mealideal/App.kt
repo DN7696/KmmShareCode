@@ -43,6 +43,6 @@ fun App(appStackHost: AppStackHost) {
 
 class AuthStateFactory : IAuthStateFactory {
     override fun isAuthenticated(): Boolean {
-        return true
+        return false
     }
 }

@@ -1,11 +1,14 @@
 plugins {
     id("com.datnguyen.a76.mealideal.plugins.application")
-    // Do not delete this moko, need enable in root here and :resources
+    // Do not delete this moko plugin, need enable here and :resources
     alias(libs.plugins.moko)
+    // Do not delete this sqldelight plugin, need enable here and :core:data
+    alias(libs.plugins.sqldelight)
 }
 
 kotlin {
     sourceSets {
+
         commonMain.dependencies {
             // Limitation: Hiện tại cái này chưa đưa vào plugin được
             // Dòng viết ở đây nó = depend + generate Res behind the scene
@@ -28,6 +31,8 @@ kotlin {
             implementation(projects.feature.auth.data)
             implementation(projects.feature.auth.domain)
         }
+
+
     }
 }
 

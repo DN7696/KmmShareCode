@@ -14,6 +14,7 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigat
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabsetting.ISettingTabNavigatorFactory
+import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateViewModel
@@ -24,17 +25,18 @@ import com.datnguyen.a76.mealideal.feature.auth.presentation.HomeTabScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.ListNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.ListScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.LoginNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.LoginScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.MyViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.SettingTabNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.SettingTabScreen
+import com.datnguyen.a76.mealideal.feature.auth.presentation.screens.login.LoginScreen
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val provideAuthFeaturePresentationModule = module {
     viewModel { MyViewModel(get(), get()) }
+    viewModel { AuthViewModel(get(), get(), get(), get(), get(), get()) }
     viewModel { CreateViewModel() }
 
     single<IListScreen> { ListScreen() }

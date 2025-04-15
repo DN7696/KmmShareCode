@@ -80,9 +80,6 @@ class SharedDomainLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
-                freeCompilerArgs += listOf(
-                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
-                )
             }
         }
     }

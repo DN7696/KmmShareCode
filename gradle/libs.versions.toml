@@ -2,7 +2,8 @@
 agp = "8.9.1"
 
 android-compileSdk = "35"
-android-minSdk = "23"
+# < 26 will error with Firebase RemoteConfig
+android-minSdk = "26"
 android-targetSdk = "35"
 android-versionCode = "1"
 android-versionName = "1.0"
@@ -17,6 +18,8 @@ androidx-material = "1.12.0"
 androidx-test-junit = "1.2.1"
 buildkonfigGradlePlugin = "0.17.0"
 compose-multiplatform = "1.7.3"
+firebaseCommon = "1.12.0"
+firebaseFirestore = "1.8.1"
 junit = "4.13.2"
 kotlin = "2.1.10"
 kotlinStdlib = "2.1.10"
@@ -51,7 +54,7 @@ firebase-android-bom = "33.12.0"
 gradlePlugins-crashlytics = "3.0.3"
 gradlePlugins-google-services = "4.4.2"
 #Gitlive
-firebase-gitlive-sdk = "1.12.0"
+firebase-gitlive-sdk = "2.1.0"
 
 [libraries]
 buildkonfig-gradle-plugin-path = { module = "com.codingfeline.buildkonfig:buildkonfig-gradle-plugin", version.ref = "buildkonfigGradlePlugin" }
@@ -146,10 +149,25 @@ moko-resources-generator = { group = "dev.icerock.moko", name = "resources-gener
 androidx-material3-android = { group = "androidx.compose.material3", name = "material3-android", version.ref = "material3Android" }
 
 # Firebase
+# Use bom lib -> other fb lib does not need to specify detail version
 firebase-android-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-android-bom" }
 firebase-android-crashlytics-ktx = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-config-ktx = { module = "com.google.firebase:firebase-config-ktx" }
+firebase-analytics-ktx = { module = "com.google.firebase:firebase-analytics-ktx" }
+firebase-android-fcm = { module = "com.google.firebase:firebase-messaging-ktx" }
+firebase-android-auth = { module = "com.google.firebase:firebase-auth-ktx" }
+firebase-android-firestore = { module = "com.google.firebase:firebase-firestore-ktx" }
+firebase-android-google-auth = { module = "com.google.android.gms:play-services-auth", version = "21.3.0" }
+
 #Gitlive
 gitlive-firebase-kotlin-crashlytics = { module = "dev.gitlive:firebase-crashlytics", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-common = { module = "dev.gitlive:firebase-common", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-firestore = { module = "dev.gitlive:firebase-firestore", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-remote-config = { module = "dev.gitlive:firebase-config", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-auth = { module = "dev.gitlive:firebase-auth", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-analytics = { module = "dev.gitlive:firebase-analytics", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-functions = { module = "dev.gitlive:firebase-functions", version.ref = "firebase-gitlive-sdk" }
+gitlive-firebase-messaging = { module = "dev.gitlive:firebase-messaging", version.ref = "firebase-gitlive-sdk" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

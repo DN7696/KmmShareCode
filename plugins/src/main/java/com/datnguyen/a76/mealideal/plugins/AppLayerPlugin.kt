@@ -36,7 +36,7 @@ class AppLayerPlugin : Plugin<Project> {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
             kmmTargetConfig(kotlinExt)
-            kmmSrcSetConfig(kotlinExt, libs)
+            kmmSrcSetConfig(target, kotlinExt, libs)
 
             androidPlatformConfig(target, libs)
 
@@ -68,14 +68,11 @@ class AppLayerPlugin : Plugin<Project> {
                 // Input: project ':feature:auth:presentation'
                 // Output expected: FeatureAuthPresentation
                 baseName = formatProjectPathToPascalCase(project.displayName)
-                freeCompilerArgs += listOf(
-                    "-Xbinary=bundleId=com.datnguyen.a76.mealideal"
-                )
             }
         }
     }
 
-    private fun kmmSrcSetConfig(kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
+    private fun kmmSrcSetConfig(target: Project, kotlinExt: KotlinMultiplatformExtension, libs: VersionCatalog) {
         kotlinExt.sourceSets.apply {
             getByName("androidMain").apply {
                 dependencies {
@@ -87,8 +84,14 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("koin-android").get())
                     implementation(libs.findLibrary("koin-android-compose").get())
 
-                    implementation(libs.findLibrary("firebase-android-bom").get())
-//                    implementation(libs.findLibrary("firebase-android-crashlytics-ktx").get())
+                    implementation(target.dependencies.platform(libs.findLibrary("firebase-android-bom").get()))
+                    implementation(libs.findLibrary("firebase-android-crashlytics-ktx").get())
+                    implementation(libs.findLibrary("firebase-android-fcm").get())
+                    implementation(libs.findLibrary("firebase-android-auth").get())
+                    implementation(libs.findLibrary("firebase-android-firestore").get())
+                    implementation(libs.findLibrary("firebase-analytics-ktx").get())
+                    implementation(libs.findLibrary("firebase-android-google-auth").get())
+                    implementation("com.google.android.gms:play-services-auth:20.7.0")
                 }
             }
             getByName("commonMain").apply {
@@ -116,7 +119,14 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("decompose").get())
                     implementation(libs.findLibrary("decompose-extensions-compose").get())
 
-                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
+//                    implementation(libs.findLibrary("gitlixve-firebase-kotlin-crashlytics").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-common").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-firestore").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-remote-config").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-auth").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-analytics").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-functions").get())
+//                    implementation(libs.findLibrary("gitlive-firebase-messaging").get())
                 }
             }
         }

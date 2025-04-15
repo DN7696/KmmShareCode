@@ -9,19 +9,22 @@ plugins {
 kotlin {
     buildkonfig {
         packageName = "com.datnguyen.a76.mealideal.config"
-
+        exposeObjectWithName = "AppPublicConfig"
         // default config is required
         defaultConfigs {
+            buildConfigField(FieldSpec.Type.LONG, "REMOTE_CONFIG_MIN_INTERVAL_FETCH", (3600 * 24).toString())
         }
 
         defaultConfigs("dev") {
             val apiKey: String = getLocalProperty("MY_API_KEY_DEV")
             buildConfigField(FieldSpec.Type.STRING, "MY_API_KEY_DEV", apiKey)
+            buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_DEBUG"))
         }
 
         defaultConfigs("release") {
             val apiKey: String = getLocalProperty("MY_API_KEY_PRO")
             buildConfigField(FieldSpec.Type.STRING, "MY_API_KEY_PRO", apiKey)
+            buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_RELEASE"))
         }
 
 //        targetConfigs {
