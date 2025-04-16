@@ -2,6 +2,7 @@ package com.datnguyen.a76.mealideal.feature.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.handleResult
 import com.datnguyen.a76.mealideal.feature.auth.domain.model.User
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.IGetCurrentUserUseCase
@@ -21,7 +22,8 @@ class AuthViewModel(
     private val signOutUseCase: ISignOutUseCase,
     private val sendPasswordResetUseCase: ISendPasswordResetUseCase,
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,
-    private val singInWithGoogleUseCase: ISignInWithGoogleUseCase
+    private val singInWithGoogleUseCase: ISignInWithGoogleUseCase,
+    private val authStateFactory: IAuthStateFactory
 ) : ViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)
@@ -30,28 +32,51 @@ class AuthViewModel(
     private val _authState = MutableStateFlow<AuthState>(AuthState.Initial)
     val authState: StateFlow<AuthState> = _authState.asStateFlow()
 
+    init {
+        checkCurrentUser()
+    }
+
+    private fun checkCurrentUser() {
+        viewModelScope.launch {
+            getCurrentUserUseCase().handleResult(
+                onSuccess = { user ->
+                    _user.value = user
+                    if (user != null) {
+                        authStateFactory.setAuthenticated(true)
+                    }
+                }
+            )
+        }
+    }
+
     fun signIn(email: String, password: String) {
         viewModelScope.launch {
-            val result = signInWithEmailUseCase(email, password)
-            result.handleResult(
-                onSuccess = { data ->
-                    data?.let {
-                        _user.value = data
-                        _authState.value = AuthState.Success(data)
+            _authState.value = AuthState.Loading
+            signInWithEmailUseCase(email, password).handleResult(
+                onSuccess = { user ->
+                    user?.let {
+                        _user.value = user
+                        _authState.value = AuthState.Success(user)
+                        authStateFactory.setAuthenticated(true)
                     }
                 },
                 onError = { error ->
-                    _authState.value = AuthState.Error("Sign in failed")
-                },
-                onLoading = {
-                    _authState.value = AuthState.Loading
+                    _authState.value = AuthState.Error(error)
                 }
             )
         }
     }
 
     fun signOut() {
-
+        viewModelScope.launch {
+            signOutUseCase().handleResult(
+                onSuccess = {
+                    _user.value = null
+                    _authState.value = AuthState.Initial
+                    authStateFactory.setAuthenticated(false)
+                }
+            )
+        }
     }
 
     fun signInWithGoogle(googleIdToken: String?, onSignInDone: () -> Unit) {
@@ -60,10 +85,7 @@ class AuthViewModel(
             result.handleResult(
                 onSuccess = { data ->
                     onSignInDone.invoke()
-                },
-                onError = { error ->
-                },
-                onLoading = {
+                    checkCurrentUser()
                 }
             )
         }

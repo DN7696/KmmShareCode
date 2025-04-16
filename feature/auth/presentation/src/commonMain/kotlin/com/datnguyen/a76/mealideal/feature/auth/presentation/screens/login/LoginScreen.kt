@@ -54,11 +54,10 @@ class LoginScreen : ILoginScreen {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            MyScreen()
             if (user == null) {
                 // Platform specific Google Sign In button
                 LoginWithGoogleView(viewModel) {
-                    navController.onGoToRegister()
+//                    navController.onGoToRegister()
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -84,7 +83,7 @@ class LoginScreen : ILoginScreen {
                     is AuthState.Loading -> CircularProgressIndicator()
                     is AuthState.Error -> Column {
                         Text(
-                            text = (authState as AuthState.Error).message,
+                            text = "Error roi",
                             color = Color.Red
                         )
                         Button(

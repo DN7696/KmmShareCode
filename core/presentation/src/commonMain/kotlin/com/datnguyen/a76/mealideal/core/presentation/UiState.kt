@@ -13,7 +13,7 @@ data class UiState<T>(
 
 suspend fun <T> AppResult<T>.handleResult(
     onSuccess: suspend (T) -> Unit,
-    onError: suspend (ErrorEntity) -> Unit,
+    onError: suspend (ErrorEntity) -> Unit = {},
     onLoading: suspend () -> Unit = {}
 ) {
     when (this) {

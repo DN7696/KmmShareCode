@@ -161,12 +161,14 @@ class AuthRepository(
 
     override fun getCurrentUser(): AppResult<User?> {
         val authUser = nativeAuth.getCurrentUser()
-        return AppResult.Success(User(
-            uid = authUser?.uid ?: "",
-            photoUrl = authUser?.photoUrl,
-            displayName = authUser?.displayName,
-            email = authUser?.email,
-        ))
+        return AppResult.Success(authUser?.let {
+            User(
+                uid = authUser.uid,
+                photoUrl = authUser.photoUrl,
+                displayName = authUser.displayName,
+                email = authUser.email,
+            )
+        })
     }
 
     override suspend fun sendPasswordReset(email: String): AppResult<Unit> {

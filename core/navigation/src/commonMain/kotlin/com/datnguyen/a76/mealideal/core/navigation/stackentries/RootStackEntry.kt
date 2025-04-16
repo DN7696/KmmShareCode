@@ -5,6 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.slide
@@ -26,7 +29,13 @@ fun RootStackEntry(
     authStateFactory: IAuthStateFactory,
     modifier: Modifier = Modifier,
 ) {
-    val authState by remember { mutableStateOf(authStateFactory.isAuthenticated()) }
+    var authState by rememberSaveable { mutableStateOf(authStateFactory.isAuthenticated()) }
+    
+    LaunchedEffect(Unit) {
+        authStateFactory.observeAuthState { isAuthenticated ->
+            authState = isAuthenticated
+        }
+    }
 
     if (!authState) {
         AuthStackEntry(
@@ -44,7 +53,6 @@ fun RootStackEntry(
             animation = stackAnimation(slide()),
         ) {
             when (val childController = it.instance) {
-
                 is IDetailNavigator -> detailScreen.getScreen(
                     navController = childController,
                     modifier = Modifier.fillMaxSize(),

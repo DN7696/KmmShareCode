@@ -14,6 +14,8 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigat
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabsetting.ISettingTabNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
+import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthStateFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateScreen
@@ -36,8 +38,21 @@ import org.koin.dsl.module
 
 val provideAuthFeaturePresentationModule = module {
     viewModel { MyViewModel(get(), get()) }
-    viewModel { AuthViewModel(get(), get(), get(), get(), get(), get()) }
+    viewModel { AuthViewModel(
+        signInWithEmailUseCase = get(),
+        signUpWithEmailUseCase = get(),
+        signOutUseCase = get(),
+        sendPasswordResetUseCase = get(),
+        getCurrentUserUseCase = get(),
+        singInWithGoogleUseCase = get(),
+        authStateFactory = get()
+    ) }
     viewModel { CreateViewModel() }
+
+    // KEEP SINGLE for notify from Auth Flow and ob from RootStack
+    single<IAuthStateFactory> {
+        AuthStateFactory(get())
+    }
 
     single<IListScreen> { ListScreen() }
     single<IDetailScreen> { DetailScreen() }

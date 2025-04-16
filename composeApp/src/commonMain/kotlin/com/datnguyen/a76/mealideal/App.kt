@@ -8,8 +8,8 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.AppImageLoader
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
-import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.getKoin
 
 @Composable
 @Preview
@@ -21,28 +21,8 @@ fun App(appStackHost: AppStackHost) {
 
         RootStackEntry(
             appStackHost = appStackHost,
-            authStateFactory = AuthStateFactory(),
+            authStateFactory = getKoin().get(),
             modifier = Modifier.fillMaxSize(),
         )
-//        var showContent by remember { mutableStateOf(false) }
-//        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-//            Button(onClick = { showContent = !showContent }) {
-//                Text("Click me!")
-//            }
-//
-//            AnimatedVisibility(showContent) {
-//                val greeting = remember { Greeting().greet() }
-//                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-//                    Text("Compose: $greeting")
-//                    MyScreen()
-//                }
-//            }
-//        }
-    }
-}
-
-class AuthStateFactory : IAuthStateFactory {
-    override fun isAuthenticated(): Boolean {
-        return false
     }
 }
