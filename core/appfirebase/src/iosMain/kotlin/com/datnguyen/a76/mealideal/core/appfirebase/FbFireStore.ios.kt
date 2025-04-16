@@ -16,11 +16,11 @@ class FbIosFireStore: FbFireStore {
     }
 
     override suspend fun getDocuments(collection: String): List<Map<String, Any>> {
-        TODO("Not yet implemented")
+        return emptyList()
     }
 
     override suspend fun addDocument(collection: String, data: Map<String, Any>): String {
-        TODO("Not yet implemented")
+       return ""
     }
 
     override suspend fun updateDocument(
@@ -28,11 +28,9 @@ class FbIosFireStore: FbFireStore {
         documentId: String,
         data: Map<String, Any>
     ) {
-        TODO("Not yet implemented")
     }
 
     override suspend fun deleteDocument(collection: String, documentId: String) {
-        TODO("Not yet implemented")
     }
 
     override suspend fun queryDocuments(
@@ -41,7 +39,7 @@ class FbIosFireStore: FbFireStore {
         value: Any,
         operator: String
     ): List<Map<String, Any>> {
-        TODO("Not yet implemented")
+        return emptyList()
     }
 
 }

@@ -2,27 +2,29 @@ package com.datnguyen.a76.mealideal.core.appfirebase
 
 class FbIosAuth: FbAuth {
     override suspend fun signInWithEmail(email: String, password: String): Boolean {
-        TODO("Not yet implemented")
+        return true
     }
 
     override suspend fun signUpWithEmail(email: String, password: String): Boolean {
-        TODO("Not yet implemented")
+        return true
     }
 
     override suspend fun signOut() {
-        TODO("Not yet implemented")
+
     }
 
     override fun getCurrentUser(): FbUser? {
-        TODO("Not yet implemented")
+        return null
     }
 
     override suspend fun sendPasswordReset(email: String) {
-        TODO("Not yet implemented")
+
     }
 
     override suspend fun signInWithGoogle(googleIdToken: String): FbUser {
-        TODO("Not yet implemented")
+       return FbUser(
+           "", "", "", ""
+       )
 //        return try {
 //            // 1. Configure Google Sign In
 //            GIDSignIn.sharedInstance.configuration = GIDConfiguration(

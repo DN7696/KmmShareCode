@@ -25,7 +25,6 @@ struct iOSApp: App {
         WindowGroup {
             ContentView()
           Button("Crash") {
-            Firebase.crashlytics.sendUnsentReports()
             fatalError("Crash was triggered")
           }
         }

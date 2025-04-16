@@ -10,6 +10,8 @@
 		058557BB273AAA24004C7B11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557BA273AAA24004C7B11 /* Assets.xcassets */; };
 		058557D9273AAEEB004C7B11 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */; };
 		2152FB042600AC8F00CF470E /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2152FB032600AC8F00CF470E /* iOSApp.swift */; };
+		700E706C2DB000DB00F3B298 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 700E706B2DB000DB00F3B298 /* Localizable.xcstrings */; };
+		700E706E2DB001DE00F3B298 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 700E706D2DB001DE00F3B298 /* InfoPlist.xcstrings */; };
 		703DC73E2DAD62F200170EE6 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 703DC73D2DAD62F200170EE6 /* GoogleService-Info.plist */; };
 		705224922DA818770094F8D5 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 705224912DA818770094F8D5 /* FirebaseAnalytics */; };
 		705224942DA818770094F8D5 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 705224932DA818770094F8D5 /* FirebaseAppCheck */; };
@@ -29,6 +31,8 @@
 		058557BA273AAA24004C7B11 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		2152FB032600AC8F00CF470E /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
+		700E706B2DB000DB00F3B298 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		700E706D2DB001DE00F3B298 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		703DC73D2DAD62F200170EE6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		7555FF7B242A565900829871 /* Mealideal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mealideal.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7555FF82242A565900829871 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -100,6 +104,8 @@
 				7555FF8C242A565B00829871 /* Info.plist */,
 				2152FB032600AC8F00CF470E /* iOSApp.swift */,
 				058557D7273AAEEB004C7B11 /* Preview Content */,
+				700E706B2DB000DB00F3B298 /* Localizable.xcstrings */,
+				700E706D2DB001DE00F3B298 /* InfoPlist.xcstrings */,
 			);
 			path = iosApp;
 			sourceTree = "<group>";
@@ -170,6 +176,7 @@
 			knownRegions = (
 				en,
 				Base,
+				vi,
 			);
 			mainGroup = 7555FF72242A565900829871;
 			packageReferences = (
@@ -191,6 +198,8 @@
 			files = (
 				058557D9273AAEEB004C7B11 /* Preview Assets.xcassets in Resources */,
 				058557BB273AAA24004C7B11 /* Assets.xcassets in Resources */,
+				700E706C2DB000DB00F3B298 /* Localizable.xcstrings in Resources */,
+				700E706E2DB001DE00F3B298 /* InfoPlist.xcstrings in Resources */,
 				703DC73E2DAD62F200170EE6 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
