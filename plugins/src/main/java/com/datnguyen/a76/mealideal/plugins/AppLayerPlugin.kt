@@ -83,6 +83,7 @@ class AppLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("koin-android").get())
                     implementation(libs.findLibrary("koin-android-compose").get())
+                    implementation(libs.findLibrary("activity-ktx").get())
 
                     implementation(target.dependencies.platform(libs.findLibrary("firebase-android-bom").get()))
                     implementation(libs.findLibrary("firebase-android-crashlytics-ktx").get())
@@ -121,6 +122,12 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("decompose").get())
                     implementation(libs.findLibrary("decompose-extensions-compose").get())
 
+                    implementation(libs.findLibrary("moko-permission").get())
+                    implementation(libs.findLibrary("moko-permission-compose").get())
+                    implementation(libs.findLibrary("moko-permission-gallery").get())
+                    implementation(libs.findLibrary("moko-permission-notification").get())
+                    implementation(libs.findLibrary("moko-permission-storage").get())
+                    implementation(libs.findLibrary("moko-permission-location").get())
 //                    implementation(libs.findLibrary("gitlixve-firebase-kotlin-crashlytics").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-common").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-firestore").get())

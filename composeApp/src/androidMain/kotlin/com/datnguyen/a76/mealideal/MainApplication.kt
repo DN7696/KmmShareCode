@@ -18,7 +18,6 @@ import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.appcheck.FirebaseAppCheck
-import com.google.firebase.appcheck.appCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
 import com.google.firebase.crashlytics.FirebaseCrashlytics
@@ -34,7 +33,6 @@ import org.koin.dsl.module
 
 
 class MainApplication : Application(), KoinComponent {
-
 
     override fun onCreate() {
         super.onCreate()

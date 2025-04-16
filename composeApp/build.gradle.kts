@@ -19,6 +19,7 @@ kotlin {
             // THIẾU PHẦN GENERATE CODE -> chưa làm đc
             implementation(compose.components.resources)
 
+            implementation(projects.core.common)
             implementation(projects.core.nativelib)
             implementation(projects.core.network)
             implementation(projects.core.data)

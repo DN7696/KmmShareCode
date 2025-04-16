@@ -85,7 +85,7 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("androidx-ui-tooling-preview").get())
 
                     implementation(libs.findLibrary("kotlinx-coroutines-android").get())
-
+                    implementation(libs.findLibrary("activity-ktx").get())
                     implementation(libs.findLibrary("koin-android").get())
                     implementation(libs.findLibrary("koin-android-compose").get())
 
@@ -136,6 +136,12 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("coil3-network-ktor").get())
                     implementation(libs.findLibrary("coil3-mp").get())
 
+                    implementation(libs.findLibrary("moko-permission").get())
+                    implementation(libs.findLibrary("moko-permission-compose").get())
+                    implementation(libs.findLibrary("moko-permission-gallery").get())
+                    implementation(libs.findLibrary("moko-permission-notification").get())
+                    implementation(libs.findLibrary("moko-permission-storage").get())
+                    implementation(libs.findLibrary("moko-permission-location").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-common").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-firestore").get())

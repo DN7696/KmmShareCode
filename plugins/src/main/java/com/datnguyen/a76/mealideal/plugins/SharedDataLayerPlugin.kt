@@ -113,9 +113,9 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("delight-runtime").get())
                     implementation(libs.findLibrary("delight-coroutines").get())
 
-                    implementation(libs.findLibrary("multiplatform-settings").get())
-                    implementation(libs.findLibrary("multiplatform-settings-no-arg").get())
-                    implementation(libs.findLibrary("multiplatform-settings-coroutines").get())
+                    api(libs.findLibrary("multiplatform-settings").get())
+                    api(libs.findLibrary("multiplatform-settings-no-arg").get())
+                    api(libs.findLibrary("multiplatform-settings-coroutines").get())
 
 ////                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-common").get())
