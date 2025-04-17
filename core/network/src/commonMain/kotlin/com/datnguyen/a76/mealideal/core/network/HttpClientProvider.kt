@@ -1,5 +1,8 @@
 package com.datnguyen.a76.mealideal.core.network
 
+import com.datnguyen.a76.mealideal.core.domain.usecase.IGetAiKeyUseCase
+import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
+import com.datnguyen.a76.mealideal.core.network.interceptors.applyApiKeyInterceptor
 import com.datnguyen.a76.mealideal.core.network.interceptors.applyResponseAuthInterceptor
 import com.datnguyen.a76.mealideal.core.network.interceptors.applyRetryInterceptor
 import com.datnguyen.a76.mealideal.core.network.utils.InstantSerializer
@@ -19,7 +22,10 @@ import kotlinx.serialization.modules.SerializersModule
 
 expect val requestLogger: Logger
 
-class HttpClientProvider {
+class HttpClientProvider(
+    private val getCurrentUserUseCase: IGetCurrentUserUseCase,
+    private val getAiKeyUseCase: IGetAiKeyUseCase
+) {
 
     val httpClient: HttpClient = HttpClient {
 
@@ -51,7 +57,7 @@ class HttpClientProvider {
             socketTimeoutMillis = timeout
         }
 
-
+        applyApiKeyInterceptor(getCurrentUserUseCase, getAiKeyUseCase)
 //        applyResponseAuthInterceptor()
 //        applyRetryInterceptor()
     }

@@ -14,10 +14,8 @@ class SignOutUseCase(
     private val deleteAiKeyUseCase: IDeleteAiKeyUseCase
 ) : ISignOutUseCase {
     override suspend fun invoke(): AppResult<Unit> {
-        val result = authGateway.signOut()
-        result.doOnSuccess {
+        return authGateway.signOut().doOnSuccess {
             deleteAiKeyUseCase.invoke()
         }
-        return result
     }
 }

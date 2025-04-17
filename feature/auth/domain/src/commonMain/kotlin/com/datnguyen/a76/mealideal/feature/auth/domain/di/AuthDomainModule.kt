@@ -24,7 +24,7 @@ val provideAuthFeatureDomainModule = module {
         LoginSuspendUseCase(get())
     }
     factory<ISignInWithEmailUseCase> {
-        SignInWithEmailUseCase(get())
+        SignInWithEmailUseCase(get(), get())
     }
     factory<ISignUpWithEmailUseCase> {
         SignUpWithEmailUseCase(get())
@@ -36,6 +36,6 @@ val provideAuthFeatureDomainModule = module {
         SendPasswordResetUseCase(get())
     }
     factory<ISignInWithGoogleUseCase> {
-        SignInWithGoogleUseCase(get())
+        SignInWithGoogleUseCase(get(), get())
     }
 }

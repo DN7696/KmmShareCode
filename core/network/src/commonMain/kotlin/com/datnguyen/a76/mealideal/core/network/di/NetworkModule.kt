@@ -5,6 +5,6 @@ import org.koin.dsl.module
 
 val provideHttpClientModule = module {
     factory {
-        HttpClientProvider().httpClient
+        HttpClientProvider(get(), get()).httpClient
     }
 }

@@ -43,6 +43,7 @@ import dev.icerock.moko.permissions.notifications.REMOTE_NOTIFICATION
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.getKoin
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 @Preview
@@ -58,14 +59,16 @@ fun App(appStackHost: AppStackHost) {
         val lifecycleOwner = LocalLifecycleOwner.current
         val permissionDataSetting: SettingsFactory = koinInject()
 
-        val viewModel: AppPermissionViewModel = viewModel {
+        val appPermissionViewModel: AppPermissionViewModel = viewModel {
             AppPermissionViewModel(controller, permissionDataSetting)
         }
+
+        val appViewModel: AppViewModel = koinViewModel()
 
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_RESUME) {
-                    viewModel.checkCurrentPermissionState()
+                    appPermissionViewModel.checkCurrentPermissionState()
                 }
             }
             lifecycleOwner.lifecycle.addObserver(observer)
@@ -75,10 +78,10 @@ fun App(appStackHost: AppStackHost) {
         }
         BindEffect(controller)
 
-        val permissionStates by viewModel.permissionStates.collectAsState()
-        val allPermissionsGranted = viewModel.areAllPermissionsGranted()
-        val showPermissionDialog by viewModel.showPermissionDialog.collectAsState()
-        val showPermissionUI by viewModel.showPermissionUI.collectAsState()
+        val permissionStates by appPermissionViewModel.permissionStates.collectAsState()
+        val allPermissionsGranted = appPermissionViewModel.areAllPermissionsGranted()
+        val showPermissionDialog by appPermissionViewModel.showPermissionDialog.collectAsState()
+        val showPermissionUI by appPermissionViewModel.showPermissionUI.collectAsState()
 
         Box(modifier = Modifier.fillMaxSize()) {
             AnimatedVisibility(
@@ -109,7 +112,7 @@ fun App(appStackHost: AppStackHost) {
                         permissionType = Permission.REMOTE_NOTIFICATION,
                         state = permissionStates[Permission.REMOTE_NOTIFICATION]
                             ?: PermissionState.NotDetermined,
-                        onRequestPermission = { viewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION) },
+                        onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION) },
                         onOpenSettings = { controller.openAppSettings() }
                     )
 
@@ -120,7 +123,7 @@ fun App(appStackHost: AppStackHost) {
                         permissionType = Permission.LOCATION,
                         state = permissionStates[Permission.LOCATION]
                             ?: PermissionState.NotDetermined,
-                        onRequestPermission = { viewModel.provideOrRequestPermission(Permission.LOCATION) },
+                        onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION) },
                         onOpenSettings = { controller.openAppSettings() }
                     )
                 }
@@ -128,16 +131,16 @@ fun App(appStackHost: AppStackHost) {
 
             if (showPermissionDialog == true && showPermissionUI != true) {
                 AlertDialog(
-                    onDismissRequest = { viewModel.onPermissionDialogCancel() },
+                    onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
                     title = { Text("Permission Required") },
                     text = { Text("Some permissions are required for better experience. Would you like to grant them?") },
                     confirmButton = {
-                        TextButton(onClick = { viewModel.onPermissionDialogConfirm() }) {
+                        TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
                             Text("OK")
                         }
                     },
                     dismissButton = {
-                        TextButton(onClick = { viewModel.onPermissionDialogCancel() }) {
+                        TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
                             Text("Cancel")
                         }
                     }

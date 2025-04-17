@@ -13,6 +13,7 @@ import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFacto
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.repository.CurrentUserRepository
 import com.datnguyen.a76.mealideal.core.data.utils.safeApiCall
+import com.datnguyen.a76.mealideal.core.domain.gateway.CurrentUserGateway
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
@@ -36,7 +37,7 @@ class AuthRepository(
     private val nativeAuth: FbAuth,
     private val nativeAnalytics: FbAnalytics,
     private val nativeFireStore: FbFireStore,
-    private val currentUserRepository: CurrentUserRepository
+    private val currentUserRepository: CurrentUserGateway
 ) : AuthGateway {
     private val normalSettings = defaultFactory.create("normal_settings")
     private val secureSettings = encryptedFactory.create("secure_settings")
