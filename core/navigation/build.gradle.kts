@@ -9,7 +9,8 @@ android {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.core.common)
+            implementation(projects.core.presentation)
+            implementation(projects.core.domain)
 //            implementation(projects.core.data)
             implementation(projects.core.resources)
             implementation(projects.core.appdesign)

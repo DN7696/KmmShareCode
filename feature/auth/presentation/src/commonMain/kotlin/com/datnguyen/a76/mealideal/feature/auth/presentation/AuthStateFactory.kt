@@ -2,13 +2,7 @@ package com.datnguyen.a76.mealideal.feature.auth.presentation
 
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
-import com.datnguyen.a76.mealideal.core.presentation.handleResult
-import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.IGetCurrentUserUseCase
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
+import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
 
 class AuthStateFactory(
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,

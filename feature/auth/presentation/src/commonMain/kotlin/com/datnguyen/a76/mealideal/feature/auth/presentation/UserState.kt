@@ -1,7 +1,7 @@
 package com.datnguyen.a76.mealideal.feature.auth.presentation
 
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
-import com.datnguyen.a76.mealideal.feature.auth.domain.model.User
+import com.datnguyen.a76.mealideal.core.domain.model.User
 
 data class UserState(
     val users: String = "",

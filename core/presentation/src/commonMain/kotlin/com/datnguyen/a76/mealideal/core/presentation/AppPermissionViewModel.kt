@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.core.common.permission
+package com.datnguyen.a76.mealideal.core.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

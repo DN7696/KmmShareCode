@@ -4,8 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.handleResult
-import com.datnguyen.a76.mealideal.feature.auth.domain.model.User
-import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.IGetCurrentUserUseCase
+import com.datnguyen.a76.mealideal.core.domain.model.User
+import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISendPasswordResetUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignInWithEmailUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignInWithGoogleUseCase

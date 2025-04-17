@@ -7,7 +7,7 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pop
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
-import com.datnguyen.a76.mealideal.core.common.AnySerializer
+import com.datnguyen.a76.mealideal.core.domain.AnySerializer
 import com.datnguyen.a76.mealideal.core.navigation.IAppNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigatorFactory

@@ -1,7 +1,5 @@
 package com.datnguyen.a76.mealideal.feature.auth.domain.di
 
-import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.GetCurrentUserUseCaseUseCase
-import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.IGetCurrentUserUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ILoginFlowUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ILoginSuspendUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISendPasswordResetUseCase
@@ -32,13 +30,10 @@ val provideAuthFeatureDomainModule = module {
         SignUpWithEmailUseCase(get())
     }
     factory<ISignOutUseCase> {
-        SignOutUseCase(get())
+        SignOutUseCase(get(), get())
     }
     factory<ISendPasswordResetUseCase> {
         SendPasswordResetUseCase(get())
-    }
-    factory<IGetCurrentUserUseCase> {
-        GetCurrentUserUseCaseUseCase(get())
     }
     factory<ISignInWithGoogleUseCase> {
         SignInWithGoogleUseCase(get())

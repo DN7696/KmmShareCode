@@ -91,7 +91,7 @@ class SharedDomainLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("kotlinx-coroutines-core").get())
                     implementation(libs.findLibrary("kotlinx-datetime").get())
-
+                    implementation(libs.findLibrary("ktor-serialization-kotlinx-json").get())
                     implementation(libs.findLibrary("koin-core").get())
                 }
             }

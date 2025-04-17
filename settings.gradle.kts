@@ -35,7 +35,6 @@ include(":config")
 
 include(":core:appfirebase")
 include(":core:nativelib")
-include(":core:common")
 include(":core:data")
 include(":core:domain")
 include(":core:presentation")

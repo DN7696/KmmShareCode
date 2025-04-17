@@ -90,6 +90,7 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("firebase-android-fcm").get())
                     implementation(libs.findLibrary("firebase-android-auth").get())
                     implementation(libs.findLibrary("firebase-android-firestore").get())
+                    implementation(libs.findLibrary("firebase-android-functions").get())
                     implementation(libs.findLibrary("firebase-analytics-ktx").get())
                     implementation(libs.findLibrary("firebase-android-appcheck").get())
                     implementation(libs.findLibrary("firebase-android-appcheck-debug").get())

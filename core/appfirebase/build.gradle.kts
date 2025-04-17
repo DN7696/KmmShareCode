@@ -22,6 +22,7 @@ kotlin {
             implementation(libs.firebase.android.auth)
             implementation(libs.firebase.android.google.auth)
             implementation(libs.firebase.android.firestore)
+            implementation(libs.firebase.android.functions)
         }
 
         iosMain.dependencies {

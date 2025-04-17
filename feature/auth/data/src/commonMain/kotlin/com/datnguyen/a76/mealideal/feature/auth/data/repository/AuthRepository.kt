@@ -11,13 +11,13 @@ import com.datnguyen.a76.mealideal.core.data.db.LocalDatabase
 import com.datnguyen.a76.mealideal.core.data.db.RocketLaunch
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
+import com.datnguyen.a76.mealideal.core.data.repository.CurrentUserRepository
 import com.datnguyen.a76.mealideal.core.data.utils.safeApiCall
-import com.datnguyen.a76.mealideal.core.data.utils.safeApiCallFlow
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
 import com.datnguyen.a76.mealideal.feature.auth.domain.AuthGateway
-import com.datnguyen.a76.mealideal.feature.auth.domain.model.User
+import com.datnguyen.a76.mealideal.core.domain.model.User
 //import dev.gitlive.firebase.Firebase
 //import dev.gitlive.firebase.firestore.FirebaseFirestoreException
 //import dev.gitlive.firebase.messaging.messaging
@@ -35,7 +35,8 @@ class AuthRepository(
     private val nativeFcm: FbMessenger,
     private val nativeAuth: FbAuth,
     private val nativeAnalytics: FbAnalytics,
-    private val nativeFireStore: FbFireStore
+    private val nativeFireStore: FbFireStore,
+    private val currentUserRepository: CurrentUserRepository
 ) : AuthGateway {
     private val normalSettings = defaultFactory.create("normal_settings")
     private val secureSettings = encryptedFactory.create("secure_settings")
@@ -144,7 +145,7 @@ class AuthRepository(
             nativeAnalytics.setUserProperty(AnalyticsEvent.LOGIN, "mY user properties")
 
             // return res
-            val user = getCurrentUser()
+            val user = currentUserRepository.getCurrentUser()
             return user
         } else {
             return AppResult.Error(ErrorEntity.CommonError(message = "Login error", errorType = ErrorType.AUTH))
@@ -159,29 +160,19 @@ class AuthRepository(
         return AppResult.Success(nativeAuth.signOut())
     }
 
-    override fun getCurrentUser(): AppResult<User?> {
-        val authUser = nativeAuth.getCurrentUser()
-        return AppResult.Success(authUser?.let {
-            User(
-                uid = authUser.uid,
-                photoUrl = authUser.photoUrl,
-                displayName = authUser.displayName,
-                email = authUser.email,
-            )
-        })
-    }
-
     override suspend fun sendPasswordReset(email: String): AppResult<Unit> {
         return AppResult.Success(nativeAuth.sendPasswordReset(email))
     }
 
     override suspend fun signInWithGoogle(googleIdToken: String): AppResult<User?> {
         val authUser = nativeAuth.signInWithGoogle(googleIdToken)
-        return AppResult.Success(User(
+        return AppResult.Success(
+            User(
             uid = authUser.uid,
             photoUrl = authUser.photoUrl,
             displayName = authUser.displayName,
             email = authUser.email,
-        ))
+        )
+        )
     }
 }

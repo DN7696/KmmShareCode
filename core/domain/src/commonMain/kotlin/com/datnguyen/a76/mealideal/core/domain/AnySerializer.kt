@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.core.common
+package com.datnguyen.a76.mealideal.core.domain
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind

@@ -20,6 +20,18 @@ fun <T, NewType> AppResult<T>.mapResultToType(
     }
 }
 
+fun <T> AppResult<T>.doOnSuccess(action: (Success<T>) -> Unit) {
+    if (this is Success) {
+        action(this)
+    }
+}
+
+fun <T> AppResult<T>.doOnError(action: (Error<T>) -> Unit) {
+    if (this is Error) {
+        action(this)
+    }
+}
+
 sealed class SuccessDataType {
 
     data object FromApi: SuccessDataType()

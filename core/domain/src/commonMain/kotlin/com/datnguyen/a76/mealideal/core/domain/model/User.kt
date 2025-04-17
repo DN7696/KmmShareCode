@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.feature.auth.domain.model
+package com.datnguyen.a76.mealideal.core.domain.model
 
 data class User(
     val uid: String,

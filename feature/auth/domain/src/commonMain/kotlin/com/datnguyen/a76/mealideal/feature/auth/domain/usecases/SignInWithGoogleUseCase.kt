@@ -4,8 +4,7 @@ import com.datnguyen.a76.mealideal.core.domain.exception.DomainErrorType.Invalid
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.feature.auth.domain.AuthGateway
-import com.datnguyen.a76.mealideal.feature.auth.domain.model.User
-import kotlinx.coroutines.flow.Flow
+import com.datnguyen.a76.mealideal.core.domain.model.User
 
 fun interface ISignInWithGoogleUseCase : suspend (String?) ->  AppResult<User?>
 

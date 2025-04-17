@@ -6,9 +6,11 @@ import com.arkivanov.decompose.DefaultComponentContext
 import com.arkivanov.essenty.lifecycle.ApplicationLifecycle
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
+import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
 import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbIosAnalytics
 import com.datnguyen.a76.mealideal.core.appfirebase.FbIosAuth
+import com.datnguyen.a76.mealideal.core.appfirebase.FbIosCloudFunctions
 import com.datnguyen.a76.mealideal.core.appfirebase.FbIosFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbIosMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
@@ -73,5 +75,8 @@ private val iosFlatFormFirebaseModule = module {
     }
     single<FbFireStore> {
         FbIosFireStore()
+    }
+    single<FbCloudFunc> {
+        FbIosCloudFunctions()
     }
 }

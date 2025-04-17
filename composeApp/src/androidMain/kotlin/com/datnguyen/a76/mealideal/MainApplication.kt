@@ -7,7 +7,9 @@ import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAuth
 import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
+import com.datnguyen.a76.mealideal.core.appfirebase.FbAndroidCloudFunctions
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
+import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
 import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
@@ -103,5 +105,8 @@ private val androidFlatFormFirebaseModule = module {
     }
     single<FbFireStore> {
         AndroidFbFireStore()
+    }
+    single<FbCloudFunc> {
+        FbAndroidCloudFunctions()
     }
 }
