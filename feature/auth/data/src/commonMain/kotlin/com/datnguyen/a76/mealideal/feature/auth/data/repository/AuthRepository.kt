@@ -66,7 +66,7 @@ class AuthRepository(
 //            contentType(ContentType.Application.Json)
 //            setBody(body)
 //            setRetryPolicy(RetryPolicy())
-            }.toString()
+            }
         }
     }
 

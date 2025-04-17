@@ -1,9 +1,23 @@
 package com.datnguyen.a76.mealideal.core.domain.result
 
-sealed class AppResult<out R> {
+import com.datnguyen.a76.mealideal.core.domain.result.AppResult.Error
+import com.datnguyen.a76.mealideal.core.domain.result.AppResult.Loading
+import com.datnguyen.a76.mealideal.core.domain.result.AppResult.Success
+
+sealed class AppResult<T> {
     data class Success<T>(val data: T, var successDataType: SuccessDataType = SuccessDataType.FromApi) : AppResult<T>()
-    data class Error(val errorEntity: ErrorEntity) : AppResult<Nothing>()
+    data class Error<T>(val errorEntity: ErrorEntity) : AppResult<T>()
     class Loading<T> : AppResult<T>()
+}
+
+fun <T, NewType> AppResult<T>.mapResultToType(
+    mapper: (T) -> NewType
+): AppResult<NewType> {
+    return when(this) {
+        is Loading -> Loading()
+        is Error -> Error(this.errorEntity)
+        is Success -> Success(mapper(this.data))
+    }
 }
 
 sealed class SuccessDataType {

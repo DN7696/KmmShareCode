@@ -52,7 +52,7 @@ class HttpClientProvider {
         }
 
 
-        applyResponseAuthInterceptor()
-        applyRetryInterceptor()
+//        applyResponseAuthInterceptor()
+//        applyRetryInterceptor()
     }
 }

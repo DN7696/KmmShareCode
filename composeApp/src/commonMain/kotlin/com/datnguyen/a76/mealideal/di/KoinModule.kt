@@ -5,6 +5,9 @@ import com.datnguyen.a76.mealideal.core.network.di.provideHttpClientModule
 import com.datnguyen.a76.mealideal.feature.auth.data.di.provideAuthFeatureDataModule
 import com.datnguyen.a76.mealideal.feature.auth.domain.di.provideAuthFeatureDomainModule
 import com.datnguyen.a76.mealideal.feature.auth.presentation.di.provideAuthFeaturePresentationModule
+import com.datnguyen.a76.mealideal.feature.main.home.domain.di.provideHomeFeatureDomainModule
+import com.datnguyen.a76.mealideal.feature.main.home.data.di.provideHomeFeatureDataModule
+import com.datnguyen.a76.mealideal.feature.main.home.presentation.di.provideHomeFeaturePresentationModule
 import org.koin.dsl.module
 
 fun sharedPlatformKoinModules() = listOf(
@@ -15,6 +18,10 @@ fun sharedPlatformKoinModules() = listOf(
     provideAuthFeaturePresentationModule,
     provideAuthFeatureDomainModule,
     provideAuthFeatureDataModule,
+
+    provideHomeFeatureDataModule,
+    provideHomeFeatureDomainModule,
+    provideHomeFeaturePresentationModule
 )
 
 

@@ -20,6 +20,7 @@ kotlin {
             buildConfigField(FieldSpec.Type.STRING, "MY_API_KEY_DEV", apiKey)
             buildConfigField(FieldSpec.Type.BOOLEAN, "IS_DEBUG", true.toString())
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_DEBUG"))
+            buildConfigField(FieldSpec.Type.STRING, "AI_KEY", getLocalProperty("AI_KEY"))
         }
 
         defaultConfigs("release") {
@@ -27,6 +28,7 @@ kotlin {
             buildConfigField(FieldSpec.Type.STRING, "MY_API_KEY_PRO", apiKey)
             buildConfigField(FieldSpec.Type.BOOLEAN, "IS_DEBUG", false.toString())
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_RELEASE"))
+            buildConfigField(FieldSpec.Type.STRING, "AI_KEY", getLocalProperty("AI_KEY"))
         }
 
 //        targetConfigs {

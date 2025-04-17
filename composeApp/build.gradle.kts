@@ -31,6 +31,10 @@ kotlin {
             implementation(projects.feature.auth.presentation)
             implementation(projects.feature.auth.data)
             implementation(projects.feature.auth.domain)
+
+            implementation(projects.feature.main.home.presentation)
+            implementation(projects.feature.main.home.data)
+            implementation(projects.feature.main.home.domain)
         }
 
 

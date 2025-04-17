@@ -14,14 +14,16 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import kotlinx.io.IOException
+import kotlinx.serialization.json.Json
 
-suspend fun <T> safeApiCall(
+suspend inline fun <reified T> safeApiCall(
     defaultDispatcher: CoroutineDispatcher? = null,
-    apiCall: suspend () -> T
+    crossinline apiCall: suspend () -> HttpResponse
 ): AppResult<T> {
     return try {
+        val json = Json { ignoreUnknownKeys = true }
         val response = withContext(defaultDispatcher ?: Dispatchers.IO) {
-            apiCall()
+            json.decodeFromString<T>(apiCall().toString())
         }
         when (response) {
             is HttpResponse -> {
@@ -63,10 +65,10 @@ suspend fun <T> safeApiCall(
  * 1. Emit() in catch block
  * 2. Let catch{} before flowOn()
  */
-fun <T> safeApiCallFlow(
+inline fun <reified T> safeApiCallFlow(
     defaultDispatcher: CoroutineDispatcher? = null,
-    apiCall: suspend () -> T
+    crossinline apiCall: suspend () -> HttpResponse
 ): Flow<AppResult<T>> = flow {
     emit(AppResult.Loading())
-    emit(safeApiCall(defaultDispatcher) { apiCall() })
+    emit(safeApiCall<T>(defaultDispatcher) { apiCall() })
 }.flowOn(defaultDispatcher ?: Dispatchers.Main)

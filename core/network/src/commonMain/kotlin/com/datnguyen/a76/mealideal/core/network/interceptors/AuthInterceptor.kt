@@ -11,13 +11,6 @@ import io.ktor.client.request.takeFrom
 fun HttpClientConfig<*>.applyResponseAuthInterceptor() {
 
     HttpResponseValidator {
-        validateResponse { response ->
-            if (response.status == HttpStatusCode.Unauthorized) {
-                // Nếu token hết hạn -> ném lỗi để xử lý ở dưới
-                throw RefreshTokenException()
-            }
-        }
-
         handleResponseExceptionWithRequest { cause, request ->
             if (cause is RefreshTokenException) {
                 // Gọi API refresh token ở đây
@@ -34,6 +27,13 @@ fun HttpClientConfig<*>.applyResponseAuthInterceptor() {
 
                 // Gửi lại request với token mới
                 request.call.client.request(newRequest)
+            }
+        }
+
+        validateResponse { response ->
+            if (response.status == HttpStatusCode.Unauthorized) {
+                // Nếu token hết hạn -> ném lỗi để xử lý ở dưới
+                throw RefreshTokenException()
             }
         }
     }

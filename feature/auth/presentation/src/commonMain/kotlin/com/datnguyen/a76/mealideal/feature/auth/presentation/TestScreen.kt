@@ -78,12 +78,6 @@ class RegisterScreen : IRegisterScreen {
 
 }
 
-class HomeTabScreen : IHomeTabScreen {
-    @Composable
-    override fun getScreen(navController: IHomeTabNavigator, modifier: Modifier) {
-        Text("HOMMEEEE")
-    }
-}
 
 class SettingTabScreen : ISettingTabScreen {
     @Composable

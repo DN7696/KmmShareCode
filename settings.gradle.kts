@@ -45,6 +45,9 @@ include(":core:appdesign")
 include(":core:navigation")
 
 include(":feature:main:home:presentation")
+include(":feature:main:home:domain")
+include(":feature:main:home:data")
+
 include(":feature:main:setting:presentation")
 
 include(":feature:auth:presentation")
