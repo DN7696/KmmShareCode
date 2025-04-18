@@ -1,0 +1,54 @@
+package com.datnguyen.a76.mealideal.core.navigation.stackhost
+
+import com.arkivanov.decompose.ComponentContext
+import com.arkivanov.decompose.router.stack.ChildStack
+import com.arkivanov.decompose.router.stack.StackNavigation
+import com.arkivanov.decompose.router.stack.childStack
+import com.arkivanov.decompose.value.Value
+import com.datnguyen.a76.mealideal.core.navigation.IAppNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigatorFactory
+import kotlinx.serialization.Serializable
+import org.koin.mp.KoinPlatform.getKoin
+
+interface IOnBoardingStackHost {
+    val stackNavObservable: Value<ChildStack<*, IAppNavigator>>
+
+    @Serializable
+    sealed interface StackItem {
+
+        @Serializable
+        data object Onboarding : StackItem
+    }
+}
+
+class DefaultOnboardingStackHost(
+    componentContext: ComponentContext,
+) : IOnBoardingStackHost, ComponentContext by componentContext {
+
+    // Push and pop Route here
+    // Then stackNavObservable will be triggered
+    private val stackNavSource = StackNavigation<IOnBoardingStackHost.StackItem>()
+
+    override val stackNavObservable: Value<ChildStack<*, IAppNavigator>> = childStack(
+        key = "OnboardingFlowStack",
+        source = stackNavSource,
+        serializer = IOnBoardingStackHost.StackItem.serializer(),
+        initialConfiguration = IOnBoardingStackHost.StackItem.Onboarding,
+        handleBackButton = true,
+        childFactory = ::child,
+    )
+
+    private fun child(
+        stackItem: IOnBoardingStackHost.StackItem,
+        componentContext: ComponentContext
+    ): IAppNavigator {
+        val onBoardingScreenNavigatorFactory = getKoin().get<IOnboardingNavigatorFactory>()
+
+        return when (stackItem) {
+            IOnBoardingStackHost.StackItem.Onboarding -> onBoardingScreenNavigatorFactory.getScreenNavigator(
+                componentContext = componentContext,
+                onGoToMain = {  }
+            )
+        }
+    }
+}

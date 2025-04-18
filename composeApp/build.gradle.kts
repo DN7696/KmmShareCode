@@ -35,8 +35,16 @@ kotlin {
             implementation(projects.feature.main.home.data)
             implementation(projects.feature.main.home.domain)
 
+            implementation(projects.feature.main.setting.presentation)
+            implementation(projects.feature.main.setting.data)
+            implementation(projects.feature.main.setting.domain)
+
             implementation(projects.feature.main.metrics.data)
             implementation(projects.feature.main.metrics.domain)
+
+            implementation(projects.feature.onboarding.data)
+            implementation(projects.feature.onboarding.domain)
+            implementation(projects.feature.onboarding.presentation)
         }
 
 

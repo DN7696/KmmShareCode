@@ -12,6 +12,9 @@ import com.datnguyen.a76.mealideal.feature.main.home.data.di.provideHomeFeatureD
 import com.datnguyen.a76.mealideal.feature.main.home.presentation.di.provideHomeFeaturePresentationModule
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.di.provideMetricsDataModule
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.di.provideMetricsDomainModule
+import com.datnguyen.a76.mealideal.feature.onboarding.data.di.provideOnboardingDataModule
+import com.datnguyen.a76.mealideal.feature.onboarding.domain.di.provideOnboardingDomainModule
+import com.datnguyen.a76.mealideal.feature.onboarding.presentation.di.provideOnboardingFeaturePresentationModule
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -30,7 +33,11 @@ fun sharedPlatformKoinModules() = listOf(
     provideHomeFeaturePresentationModule,
 
     provideMetricsDataModule,
-    provideMetricsDomainModule
+    provideMetricsDomainModule,
+
+    provideOnboardingDomainModule,
+    provideOnboardingDataModule,
+    provideOnboardingFeaturePresentationModule
 )
 
 

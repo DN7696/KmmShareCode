@@ -7,7 +7,7 @@ sealed class ErrorEntity {
     data class CommonError(
         val code: Int? = null,
         var message: String = "",
-        val errorType: ErrorType
+        val errorType: ErrorType = ErrorType.UNKNOWN
     ): ErrorEntity()
 
     data object NetworkError : ErrorEntity()

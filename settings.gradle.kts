@@ -43,6 +43,10 @@ include(":core:resources")
 include(":core:appdesign")
 include(":core:navigation")
 
+include(":feature:onboarding:presentation")
+include(":feature:onboarding:domain")
+include(":feature:onboarding:data")
+
 include(":feature:main:home:presentation")
 include(":feature:main:home:domain")
 include(":feature:main:home:data")
@@ -51,6 +55,8 @@ include(":feature:main:metrics:domain")
 include(":feature:main:metrics:data")
 
 include(":feature:main:setting:presentation")
+include(":feature:main:setting:domain")
+include(":feature:main:setting:data")
 
 include(":feature:auth:presentation")
 include(":feature:auth:domain")

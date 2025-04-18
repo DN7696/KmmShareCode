@@ -21,25 +21,36 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigator
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.main.MainWrapperStackEntry
 import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.IOnboardingStateFactory
 import org.koin.compose.koinInject
 
 @Composable
 fun RootStackEntry(
     appStackHost: AppStackHost,
     authStateFactory: IAuthStateFactory,
+    onboardingStateFactory: IOnboardingStateFactory,
     modifier: Modifier = Modifier,
 ) {
     var authState by rememberSaveable { mutableStateOf(authStateFactory.isAuthenticated()) }
-    
+    var onBoardingState by rememberSaveable { mutableStateOf(onboardingStateFactory.isOnboarded()) }
+
     LaunchedEffect(Unit) {
         authStateFactory.observeAuthState { isAuthenticated ->
             authState = isAuthenticated
+        }
+        onboardingStateFactory.observeOnboardingState { isOnboarded ->
+            onBoardingState = isOnboarded
         }
     }
 
     if (!authState) {
         AuthStackEntry(
             component = appStackHost.authStackHost,
+            modifier = modifier
+        )
+    } else if (!onBoardingState) {
+        OnboardingStackEntry(
+            component = appStackHost.onBoardingStackHost,
             modifier = modifier
         )
     } else {

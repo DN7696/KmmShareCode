@@ -3,12 +3,18 @@ package com.datnguyen.a76.mealideal.feature.main.metrics.domain.di
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.metricregistry.MetricRegistry
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.metricregistry.MetricRegistryFactory
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.GetCurrentUserMetricsUseCase
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.GetInitialMetricsUseCase
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetCurrentUserMetricsUseCase
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetInitialMetricsUseCase
 import org.koin.dsl.module
 
 val provideMetricsDomainModule = module {
     factory<IGetCurrentUserMetricsUseCase> {
         GetCurrentUserMetricsUseCase(get())
+    }
+
+    factory<IGetInitialMetricsUseCase> {
+        GetInitialMetricsUseCase()
     }
 
     // Init registry

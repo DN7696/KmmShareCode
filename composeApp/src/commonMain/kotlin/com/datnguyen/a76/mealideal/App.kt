@@ -92,6 +92,7 @@ fun App(appStackHost: AppStackHost) {
                 RootStackEntry(
                     appStackHost = appStackHost,
                     authStateFactory = getKoin().get(),
+                    onboardingStateFactory = getKoin().get(),
                     modifier = Modifier.fillMaxSize(),
                 )
             }
