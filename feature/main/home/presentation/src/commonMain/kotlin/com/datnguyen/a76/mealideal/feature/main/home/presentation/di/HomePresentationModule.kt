@@ -8,5 +8,5 @@ import org.koin.dsl.module
 val provideHomeFeaturePresentationModule = module {
     single<IHomeTabScreen> { HomeTabScreen() }
 
-    single { ChatViewModel(get()) }
+    single { ChatViewModel(get(), get()) }
 } 

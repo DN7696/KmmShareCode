@@ -34,6 +34,9 @@ kotlin {
             implementation(projects.feature.main.home.presentation)
             implementation(projects.feature.main.home.data)
             implementation(projects.feature.main.home.domain)
+
+            implementation(projects.feature.main.metrics.data)
+            implementation(projects.feature.main.metrics.domain)
         }
 
 

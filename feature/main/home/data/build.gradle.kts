@@ -10,6 +10,7 @@ kotlin {
             implementation(projects.core.data)
 
             implementation(projects.feature.main.home.domain)
+            implementation(projects.feature.main.metrics.domain)
         }
     }
 }

@@ -4,7 +4,7 @@ import com.datnguyen.a76.mealideal.config.AppPublicConfig
 import com.datnguyen.a76.mealideal.core.data.utils.safeApiCall
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.domain.result.mapResultToType
-import com.datnguyen.a76.mealideal.feature.main.home.domain.ChatGateway
+import com.datnguyen.a76.mealideal.feature.main.home.domain.gateway.ChatGateway
 import io.ktor.client.HttpClient
 import io.ktor.client.request.headers
 import io.ktor.client.request.post

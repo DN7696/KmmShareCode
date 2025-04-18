@@ -6,6 +6,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.core.domain)
+            implementation(projects.feature.main.metrics.domain)
         }
     }
 }
