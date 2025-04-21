@@ -8,12 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Checkbox
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.Allergy
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.FoodPreference
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
@@ -30,7 +31,7 @@ fun EatingHistoryDetailContent(
     ) {
         Text(
             text = "Eating Preferences",
-            style = MaterialTheme.typography.body2
+            style = AppTheme.Typography.body2
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -38,7 +39,7 @@ fun EatingHistoryDetailContent(
         // Food preferences
         Text(
             text = "Dietary Preferences",
-            style = MaterialTheme.typography.h3
+            style = AppTheme.Typography.h3
         )
         FoodPreference.entries.forEach { preference ->
             Row(
@@ -64,7 +65,8 @@ fun EatingHistoryDetailContent(
                             data.preferences - preference
                         }
                         onUpdate(data.copy(preferences = newPreferences))
-                    }
+                    },
+                    colors = checkboxColors
                 )
                 Text(
                     text = preference.displayName,
@@ -78,7 +80,7 @@ fun EatingHistoryDetailContent(
         // Allergies
         Text(
             text = "Allergies",
-            style = MaterialTheme.typography.h3
+            style = AppTheme.Typography.h3
         )
         Allergy.entries.forEach { allergy ->
             Row(
@@ -104,7 +106,8 @@ fun EatingHistoryDetailContent(
                             data.allergies - allergy
                         }
                         onUpdate(data.copy(allergies = newAllergies))
-                    }
+                    },
+                    colors = checkboxColors
                 )
                 Text(
                     text = allergy.displayName,

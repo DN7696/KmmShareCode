@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.AlertDialog
 import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
@@ -28,10 +27,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.setSingletonImageLoaderFactory
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImageLoader
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppThemeProvider
 import dev.icerock.moko.permissions.Permission
 import dev.icerock.moko.permissions.PermissionState
 import dev.icerock.moko.permissions.PermissionsController
@@ -48,7 +49,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 @Preview
 fun App(appStackHost: AppStackHost) {
-    MaterialTheme {
+    AppThemeProvider {
         setSingletonImageLoaderFactory { context ->
             AppImageLoader.createImageLoader(context)
         }
@@ -167,7 +168,7 @@ fun PermissionRequestUI(
                 Permission.LOCATION -> "Location Permission"
                 else -> ""
             },
-            style = MaterialTheme.typography.h6
+            style = AppTheme.Typography.h6
         )
 
         Spacer(modifier = Modifier.height(8.dp))

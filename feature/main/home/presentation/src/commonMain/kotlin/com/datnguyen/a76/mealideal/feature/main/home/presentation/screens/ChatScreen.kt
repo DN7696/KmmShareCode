@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.feature.main.home.domain.model.ChatMessage
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -85,8 +86,8 @@ fun ChatScreen() {
 @Composable
 fun MessageBubble(message: ChatMessage) {
     val alignment = if (message.isUser) Alignment.End else Alignment.Start
-    val color = if (message.isUser) MaterialTheme.colors.primary else MaterialTheme.colors.surface
-    val contentColor = if (message.isUser) MaterialTheme.colors.onPrimary else MaterialTheme.colors.onSurface
+    val color = if (message.isUser) AppTheme.Colors.primary else AppTheme.Colors.surface
+    val contentColor = if (message.isUser) AppTheme.Colors.onPrimary else AppTheme.Colors.onSurface
 
     Column(
         modifier = Modifier

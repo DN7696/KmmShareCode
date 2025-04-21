@@ -8,13 +8,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Checkbox
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.RadioButton
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.radioButtonColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.AgeGroup
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
@@ -30,7 +32,7 @@ fun AgeDetailContent(
     ) {
         Text(
             text = "Select your age group",
-            style = MaterialTheme.typography.subtitle1
+            style = AppTheme.Typography.subtitle1
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -45,7 +47,8 @@ fun AgeDetailContent(
             ) {
                 RadioButton(
                     selected = data.ageGroup == group,
-                    onClick = { onUpdate(data.copy(ageGroup = group)) }
+                    onClick = { onUpdate(data.copy(ageGroup = group)) },
+                    colors = radioButtonColors
                 )
                 Text(
                     text = group.displayName,
@@ -64,7 +67,8 @@ fun AgeDetailContent(
                 checked = data.isExactAge,
                 onCheckedChange = { checked ->
                     onUpdate(data.copy(isExactAge = checked))
-                }
+                },
+                colors = checkboxColors
             )
             Text(
                 text = "I want to provide my exact age",

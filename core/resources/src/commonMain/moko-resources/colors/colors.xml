@@ -11,4 +11,16 @@
         <light>@color/valueColor</light>
         <dark>@color/referenceColor</dark>
     </color>
+
+    <!-- App Theme Colors (Green Tone / Light Gray Surface) -->
+    <color name="primary">#388E3C</color>      <!-- Material Green 700 -->
+    <color name="secondary">#66BB6A</color>    <!-- Material Green 400 -->
+    <color name="background">#FFFFFF</color>   <!-- White -->
+    <color name="surface">#E5E5E5</color>      <!-- Material Grey 100 (Light Gray) -->
+    <color name="error">#B71C1C</color>        <!-- Material Red 900 (Kept Red) -->
+    <color name="onPrimary">#FFFFFF</color>     <!-- White -->
+    <color name="onSecondary">#000000</color>   <!-- Black -->
+    <color name="onBackground">#000000</color>  <!-- Black -->
+    <color name="onSurface">#000000</color>     <!-- Black -->
+    <color name="onError">#FFFFFF</color>       <!-- White -->
 </resources>

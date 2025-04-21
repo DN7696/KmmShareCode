@@ -8,12 +8,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Checkbox
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.Activity
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
@@ -29,7 +30,7 @@ fun HobbiesDetailContent(
     ) {
         Text(
             text = "Hobbies and Interests",
-            style = MaterialTheme.typography.body2
+            style = AppTheme.Typography.body2
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -58,7 +59,8 @@ fun HobbiesDetailContent(
                             data.activities - activity
                         }
                         onUpdate(data.copy(activities = newActivities))
-                    }
+                    },
+                    colors = checkboxColors
                 )
                 Text(
                     text = activity.displayName,

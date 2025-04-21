@@ -16,6 +16,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.moko.resources)
             api(libs.moko.resources.compose)
+            api(libs.compose.material3)
         }
     }
 

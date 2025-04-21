@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -18,6 +17,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appColor
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appFont
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
@@ -35,7 +35,7 @@ fun MyScreen(viewModel: MyViewModel = koinViewModel()) {
         state.error != null -> {
             Text(
                 text = getErrorMessage(state.error),
-                color = MaterialTheme.colors.error
+                color = AppTheme.Colors.error
             )
         }
 

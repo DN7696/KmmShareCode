@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Checkbox
-import androidx.compose.material.MaterialTheme
+import androidx.compose.material.CheckboxColors
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.HealthCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
@@ -29,7 +31,7 @@ fun HealthDetailContent(
     ) {
         Text(
             text = "Health Conditions",
-            style = MaterialTheme.typography.h3
+            style = AppTheme.Typography.h3
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -59,7 +61,9 @@ fun HealthDetailContent(
                                 data.conditions - condition
                             }
                             onUpdate(data.copy(conditions = newConditions))
-                        }
+                        },
+                        colors = checkboxColors
+
                     )
                     Text(
                         text = condition.displayName,

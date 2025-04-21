@@ -11,11 +11,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.MaterialTheme
-import androidx.compose.material.ModalBottomSheetState
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -31,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.throttleClick
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.CommonBottomSheet
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.ErrorScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScreen
@@ -145,9 +144,9 @@ private fun MetricTag(
         modifier = Modifier
             .fillMaxWidth()
             .throttleClick(onClick = onToggle),
-        shape = MaterialTheme.shapes.medium,
-        color = if (isSelected) MaterialTheme.colors.primary
-        else MaterialTheme.colors.surface
+        shape = AppTheme.Shapes.medium,
+        color = if (isSelected) AppTheme.Colors.primary
+        else AppTheme.Colors.surface
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -158,9 +157,9 @@ private fun MetricTag(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = metricUiItem.metricData.type.toString(),
-                style = MaterialTheme.typography.body2,
-                color = if (isSelected) MaterialTheme.colors.onPrimary
-                else MaterialTheme.colors.onSurface
+                style = AppTheme.Typography.body2,
+                color = if (isSelected) AppTheme.Colors.onPrimary
+                else AppTheme.Colors.onSurface
             )
         }
     }

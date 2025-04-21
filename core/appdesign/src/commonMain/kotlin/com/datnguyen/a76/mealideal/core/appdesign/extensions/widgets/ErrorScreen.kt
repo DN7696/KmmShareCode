@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -21,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import dev.icerock.moko.resources.StringResource
 
 @Composable
@@ -45,15 +45,15 @@ fun ErrorScreen(
                     imageVector = Icons.Default.Check,
                     contentDescription = "Error",
                     modifier = Modifier.size(48.dp),
-                    tint = MaterialTheme.colors.error
+                    tint = AppTheme.Colors.error
                 )
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
             Text(
                 text = appString(errorStringResId),
-                style = MaterialTheme.typography.body1,
-                color = MaterialTheme.colors.onBackground,
+                style = AppTheme.Typography.body1,
+                color = AppTheme.Colors.onBackground,
                 textAlign = TextAlign.Center
             )
 
@@ -62,7 +62,7 @@ fun ErrorScreen(
             Button(
                 onClick = onRetry,
                 colors = ButtonDefaults.buttonColors(
-                    contentColor = MaterialTheme.colors.primary
+                    contentColor = AppTheme.Colors.primary
                 )
             ) {
                 Text(text = retryButtonText)

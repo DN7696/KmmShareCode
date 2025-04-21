@@ -7,12 +7,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Checkbox
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
 @Composable
@@ -27,7 +28,7 @@ fun LocationDetailContent(
     ) {
         Text(
             text = "Location Settings",
-            style = MaterialTheme.typography.h3
+            style = AppTheme.Typography.h3
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -35,7 +36,7 @@ fun LocationDetailContent(
         // Country selection
         Text(
             text = "Select your country",
-            style = MaterialTheme.typography.h3
+            style = AppTheme.Typography.h3
         )
         // Add country dropdown here
 
@@ -50,7 +51,8 @@ fun LocationDetailContent(
                 checked = data.usePreciseLocation,
                 onCheckedChange = { checked ->
                     onUpdate(data.copy(usePreciseLocation = checked))
-                }
+                },
+                colors = checkboxColors
             )
             Text(
                 text = "Use precise location for better recommendations",

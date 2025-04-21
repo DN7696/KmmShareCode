@@ -4,12 +4,12 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class AppSettings(
-    val theme: AppTheme,
+    val theme: AppThemeSetting,
     val language: String,
     val notifications: NotificationSettings
 )
 
-enum class AppTheme {
+enum class AppThemeSetting {
     Dark, Light
 }
 

@@ -4,12 +4,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import dev.icerock.moko.resources.compose.painterResource
 
 @Composable
@@ -40,8 +40,8 @@ fun BottomNavigationBar(
                 label = {
                     Text(
                         text = appString(navigationItem.title),
-                        style = if (navigationItem.route == currentRoute) MaterialTheme.typography.body1
-                        else MaterialTheme.typography.caption,
+                        style = if (navigationItem.route == currentRoute) AppTheme.Typography.body1
+                        else AppTheme.Typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
