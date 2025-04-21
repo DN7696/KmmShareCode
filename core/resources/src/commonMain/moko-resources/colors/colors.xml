@@ -3,6 +3,50 @@
     <!-- format: #RRGGBB[AA] or 0xRRGGBB[AA] or RRGGBB[AA] where [AA] - optional -->
     <color name="valueColor">#B02743FF</color>
     <color name="referenceColor">@color/valueColor</color>
+
+    <!-- Themed Colors -->
+    <color name="primary">
+        <light>#388E3C</light>
+        <dark>#A5D6A7</dark>
+    </color>
+    <color name="secondary">
+        <light>#66BB6A</light>
+        <dark>#81C784</dark>
+    </color>
+    <color name="background">
+        <light>#FFFFFF</light>
+        <dark>#121212</dark>
+    </color>
+    <color name="surface">
+        <light>#F5F5F5</light>
+        <dark>#212121</dark>
+    </color>
+    <color name="error">
+        <light>#B71C1C</light>
+        <dark>#CF6679</dark>
+    </color>
+    <color name="onPrimary">
+        <light>#FFFFFF</light>
+        <dark>#000000</dark>
+    </color>
+    <color name="onSecondary">
+        <light>#000000</light>
+        <dark>#000000</dark>
+    </color>
+    <color name="onBackground">
+        <light>#000000</light>
+        <dark>#FFFFFF</dark>
+    </color>
+    <color name="onSurface">
+        <light>#000000</light>
+        <dark>#FFFFFF</dark>
+    </color>
+    <color name="onError">
+        <light>#FFFFFF</light>
+        <dark>#000000</dark>
+    </color>
+
+    <!-- Các màu themedColor khác giữ nguyên -->
     <color name="themedColor">
         <light>0xB92743FF</light>
         <dark>7CCFEEFF</dark>
@@ -11,16 +55,4 @@
         <light>@color/valueColor</light>
         <dark>@color/referenceColor</dark>
     </color>
-
-    <!-- App Theme Colors (Green Tone / Light Gray Surface) -->
-    <color name="primary">#388E3C</color>      <!-- Material Green 700 -->
-    <color name="secondary">#66BB6A</color>    <!-- Material Green 400 -->
-    <color name="background">#FFFFFF</color>   <!-- White -->
-    <color name="surface">#E5E5E5</color>      <!-- Material Grey 100 (Light Gray) -->
-    <color name="error">#B71C1C</color>        <!-- Material Red 900 (Kept Red) -->
-    <color name="onPrimary">#FFFFFF</color>     <!-- White -->
-    <color name="onSecondary">#000000</color>   <!-- Black -->
-    <color name="onBackground">#000000</color>  <!-- Black -->
-    <color name="onSurface">#000000</color>     <!-- Black -->
-    <color name="onError">#FFFFFF</color>       <!-- White -->
 </resources>

@@ -11,6 +11,7 @@ kotlin {
         commonMain.dependencies {
             api(projects.core.resources)
             implementation(projects.core.domain)
+            implementation(libs.accompanist.systemuicontroller)
         }
     }
 }

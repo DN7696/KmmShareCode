@@ -91,6 +91,8 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("ktor-client-okhttp").get())
                     implementation(libs.findLibrary("ktor-client-android").get())
+
+                    implementation(libs.findLibrary("accompanist-systemuicontroller").get())
                 }
             }
 
