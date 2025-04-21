@@ -2,7 +2,7 @@ package com.datnguyen.a76.mealideal.feature.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.handleResult
 import com.datnguyen.a76.mealideal.core.domain.model.User
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
@@ -23,7 +23,7 @@ class AuthViewModel(
     private val sendPasswordResetUseCase: ISendPasswordResetUseCase,
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,
     private val singInWithGoogleUseCase: ISignInWithGoogleUseCase,
-    private val authStateFactory: IAuthStateFactory
+    private val authStateFactory: INavigationAuthStateFactory
 ) : ViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)

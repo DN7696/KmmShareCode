@@ -1,0 +1,42 @@
+package com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets
+
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CommonBottomSheet(
+    bottomSheetState: SheetState,
+    modifier: Modifier = Modifier,
+    isVisible: Boolean,
+    canDismiss: Boolean = true,
+    onDismiss: () -> Unit,
+    onSheetShown: () -> Unit = {},
+    content: @Composable () -> Unit
+) {
+    if (!isVisible) return
+
+    LaunchedEffect(bottomSheetState.currentValue) {
+        if (bottomSheetState.currentValue == SheetValue.Expanded) {
+            onSheetShown()
+        }
+    }
+
+    ModalBottomSheet(
+        modifier = modifier,
+        onDismissRequest = {
+            if (canDismiss) {
+                onDismiss()
+            }
+        },
+        dragHandle = null,
+        sheetState = bottomSheetState
+    ) {
+        content()
+    }
+}

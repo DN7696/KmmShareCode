@@ -117,11 +117,14 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("compose-foundation").get())
                     implementation(libs.findLibrary("navigation-compose").get())
                     implementation(libs.findLibrary("compose-material").get())
+                    implementation(libs.findLibrary("compose-material3").get())
                     implementation(libs.findLibrary("compose-ui").get())
                     implementation(libs.findLibrary("compose-components-resources").get())
                     implementation(libs.findLibrary("compose-components-uiToolingPreview").get())
                     implementation(libs.findLibrary("androidx-lifecycle-viewmodel").get())
                     implementation(libs.findLibrary("androidx-lifecycle-runtime-compose").get())
+
+                    implementation(libs.findLibrary("kotlinx-datetime").get())
 
                     implementation(libs.findLibrary("kotlinx-coroutines-core").get())
 

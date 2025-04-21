@@ -1,12 +1,12 @@
 package com.datnguyen.a76.mealideal.feature.auth.presentation
 
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
-import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
 
-class AuthStateFactory(
+class NavigationAuthStateFactory(
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,
-) : IAuthStateFactory {
+) : INavigationAuthStateFactory {
 
     private var isAuthenticated: Boolean
     private val observers = mutableListOf<(Boolean) -> Unit>()

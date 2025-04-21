@@ -2,7 +2,6 @@ package com.datnguyen.a76.mealideal.core.navigation.stackentries
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
@@ -20,15 +19,15 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigator
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.main.MainWrapperStackEntry
-import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
-import com.datnguyen.a76.mealideal.core.navigation.state.IOnboardingStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import org.koin.compose.koinInject
 
 @Composable
 fun RootStackEntry(
     appStackHost: AppStackHost,
-    authStateFactory: IAuthStateFactory,
-    onboardingStateFactory: IOnboardingStateFactory,
+    authStateFactory: INavigationAuthStateFactory,
+    onboardingStateFactory: INavigationOnboardingStateFactory,
     modifier: Modifier = Modifier,
 ) {
     var authState by rememberSaveable { mutableStateOf(authStateFactory.isAuthenticated()) }

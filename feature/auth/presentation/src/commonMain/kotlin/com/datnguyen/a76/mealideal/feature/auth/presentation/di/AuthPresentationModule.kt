@@ -8,14 +8,13 @@ import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IDetailScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IListScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.ILoginScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.IRegisterScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabhome.IHomeTabScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabsetting.ISettingTabScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabsetting.ISettingTabNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.state.IAuthStateFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
+import com.datnguyen.a76.mealideal.feature.auth.presentation.NavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateScreen
@@ -49,8 +48,8 @@ val provideAuthFeaturePresentationModule = module {
     viewModel { CreateViewModel() }
 
     // KEEP SINGLE for notify from Auth Flow and ob from RootStack
-    single<IAuthStateFactory> {
-        AuthStateFactory(get())
+    single<INavigationAuthStateFactory> {
+        NavigationAuthStateFactory(get())
     }
 
     single<IListScreen> { ListScreen() }

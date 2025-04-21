@@ -10,6 +10,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(projects.core.resources)
+            implementation(projects.core.domain)
         }
     }
 }

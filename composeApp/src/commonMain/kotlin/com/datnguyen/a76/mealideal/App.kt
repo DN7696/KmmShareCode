@@ -27,7 +27,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.setSingletonImageLoaderFactory
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.AppImageLoader
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImageLoader
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost

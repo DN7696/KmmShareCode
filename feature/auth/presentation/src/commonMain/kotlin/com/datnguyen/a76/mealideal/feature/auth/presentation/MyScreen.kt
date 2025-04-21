@@ -13,11 +13,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.appRemoteAsyncImage
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.appColor
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.appFont
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.appLocalImagePainter
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appRemoteAsyncImage
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appColor
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appFont
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
 import com.datnguyen.a76.mealideal.core.resources.SharedRes

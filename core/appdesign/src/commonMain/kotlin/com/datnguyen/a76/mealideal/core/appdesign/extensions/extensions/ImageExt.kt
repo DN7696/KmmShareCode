@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.core.appdesign.extensions
+package com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier

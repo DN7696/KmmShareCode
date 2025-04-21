@@ -4,18 +4,166 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 sealed class MetricData {
-    @Serializable
-    data class AgeData(val value: Int) : MetricData()
+    abstract val type: MetricType
+
+    companion object {
+        fun getDefaultInitMetricsData() = listOf(
+            Age(),
+            Gender(),
+            Location(),
+            Health(),
+            Weather(),
+            EatingHistory(),
+            Hobbies()
+        )
+    }
 
     @Serializable
-    data class GenderData(val value: String) : MetricData()
-
-    @Serializable
-    data class LocationData(
-        val country: String,
-        val region: String,
-        val coordinates: Long? = null
+    data class Age(
+        val ageGroup: AgeGroup? = null,
+        val isExactAge: Boolean = false,
+        override val type: MetricType = MetricType.Age
     ) : MetricData()
 
-    // ... các loại data khác
+    @Serializable
+    data class Gender(
+        val value: GenderType? = null,
+        override val type: MetricType = MetricType.Gender
+    ) : MetricData()
+
+    @Serializable
+    data class Location(
+        val country: String? = null,
+        val region: String? = null,
+        val usePreciseLocation: Boolean = false,
+        override val type: MetricType = MetricType.Location
+    ) : MetricData()
+
+    @Serializable
+    data class Health(
+        val conditions: Set<HealthCondition> = emptySet(),
+        override val type: MetricType = MetricType.Health
+    ) : MetricData()
+
+    @Serializable
+    data class Weather(
+        val temperature: Float? = null,
+        val humidity: Float? = null,
+        override val type: MetricType = MetricType.Weather
+    ) : MetricData()
+
+    @Serializable
+    data class EatingHistory(
+        val preferences: Set<FoodPreference> = emptySet(),
+        val allergies: Set<Allergy> = emptySet(),
+        override val type: MetricType = MetricType.EatingHistory
+    ) : MetricData()
+
+    @Serializable
+    data class Hobbies(
+        val activities: Set<Activity> = emptySet(),
+        override val type: MetricType = MetricType.Hobbies
+    ) : MetricData()
+}
+
+@Serializable
+enum class AgeGroup {
+    YOUNG_ADULT, // 18-25
+    ADULT,       // 26-40
+    MIDDLE_AGED, // 41-60
+    SENIOR;      // 60+
+
+    val displayName: String
+        get() = when (this) {
+            YOUNG_ADULT -> "18-25 years"
+            ADULT -> "26-40 years"
+            MIDDLE_AGED -> "41-60 years"
+            SENIOR -> "60+ years"
+        }
+}
+
+@Serializable
+enum class GenderType {
+    MALE,
+    FEMALE,
+    OTHER;
+
+    val displayName: String
+        get() = when (this) {
+            MALE -> "Male"
+            FEMALE -> "Female"
+            OTHER -> "Other"
+        }
+}
+
+@Serializable
+enum class HealthCondition {
+    OBESITY,
+    HEART_DISEASE,
+    HIGH_BLOOD_PRESSURE,
+    DIABETES,
+    NONE;
+
+    val displayName: String
+        get() = when (this) {
+            OBESITY -> "Obesity"
+            HEART_DISEASE -> "Heart Disease"
+            HIGH_BLOOD_PRESSURE -> "High Blood Pressure"
+            DIABETES -> "Diabetes"
+            NONE -> "None"
+        }
+}
+
+@Serializable
+enum class FoodPreference {
+    VEGETARIAN,
+    VEGAN,
+    KETO,
+    PALEO,
+    GLUTEN_FREE;
+
+    val displayName: String
+        get() = when (this) {
+            VEGETARIAN -> "Vegetarian"
+            VEGAN -> "Vegan"
+            KETO -> "Keto"
+            PALEO -> "Paleo"
+            GLUTEN_FREE -> "Gluten Free"
+        }
+}
+
+@Serializable
+enum class Allergy {
+    NUTS,
+    DAIRY,
+    GLUTEN,
+    SHELLFISH,
+    EGGS;
+
+    val displayName: String
+        get() = when (this) {
+            NUTS -> "Nuts"
+            DAIRY -> "Dairy"
+            GLUTEN -> "Gluten"
+            SHELLFISH -> "Shellfish"
+            EGGS -> "Eggs"
+        }
+}
+
+@Serializable
+enum class Activity {
+    SPORTS,
+    READING,
+    GAMING,
+    COOKING,
+    TRAVELING;
+
+    val displayName: String
+        get() = when (this) {
+            SPORTS -> "Sports"
+            READING -> "Reading"
+            GAMING -> "Gaming"
+            COOKING -> "Cooking"
+            TRAVELING -> "Traveling"
+        }
 }

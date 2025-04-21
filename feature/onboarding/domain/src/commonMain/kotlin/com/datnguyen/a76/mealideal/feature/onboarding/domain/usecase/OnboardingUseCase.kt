@@ -5,12 +5,12 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.gateway.OnboardingGateway
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.model.OnboardingData
 
-fun interface IOnboardingUseCase : suspend (Set<MetricType>) -> AppResult<String>
+fun interface IOnboardingUseCase : suspend (List<MetricType>) -> AppResult<String>
 
 class OnboardingUseCase(
     private val onboardingGateway: OnboardingGateway
 ) : IOnboardingUseCase {
-    override suspend fun invoke(selectedMetrics: Set<MetricType>): AppResult<String> {
+    override suspend fun invoke(selectedMetrics: List<MetricType>): AppResult<String> {
         onboardingGateway.updateOnboardingState(
             OnboardingData(
                 isCompleted = true,

@@ -5,6 +5,34 @@
     <string name="welcome_message">Welcome to the app!</string>
     <string name="new_mes">This is a new mes</string>
 
+    <!--    Error -->
+    <string name="error_common">Unknown error occurred. Please try again later.</string>
+    <string name="error_network">Network error. Please check your connection.</string>
+    <string name="error_server">Server error. Please try again later.</string>
+    <string name="error_auth">Authentication error. Please login again.</string>
+    <string name="error_timeout">Connection timed out. Please try again.</string>
+    <string name="error_input">Input data is invalid.</string>
+    <string name="error_no_data">No data found.</string>
+    <string name="error_permission">Access denied. Please grant permission.</string>
+    <string name="error_retry">Please try again.</string>
+    <string name="error_offline">You are offline.</string>
+    <string name="error_validation">Invalid data.</string>
+    <string name="error_parse">Unable to process data.</string>
+    <string name="error_unknown_host">Cannot connect to server.</string>
+    <string name="error_ssl">Security connection error.</string>
+    <string name="error_rate_limit">Too many requests. Please try again later.</string>
+
+    <!--    Loading-->
+    <string name="loading_common">Loading data...</string>
+    <string name="loading_please_wait">Please wait a moment...</string>
+    <string name="loading_processing">Processing...</string>
+    <string name="loading_initializing">Initializing...</string>
+    <string name="loading_syncing">Syncing data...</string>
+    <string name="loading_updating">Updating...</string>
+    <string name="loading_authenticating">Authenticating...</string>
+    <string name="loading_searching">Searching...</string>
+    <string name="loading_connecting">Connecting...</string>
+
     <!-- Auth -->
     <string name="login_button">Login</string>
     <string name="signup_button">Sign Up</string>

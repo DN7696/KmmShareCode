@@ -9,7 +9,7 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import dev.icerock.moko.resources.compose.painterResource
 
 @Composable

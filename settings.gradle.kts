@@ -53,6 +53,7 @@ include(":feature:main:home:data")
 
 include(":feature:main:metrics:domain")
 include(":feature:main:metrics:data")
+include(":feature:main:metrics:presentation")
 
 include(":feature:main:setting:presentation")
 include(":feature:main:setting:domain")

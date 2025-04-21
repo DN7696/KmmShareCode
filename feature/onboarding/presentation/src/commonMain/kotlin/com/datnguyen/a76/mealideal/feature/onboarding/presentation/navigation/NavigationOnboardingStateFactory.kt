@@ -1,12 +1,12 @@
-package com.datnguyen.a76.mealideal.feature.onboarding.presentation
+package com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation
 
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
-import com.datnguyen.a76.mealideal.core.navigation.state.IOnboardingStateFactory
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.usecase.ICheckOnboardedUseCase
 
-class OnboardingStateFactory(
+class NavigationOnboardingStateFactory(
     private val checkOnboardedUseCase: ICheckOnboardedUseCase
-) : IOnboardingStateFactory {
+) : INavigationOnboardingStateFactory {
 
     private var isOnboarded: Boolean
     private val observers = mutableListOf<(Boolean) -> Unit>()

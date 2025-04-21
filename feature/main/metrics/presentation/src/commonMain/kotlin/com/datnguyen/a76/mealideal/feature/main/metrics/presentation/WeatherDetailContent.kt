@@ -1,0 +1,48 @@
+package com.datnguyen.a76.mealideal.feature.main.metrics.presentation
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+
+@Composable
+fun WeatherDetailContent(
+    data: MetricData.Weather,
+    onUpdate: (MetricData.Weather) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "Weather Preferences",
+            style = MaterialTheme.typography.h3
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Temperature preference
+        Text(
+            text = "Preferred Temperature Range",
+            style = MaterialTheme.typography.h3
+        )
+        // Add temperature range slider here
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Humidity preference
+        Text(
+            text = "Preferred Humidity Level",
+            style = MaterialTheme.typography.h1
+        )
+        // Add humidity level slider here
+    }
+}

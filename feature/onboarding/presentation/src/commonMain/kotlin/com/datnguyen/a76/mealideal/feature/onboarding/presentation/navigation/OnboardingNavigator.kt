@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.feature.onboarding.presentation
+package com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation
 
 import com.arkivanov.decompose.ComponentContext
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigator

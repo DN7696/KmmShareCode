@@ -86,6 +86,7 @@ androidx-compose-material3 = { module = "androidx.compose.material3:material3", 
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeForKmm" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeForKmm" }
 compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "composeForKmm" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeForKmm" }
 compose-animation = { module = "org.jetbrains.compose.animation:animation", version.ref = "composeForKmm" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeForKmm" }
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeForKmm" }

@@ -5,6 +5,34 @@
     <string name="welcome_message">Chào mừng đến với ứng dụng!</string>
     <string name="new_mes">Đây là mes mới</string>
 
+    <!--    Error-->
+    <string name="error_common">Đã xảy ra lỗi. Vui lòng thử lại sau.</string>
+    <string name="error_network">Lỗi kết nối. Vui lòng kiểm tra kết nối mạng của bạn.</string>
+    <string name="error_server">Lỗi máy chủ. Vui lòng thử lại sau.</string>
+    <string name="error_auth">Lỗi xác thực. Vui lòng đăng nhập lại.</string>
+    <string name="error_timeout">Kết nối bị gián đoạn. Vui lòng thử lại.</string>
+    <string name="error_input">Dữ liệu nhập vào không hợp lệ.</string>
+    <string name="error_no_data">Không tìm thấy dữ liệu.</string>
+    <string name="error_permission">Không có quyền truy cập. Vui lòng cấp quyền.</string>
+    <string name="error_retry">Vui lòng thử lại.</string>
+    <string name="error_offline">Bạn đang ở chế độ ngoại tuyến.</string>
+    <string name="error_validation">Dữ liệu không hợp lệ.</string>
+    <string name="error_parse">Không thể xử lý dữ liệu.</string>
+    <string name="error_unknown_host">Không thể kết nối đến máy chủ.</string>
+    <string name="error_ssl">Lỗi bảo mật kết nối.</string>
+    <string name="error_rate_limit">Quá nhiều yêu cầu. Vui lòng thử lại sau.</string>
+
+    <!--    Loading-->
+    <string name="loading_common">Đang tải dữ liệu...</string>
+    <string name="loading_please_wait">Vui lòng đợi trong giây lát...</string>
+    <string name="loading_processing">Đang xử lý...</string>
+    <string name="loading_initializing">Đang khởi tạo...</string>
+    <string name="loading_syncing">Đang đồng bộ dữ liệu...</string>
+    <string name="loading_updating">Đang cập nhật...</string>
+    <string name="loading_authenticating">Đang xác thực...</string>
+    <string name="loading_searching">Đang tìm kiếm...</string>
+    <string name="loading_connecting">Đang kết nối...</string>
+
     <!-- Auth -->
     <string name="login_button">Đăng nhập</string>
     <string name="signup_button">Đăng ký</string>

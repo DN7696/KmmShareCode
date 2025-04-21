@@ -17,8 +17,12 @@ kotlin {
             // implementation(libs.findLibrary("compose-components-resources").get())
             // THIẾU PHẦN GENERATE CODE -> chưa làm đc
             implementation(compose.components.resources)
+
             implementation(projects.core.appdesign)
             implementation(projects.core.navigation)
+
+            implementation(projects.feature.main.metrics.presentation)
+            implementation(projects.feature.main.metrics.domain)
 
             implementation(projects.core.domain)
             implementation(projects.core.data)

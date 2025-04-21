@@ -6,6 +6,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class OnboardingData(
     val isCompleted: Boolean = false,
-    val selectedMetrics: Set<MetricType> = emptySet(),
+    val selectedMetrics: List<MetricType> = emptyList(),
     val lastUpdated: Long = 0
 )
