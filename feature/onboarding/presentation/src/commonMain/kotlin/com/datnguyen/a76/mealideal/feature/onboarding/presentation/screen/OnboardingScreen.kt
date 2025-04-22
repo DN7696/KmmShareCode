@@ -2,8 +2,10 @@ package com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -46,6 +48,8 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.WeatherDeta
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.model.MetricDataUiItem
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.OnboardingSuccessDataState
 import org.koin.compose.viewmodel.koinViewModel
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 
 class OnboardingScreen : IOnboardingScreen {
 
@@ -68,21 +72,38 @@ class OnboardingScreen : IOnboardingScreen {
 
             is BaseScreenState.Success -> {
                 val data = (state as BaseScreenState.Success<OnboardingSuccessDataState>).data
-                Column {
-                    LazyVerticalGrid(
-                        columns = GridCells.Fixed(2),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(16.dp)
+
+                Box(
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxSize()
                     ) {
-                        items(data.availableMetrics) { metricUiItem ->
-                            MetricTag(
-                                metricUiItem = metricUiItem,
-                                isSelected = data.isThisMetricSelected(metricUiItem),
-                                onToggle = { viewModel.toggleMetric(metricUiItem) }
-                            )
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(2),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(16.dp)
+                        ) {
+                            items(data.availableMetrics) { metricUiItem ->
+                                MetricTag(
+                                    metricUiItem = metricUiItem,
+                                    isSelected = data.isThisMetricSelected(metricUiItem),
+                                    onToggle = { viewModel.toggleMetric(metricUiItem) }
+                                )
+                            }
                         }
                     }
+
+                    PrimaryButton(
+                        text = appString(SharedRes.strings.onboarding_continue_button),
+                        onClick = { viewModel.completeOnboarding() },
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(16.dp)
+                            .padding(bottom = 16.dp),
+                        enabled = data.isSelectedAtLeastOneMetric()
+                    )
 
                     // Bottom sheet cho metric detail
                     if (data.showingDetailMetric != null) {

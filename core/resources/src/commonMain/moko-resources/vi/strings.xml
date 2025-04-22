@@ -88,4 +88,7 @@
     <!-- Main -->
     <string name="home_tab_title">Trang Chủ</string>
     <string name="setting_tab_title">Cài Đặt</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_continue_button">Tiếp tục</string>
 </resources>

@@ -88,4 +88,7 @@
     <!-- Main -->
     <string name="home_tab_title">Home</string>
     <string name="setting_tab_title">Setting</string>
+
+    <!-- Onboarding Screen -->
+    <string name="onboarding_continue_button">Continue</string>
 </resources>

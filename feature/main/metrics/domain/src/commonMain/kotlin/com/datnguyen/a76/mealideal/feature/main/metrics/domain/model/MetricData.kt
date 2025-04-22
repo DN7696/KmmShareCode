@@ -1,5 +1,6 @@
 package com.datnguyen.a76.mealideal.feature.main.metrics.domain.model
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -22,12 +23,14 @@ sealed class MetricData {
     data class Age(
         val ageGroup: AgeGroup? = null,
         val isExactAge: Boolean = false,
+        @SerialName("AgeType")
         override val type: MetricType = MetricType.Age
     ) : MetricData()
 
     @Serializable
     data class Gender(
         val value: GenderType? = null,
+        @SerialName("GenderType")
         override val type: MetricType = MetricType.Gender
     ) : MetricData()
 
@@ -36,12 +39,14 @@ sealed class MetricData {
         val country: String? = null,
         val region: String? = null,
         val usePreciseLocation: Boolean = false,
+        @SerialName("LocationType")
         override val type: MetricType = MetricType.Location
     ) : MetricData()
 
     @Serializable
     data class Health(
         val conditions: Set<HealthCondition> = emptySet(),
+        @SerialName("HealthType")
         override val type: MetricType = MetricType.Health
     ) : MetricData()
 
@@ -49,6 +54,7 @@ sealed class MetricData {
     data class Weather(
         val temperature: Float? = null,
         val humidity: Float? = null,
+        @SerialName("WeatherType")
         override val type: MetricType = MetricType.Weather
     ) : MetricData()
 
@@ -56,12 +62,14 @@ sealed class MetricData {
     data class EatingHistory(
         val preferences: Set<FoodPreference> = emptySet(),
         val allergies: Set<Allergy> = emptySet(),
+        @SerialName("EatingHistoryType")
         override val type: MetricType = MetricType.EatingHistory
     ) : MetricData()
 
     @Serializable
     data class Hobbies(
         val activities: Set<Activity> = emptySet(),
+        @SerialName("HobbiesType")
         override val type: MetricType = MetricType.Hobbies
     ) : MetricData()
 }

@@ -22,10 +22,11 @@ abstract class BaseViewModel<T> : ViewModel() {
 
     protected fun <R> appResultExecute(
         resultFunction: suspend () -> AppResult<R>,
-        onSuccess: suspend (R) -> Unit
+        onSuccess: suspend (R) -> Unit,
+        isShowLoading: Boolean = true
     ) {
         viewModelScope.launch {
-            _state.value = BaseScreenState.Loading()
+            if (isShowLoading) _state.value = BaseScreenState.Loading()
             when (val result = resultFunction()) {
                 is AppResult.Error -> {
                     _state.value = BaseScreenState.Error(getErrorMessage(result.errorEntity))

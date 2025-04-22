@@ -6,6 +6,7 @@ import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.presentation.BaseViewModel
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetInitialMetricsUseCase
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.usecase.IOnboardingUseCase
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.model.MetricDataUiItem
@@ -126,12 +127,11 @@ class OnboardingViewModel(
     }
 
     fun completeOnboarding() {
-//        viewModelScope.launch {
-//            onboardingUseCase(MetricType.getDefaultInitMetricsData()).handleResult(
-//                onSuccess = { _ ->
-//                    onboardingStateFactory.setOnboarded(true)
-//                }
-//            )
-//        }
+        appResultExecute(
+            { onboardingUseCase(MetricData.getDefaultInitMetricsData()) },
+            onSuccess = {
+                onboardingStateFactory.setOnboarded(true)
+            }
+        )
     }
 }

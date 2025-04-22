@@ -11,4 +11,6 @@ data class OnboardingSuccessDataState(
     fun isThisMetricSelected(metricDataUiItem: MetricDataUiItem): Boolean {
         return availableMetrics.firstOrNull { it == metricDataUiItem }?.isSelected == true
     }
+
+    fun isSelectedAtLeastOneMetric() = availableMetrics.any { it.isSelected }
 }
