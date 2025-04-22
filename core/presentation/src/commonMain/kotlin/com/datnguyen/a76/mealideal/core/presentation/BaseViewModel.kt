@@ -26,7 +26,6 @@ abstract class BaseViewModel<T> : ViewModel() {
     ) {
         viewModelScope.launch {
             _state.value = BaseScreenState.Loading()
-
             when (val result = resultFunction()) {
                 is AppResult.Error -> {
                     _state.value = BaseScreenState.Error(getErrorMessage(result.errorEntity))

@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colors.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
 @Composable

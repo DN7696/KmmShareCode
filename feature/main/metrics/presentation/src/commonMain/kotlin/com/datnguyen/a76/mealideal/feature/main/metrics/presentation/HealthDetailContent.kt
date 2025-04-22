@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colors.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.HealthCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 

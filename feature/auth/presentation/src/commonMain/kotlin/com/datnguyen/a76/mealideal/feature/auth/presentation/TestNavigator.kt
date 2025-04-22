@@ -39,9 +39,6 @@ class RegisterNavigator(
 class HomeTabNavigator(componentContext: ComponentContext) : IHomeTabNavigator,
     ComponentContext by componentContext {}
 
-class SettingTabNavigator(componentContext: ComponentContext) : ISettingTabNavigator,
-    ComponentContext by componentContext {}
-
 class LoginNavigatorFactory : ILoginNavigatorFactory {
     override fun getScreenNavigator(
         componentContext: ComponentContext,
@@ -63,11 +60,6 @@ class RegisterNavigatorFactory : IRegisterNavigatorFactory {
 class HomeTabNavigatorFactory : IHomeTabNavigatorFactory {
     override fun getScreenNavigator(componentContext: ComponentContext): IHomeTabNavigator {
         return HomeTabNavigator(componentContext)
-    }
-}
-class SettingTabNavigatorFactory : ISettingTabNavigatorFactory {
-    override fun getScreenNavigator(componentContext: ComponentContext): ISettingTabNavigator {
-        return SettingTabNavigator(componentContext)
     }
 }
 

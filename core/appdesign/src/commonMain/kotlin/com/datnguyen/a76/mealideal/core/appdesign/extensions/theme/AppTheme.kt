@@ -6,6 +6,8 @@ import androidx.compose.material.CheckboxDefaults
 import androidx.compose.material.ContentAlpha
 import androidx.compose.material.RadioButtonColors
 import androidx.compose.material.RadioButtonDefaults
+import androidx.compose.material.darkColors
+import androidx.compose.material.lightColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -58,27 +60,26 @@ object AppTheme {
             @Composable
             get() = appColor(SharedRes.colors.onError)
 
+        // Checkbox Colors
+        val checkboxColors: CheckboxColors
+            @Composable
+            get() = CheckboxDefaults.colors(
+                checkedColor = AppTheme.Colors.primary,
+                uncheckedColor = AppTheme.Colors.onSurface.copy(alpha = 0.6f), // Slightly transparent onSurface
+                checkmarkColor = AppTheme.Colors.onPrimary,
+                disabledColor = AppTheme.Colors.onSurface.copy(alpha = ContentAlpha.disabled), // Use Material default disabled alpha
+                disabledIndeterminateColor = AppTheme.Colors.primary.copy(alpha = ContentAlpha.disabled)
+            )
+
+        // RadioButton Colors
+        val radioButtonColors: RadioButtonColors
+            @Composable
+            get() = RadioButtonDefaults.colors(
+                selectedColor = AppTheme.Colors.primary,
+                unselectedColor = AppTheme.Colors.onSurface.copy(alpha = 0.6f), // Giống màu viền checkbox chưa chọn
+                disabledColor = AppTheme.Colors.onSurface.copy(alpha = ContentAlpha.disabled) // Giống màu disabled checkbox
+            )
     }
-
-    // Checkbox Colors
-    val checkboxColors: CheckboxColors
-        @Composable
-        get() = CheckboxDefaults.colors(
-            checkedColor = Colors.primary,
-            uncheckedColor = Colors.onSurface.copy(alpha = 0.6f), // Slightly transparent onSurface
-            checkmarkColor = Colors.onPrimary,
-            disabledColor = Colors.onSurface.copy(alpha = ContentAlpha.disabled), // Use Material default disabled alpha
-            disabledIndeterminateColor = Colors.primary.copy(alpha = ContentAlpha.disabled)
-        )
-
-    // RadioButton Colors
-    val radioButtonColors: RadioButtonColors
-        @Composable
-        get() = RadioButtonDefaults.colors(
-            selectedColor = Colors.primary,
-            unselectedColor = Colors.onSurface.copy(alpha = 0.6f), // Giống màu viền checkbox chưa chọn
-            disabledColor = Colors.onSurface.copy(alpha = ContentAlpha.disabled) // Giống màu disabled checkbox
-        )
 
     // Typography
     object Typography {
@@ -112,7 +113,7 @@ object AppTheme {
             fontWeight = FontWeight.Bold,
             fontSize = Dimens.textSizeH6
         )
-        
+
         val body1 = TextStyle(
             fontFamily = FontFamily.Default,
             fontWeight = FontWeight.Normal,
@@ -133,7 +134,7 @@ object AppTheme {
             fontWeight = FontWeight.Normal,
             fontSize = Dimens.textSizeOverline
         )
-        
+
         val button = TextStyle(
             fontFamily = FontFamily.Default,
             fontWeight = FontWeight.Medium,

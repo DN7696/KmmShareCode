@@ -79,14 +79,6 @@ class RegisterScreen : IRegisterScreen {
 
 }
 
-
-class SettingTabScreen : ISettingTabScreen {
-    @Composable
-    override fun getScreen(navController: ISettingTabNavigator, modifier: Modifier) {
-        Text("Settittingngg")
-    }
-}
-
 class ListScreen : IListScreen {
     @Composable
     override fun getScreen(navController: IListNavigator, modifier: Modifier) {

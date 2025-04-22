@@ -1,15 +1,9 @@
 package com.datnguyen.a76.mealideal.core.appdesign.extensions.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material.CheckboxColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 
 @Composable
 fun AppThemeProvider(
@@ -24,9 +18,10 @@ fun AppThemeProvider(
     SystemAppearance(
         statusBarColor = statusBarColor,
         useDarkStatusBarIcons = useDarkIcons,
-         navigationBarColor = statusBarColor,
-         useDarkNavigationBarIcons = useDarkIcons
+        navigationBarColor = statusBarColor,
+        useDarkNavigationBarIcons = useDarkIcons
     )
+
     CompositionLocalProvider(
         LocalColors provides AppTheme.Colors,
         LocalTypography provides AppTheme.Typography,

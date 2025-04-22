@@ -28,8 +28,6 @@ import com.datnguyen.a76.mealideal.feature.auth.presentation.LoginNavigatorFacto
 import com.datnguyen.a76.mealideal.feature.auth.presentation.MyViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterScreen
-import com.datnguyen.a76.mealideal.feature.auth.presentation.SettingTabNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.SettingTabScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.screens.login.LoginScreen
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -58,7 +56,6 @@ val provideAuthFeaturePresentationModule = module {
 
     single<ILoginScreen> { LoginScreen() }
     single<IRegisterScreen> { RegisterScreen() }
-    single<ISettingTabScreen> { SettingTabScreen() }
 
     single<IListNavigatorFactory> { ListNavigatorFactory() }
     single<IDetailNavigatorFactory> { DetailNavigatorFactory() }
@@ -67,5 +64,4 @@ val provideAuthFeaturePresentationModule = module {
     single<ILoginNavigatorFactory> { LoginNavigatorFactory() }
     single<IRegisterNavigatorFactory> { RegisterNavigatorFactory() }
     single<IHomeTabNavigatorFactory> { HomeTabNavigatorFactory() }
-    single<ISettingTabNavigatorFactory> { SettingTabNavigatorFactory() }
 }
