@@ -1,5 +1,6 @@
 package com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -10,6 +11,8 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,7 +43,7 @@ fun CommonBottomSheet(
         dragHandle = null,
         sheetState = bottomSheetState
     ) {
-        Box(modifier = Modifier.statusBarsPadding()) {
+        Box(modifier = modifier.background(AppTheme.Colors.surface).statusBarsPadding()) {
             content()
         }
     }

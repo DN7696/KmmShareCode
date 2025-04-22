@@ -31,7 +31,8 @@ fun HobbiesDetailContent(
     ) {
         Text(
             text = "Hobbies and Interests",
-            style = AppTheme.Typography.body2
+            style = AppTheme.Typography.body2,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -65,7 +66,8 @@ fun HobbiesDetailContent(
                 )
                 Text(
                     text = activity.displayName,
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
+                    color = AppTheme.Colors.onSurface
                 )
             }
         }

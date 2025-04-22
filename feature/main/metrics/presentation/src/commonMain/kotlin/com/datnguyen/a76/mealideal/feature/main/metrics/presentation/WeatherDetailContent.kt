@@ -24,7 +24,8 @@ fun WeatherDetailContent(
     ) {
         Text(
             text = "Weather Preferences",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -32,7 +33,8 @@ fun WeatherDetailContent(
         // Temperature preference
         Text(
             text = "Preferred Temperature Range",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
         // Add temperature range slider here
 
@@ -41,7 +43,8 @@ fun WeatherDetailContent(
         // Humidity preference
         Text(
             text = "Preferred Humidity Level",
-            style = AppTheme.Typography.h1
+            style = AppTheme.Typography.h1,
+            color = AppTheme.Colors.onSurface
         )
         // Add humidity level slider here
     }

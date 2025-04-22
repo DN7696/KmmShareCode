@@ -45,7 +45,8 @@ fun EatingHistoryDetailContent(
     ) {
         Text(
             text = "Eating Preferences",
-            style = AppTheme.Typography.body2
+            style = AppTheme.Typography.body2,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -53,7 +54,8 @@ fun EatingHistoryDetailContent(
         // Food preferences
         Text(
             text = "Dietary Preferences",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
         FoodPreference.entries.forEach { preference ->
             Row(
@@ -84,7 +86,8 @@ fun EatingHistoryDetailContent(
                 )
                 Text(
                     text = preference.displayName,
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
+                    color = AppTheme.Colors.onSurface
                 )
             }
         }
@@ -94,7 +97,8 @@ fun EatingHistoryDetailContent(
         // Allergies
         Text(
             text = "Allergies",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
         Allergy.entries.forEach { allergy ->
             Row(
@@ -125,7 +129,8 @@ fun EatingHistoryDetailContent(
                 )
                 Text(
                     text = allergy.displayName,
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
+                    color = AppTheme.Colors.onSurface
                 )
             }
         }

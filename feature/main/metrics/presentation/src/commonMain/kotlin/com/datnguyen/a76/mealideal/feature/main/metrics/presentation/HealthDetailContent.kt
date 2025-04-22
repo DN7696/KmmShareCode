@@ -32,7 +32,8 @@ fun HealthDetailContent(
     ) {
         Text(
             text = "Health Conditions",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -68,7 +69,8 @@ fun HealthDetailContent(
                     )
                     Text(
                         text = condition.displayName,
-                        modifier = Modifier.padding(start = 8.dp)
+                        modifier = Modifier.padding(start = 8.dp),
+                        color = AppTheme.Colors.onSurface
                     )
                 }
             }

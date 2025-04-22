@@ -31,7 +31,8 @@ fun GenderDetailContent(
     ) {
         Text(
             text = "Select your gender",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -51,7 +52,8 @@ fun GenderDetailContent(
                 )
                 Text(
                     text = gender.displayName,
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
+                    color = AppTheme.Colors.onSurface
                 )
             }
         }

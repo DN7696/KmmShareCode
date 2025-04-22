@@ -1,6 +1,5 @@
 package com.datnguyen.a76.mealideal.feature.main.metrics.presentation
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +32,8 @@ fun AgeDetailContent(
     ) {
         Text(
             text = "Select your age group",
-            style = AppTheme.Typography.subtitle1
+            style = AppTheme.Typography.subtitle1,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -53,7 +53,8 @@ fun AgeDetailContent(
                 )
                 Text(
                     text = group.displayName,
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
+                    color = AppTheme.Colors.onSurface
                 )
             }
         }
@@ -73,7 +74,8 @@ fun AgeDetailContent(
             )
             Text(
                 text = "I want to provide my exact age",
-                modifier = Modifier.padding(start = 8.dp)
+                modifier = Modifier.padding(start = 8.dp),
+                color = AppTheme.Colors.onSurface
             )
         }
     }

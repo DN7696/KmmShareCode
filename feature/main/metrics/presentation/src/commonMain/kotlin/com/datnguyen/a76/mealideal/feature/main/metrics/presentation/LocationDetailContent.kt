@@ -28,7 +28,8 @@ fun LocationDetailContent(
     ) {
         Text(
             text = "Location Settings",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -36,7 +37,8 @@ fun LocationDetailContent(
         // Country selection
         Text(
             text = "Select your country",
-            style = AppTheme.Typography.h3
+            style = AppTheme.Typography.h3,
+            color = AppTheme.Colors.onSurface
         )
         // Add country dropdown here
 
@@ -56,7 +58,8 @@ fun LocationDetailContent(
             )
             Text(
                 text = "Use precise location for better recommendations",
-                modifier = Modifier.padding(start = 8.dp)
+                modifier = Modifier.padding(start = 8.dp),
+                color = AppTheme.Colors.onSurface
             )
         }
     }
