@@ -18,44 +18,44 @@ import com.datnguyen.a76.mealideal.core.resources.SharedRes
 object AppTheme {
 
     object Colors {
-        @get:Composable
         val primary: Color
+            @Composable
             get() = appColor(SharedRes.colors.primary)
 
-        @get:Composable
         val secondary: Color
+            @Composable
             get() = appColor(SharedRes.colors.secondary)
 
-        @get:Composable
         val background: Color
+            @Composable
             get() = appColor(SharedRes.colors.background)
 
-        @get:Composable
         val surface: Color
+            @Composable
             get() = appColor(SharedRes.colors.surface)
 
-        @get:Composable
         val error: Color
+            @Composable
             get() = appColor(SharedRes.colors.error)
 
-        @get:Composable
         val onPrimary: Color
+            @Composable
             get() = appColor(SharedRes.colors.onPrimary)
 
-        @get:Composable
         val onSecondary: Color
+            @Composable
             get() = appColor(SharedRes.colors.onSecondary)
 
-        @get:Composable
         val onBackground: Color
+            @Composable
             get() = appColor(SharedRes.colors.onBackground)
 
-        @get:Composable
         val onSurface: Color
+            @Composable
             get() = appColor(SharedRes.colors.onSurface)
 
-        @get:Composable
         val onError: Color
+            @Composable
             get() = appColor(SharedRes.colors.onError)
 
     }

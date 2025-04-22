@@ -7,9 +7,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
@@ -187,43 +190,49 @@ private fun MetricDetailSheet(
             onSheetShown()
         }
     ) {
-        when (metricUiItem.metricData) {
-            is MetricData.Age -> AgeDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = {
-                    onUpdate(it)
-                }
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+        ) {
+            when (metricUiItem.metricData) {
+                is MetricData.Age -> AgeDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = {
+                        onUpdate(it)
+                    }
+                )
 
-            is MetricData.Gender -> GenderDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = { onUpdate(it) }
-            )
+                is MetricData.Gender -> GenderDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = { onUpdate(it) }
+                )
 
-            is MetricData.Location -> LocationDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = { onUpdate(it) }
-            )
+                is MetricData.Location -> LocationDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = { onUpdate(it) }
+                )
 
-            is MetricData.Health -> HealthDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = { onUpdate(it) }
-            )
+                is MetricData.Health -> HealthDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = { onUpdate(it) }
+                )
 
-            is MetricData.Weather -> WeatherDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = { onUpdate(it) }
-            )
+                is MetricData.Weather -> WeatherDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = { onUpdate(it) }
+                )
 
-            is MetricData.EatingHistory -> EatingHistoryDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = { onUpdate(it) }
-            )
+                is MetricData.EatingHistory -> EatingHistoryDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = { onUpdate(it) }
+                )
 
-            is MetricData.Hobbies -> HobbiesDetailContent(
-                data = metricUiItem.metricData,
-                onUpdate = { onUpdate(it) }
-            )
+                is MetricData.Hobbies -> HobbiesDetailContent(
+                    data = metricUiItem.metricData,
+                    onUpdate = { onUpdate(it) }
+                )
+            }
         }
     }
 }

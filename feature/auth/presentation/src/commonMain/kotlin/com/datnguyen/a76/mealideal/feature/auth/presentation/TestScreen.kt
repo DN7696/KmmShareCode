@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigator
@@ -114,7 +115,7 @@ class ListScreen : IListScreen {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { navController.onPostClicked(post) }
+                            .clickableWithRipple { navController.onPostClicked(post) }
                             .padding(16.dp)
                     ) {
                         Text(post.title)

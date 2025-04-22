@@ -1,6 +1,7 @@
 package com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions
 
 import androidx.compose.foundation.clickable
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,11 +18,18 @@ fun Modifier.throttleClick(
 ): Modifier = composed {
     var lastClickTime by remember { mutableStateOf(0L) }
 
-    clickable {
+    clickableWithRipple {
         val currentTime = Clock.System.now().toEpochMilliseconds()
         if (currentTime - lastClickTime >= throttleTime) {
             lastClickTime = currentTime
             onClick()
         }
     }
+}
+
+@Composable
+fun ItemWithRippleClick(
+    onClick: () -> Unit
+) {
+
 }

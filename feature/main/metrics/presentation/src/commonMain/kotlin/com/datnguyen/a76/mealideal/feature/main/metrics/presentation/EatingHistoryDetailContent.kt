@@ -1,6 +1,9 @@
 package com.datnguyen.a76.mealideal.feature.main.metrics.presentation
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,15 +12,26 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Checkbox
 import androidx.compose.material.Text
+import androidx.compose.material.ripple
+import androidx.compose.material.ripple.RippleAlpha
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.RippleConfiguration
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.Allergy
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.FoodPreference
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+
+
 
 @Composable
 fun EatingHistoryDetailContent(
@@ -45,7 +59,7 @@ fun EatingHistoryDetailContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
+                    .clickableWithRipple {
                         val newPreferences = if (data.preferences.contains(preference)) {
                             data.preferences - preference
                         } else {
@@ -86,7 +100,7 @@ fun EatingHistoryDetailContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
+                    .clickableWithRipple {
                         val newAllergies = if (data.allergies.contains(allergy)) {
                             data.allergies - allergy
                         } else {

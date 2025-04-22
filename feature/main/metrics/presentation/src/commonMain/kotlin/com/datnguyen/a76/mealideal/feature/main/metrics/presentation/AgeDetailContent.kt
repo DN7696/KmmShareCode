@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.checkboxColors
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.radioButtonColors
@@ -41,7 +42,7 @@ fun AgeDetailContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onUpdate(data.copy(ageGroup = group)) }
+                    .clickableWithRipple { onUpdate(data.copy(ageGroup = group)) }
                     .padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {

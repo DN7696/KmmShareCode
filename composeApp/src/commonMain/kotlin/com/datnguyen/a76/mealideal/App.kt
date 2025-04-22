@@ -33,6 +33,7 @@ import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppThemeProvider
+import com.datnguyen.a76.mealideal.core.ui.SafeArea
 import dev.icerock.moko.permissions.Permission
 import dev.icerock.moko.permissions.PermissionState
 import dev.icerock.moko.permissions.PermissionsController
@@ -84,69 +85,71 @@ fun App(appStackHost: AppStackHost) {
         val showPermissionDialog by appPermissionViewModel.showPermissionDialog.collectAsState()
         val showPermissionUI by appPermissionViewModel.showPermissionUI.collectAsState()
 
-        Box(modifier = Modifier.fillMaxSize()) {
-            AnimatedVisibility(
-                visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
-                enter = fadeIn(),
-                exit = fadeOut()
-            ) {
-                RootStackEntry(
-                    appStackHost = appStackHost,
-                    authStateFactory = getKoin().get(),
-                    onboardingStateFactory = getKoin().get(),
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
-
-            AnimatedVisibility(
-                visible = showPermissionUI == true,
-                enter = fadeIn(),
-                exit = fadeOut()
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
+        SafeArea {
+            Box(modifier = Modifier.fillMaxSize()) {
+                AnimatedVisibility(
+                    visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
+                    enter = fadeIn(),
+                    exit = fadeOut()
                 ) {
-                    // Notification Permission UI
-                    PermissionRequestUI(
-                        permissionType = Permission.REMOTE_NOTIFICATION,
-                        state = permissionStates[Permission.REMOTE_NOTIFICATION]
-                            ?: PermissionState.NotDetermined,
-                        onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION) },
-                        onOpenSettings = { controller.openAppSettings() }
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Location Permission UI
-                    PermissionRequestUI(
-                        permissionType = Permission.LOCATION,
-                        state = permissionStates[Permission.LOCATION]
-                            ?: PermissionState.NotDetermined,
-                        onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION) },
-                        onOpenSettings = { controller.openAppSettings() }
+                    RootStackEntry(
+                        appStackHost = appStackHost,
+                        authStateFactory = getKoin().get(),
+                        onboardingStateFactory = getKoin().get(),
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
-            }
 
-            if (showPermissionDialog == true && showPermissionUI != true) {
-                AlertDialog(
-                    onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
-                    title = { Text("Permission Required") },
-                    text = { Text("Some permissions are required for better experience. Would you like to grant them?") },
-                    confirmButton = {
-                        TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
-                            Text("OK")
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
-                            Text("Cancel")
-                        }
+                AnimatedVisibility(
+                    visible = showPermissionUI == true,
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        // Notification Permission UI
+                        PermissionRequestUI(
+                            permissionType = Permission.REMOTE_NOTIFICATION,
+                            state = permissionStates[Permission.REMOTE_NOTIFICATION]
+                                ?: PermissionState.NotDetermined,
+                            onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION) },
+                            onOpenSettings = { controller.openAppSettings() }
+                        )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        // Location Permission UI
+                        PermissionRequestUI(
+                            permissionType = Permission.LOCATION,
+                            state = permissionStates[Permission.LOCATION]
+                                ?: PermissionState.NotDetermined,
+                            onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION) },
+                            onOpenSettings = { controller.openAppSettings() }
+                        )
                     }
-                )
+                }
+
+                if (showPermissionDialog == true && showPermissionUI != true) {
+                    AlertDialog(
+                        onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
+                        title = { Text("Permission Required") },
+                        text = { Text("Some permissions are required for better experience. Would you like to grant them?") },
+                        confirmButton = {
+                            TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
+                                Text("OK")
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
+                                Text("Cancel")
+                            }
+                        }
+                    )
+                }
             }
         }
     }
