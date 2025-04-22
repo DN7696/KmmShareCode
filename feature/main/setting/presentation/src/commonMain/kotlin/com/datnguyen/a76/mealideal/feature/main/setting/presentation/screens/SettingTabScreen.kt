@@ -43,7 +43,7 @@ class SettingTabScreen : ISettingTabScreen {
     override fun getScreen(navController: ISettingTabNavigator, modifier: Modifier) {
         val viewModel: SettingViewModel = koinViewModel()
         val appSetting by viewModel.state.collectAsState()
-        Box(Modifier.background(Color.Red)) {
+        Box {
             when (appSetting) {
                 is BaseScreenState.Loading -> {
                     LoadingScreen()

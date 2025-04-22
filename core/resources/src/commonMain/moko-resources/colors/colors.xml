@@ -19,7 +19,7 @@
     </color>
     <color name="surface">
         <light>#F5F5F5</light>
-        <dark>#212121</dark>
+        <dark>#303030</dark>
     </color>
     <color name="error">
         <light>#B71C1C</light>

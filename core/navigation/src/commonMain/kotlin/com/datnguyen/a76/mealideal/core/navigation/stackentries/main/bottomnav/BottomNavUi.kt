@@ -20,11 +20,15 @@ fun BottomNavigationBar(
 ) {
     BottomNavigation(
         modifier = Modifier.fillMaxWidth(),
+        backgroundColor = AppTheme.Colors.surface,
+        contentColor = AppTheme.Colors.onSurface
     ) {
         items.forEach { navigationItem ->
             BottomNavigationItem(
                 selected = currentRoute == navigationItem.route,
                 onClick = { onItemClick(navigationItem) },
+                selectedContentColor = AppTheme.Colors.primary,
+                unselectedContentColor = AppTheme.Colors.onSurface.copy(alpha = 0.6f),
                 icon = {
                     val iconResource = if (navigationItem.route == currentRoute) {
                         navigationItem.selectedIcon

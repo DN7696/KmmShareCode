@@ -1,6 +1,9 @@
 package com.datnguyen.a76.mealideal.core.navigation.stackentries.main
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
@@ -33,49 +36,25 @@ fun MainWrapperStackEntry(
         mutableStateOf(Routes.Home.route)
     }
 
-//    val isMainScreenVisible by remember(isMediumExpandedWWSC) {
-//        derivedStateOf {
-//            navigationItem != null
-//        }
-//    }
-//    val isBottomBarVisible by remember(isMediumExpandedWWSC) {
-//        derivedStateOf {
-//            if (!isMediumExpandedWWSC) {
-//                navigationItem != null
-//            } else {
-//                false
-//            }
-//        }
-//    }
-
     Column(modifier = modifier.fillMaxSize()) {
-        AnimatedVisibility(
-            modifier = Modifier.weight(1f),
-            visible = navigationItem.route == Routes.Home.route,
-            enter = slideInHorizontally(
-                // Slide in from the bottom
-                initialOffsetX = { fullHeight -> fullHeight }
-            ),
-            exit = slideOutHorizontally(
-                // Slide out to the bottom
-                targetOffsetX = { fullHeight -> fullHeight }
-            )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxSize()
         ) {
-            tabHome(appStackHost)
-        }
-        AnimatedVisibility(
-            modifier = Modifier.weight(1f),
-            visible = navigationItem.route == Routes.Setting.route,
-            enter = slideInHorizontally(
-                // Slide in from the bottom
-                initialOffsetX = { fullHeight -> fullHeight }
-            ),
-            exit = slideOutHorizontally(
-                // Slide out to the bottom
-                targetOffsetX = { fullHeight -> fullHeight }
-            )
-        ) {
-            tabSetting(appStackHost)
+            Crossfade(
+                targetState = navigationItem.route,
+                modifier = Modifier.fillMaxSize(),
+                animationSpec = tween(
+                    durationMillis = 200,
+                    easing = FastOutSlowInEasing
+                )
+            ) { route ->
+                when (route) {
+                    Routes.Home.route -> tabHome(appStackHost)
+                    Routes.Setting.route -> tabSetting(appStackHost)
+                }
+            }
         }
         BottomNavigationBar(
             navigationItemsLists,
