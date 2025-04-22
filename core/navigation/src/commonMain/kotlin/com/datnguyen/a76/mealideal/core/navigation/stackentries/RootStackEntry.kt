@@ -42,14 +42,12 @@ fun RootStackEntry(
         }
     }
 
-//    if (!authState) {
-    if (false) {
+    if (!authState) {
         AuthStackEntry(
             component = appStackHost.authStackHost,
             modifier = modifier
         )
-//    } else if (!onBoardingState) {
-    } else if (false) {
+    } else if (!onBoardingState) {
         OnboardingStackEntry(
             component = appStackHost.onBoardingStackHost,
             modifier = modifier

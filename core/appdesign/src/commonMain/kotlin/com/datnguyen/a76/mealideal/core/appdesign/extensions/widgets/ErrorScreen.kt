@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
@@ -59,14 +57,11 @@ fun ErrorScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            Button(
+            PrimaryButton(
+                text = retryButtonText,
                 onClick = onRetry,
-                colors = ButtonDefaults.buttonColors(
-                    contentColor = AppTheme.Colors.primary
-                )
-            ) {
-                Text(text = retryButtonText)
-            }
+                enabled = true
+            )
         }
     }
 }

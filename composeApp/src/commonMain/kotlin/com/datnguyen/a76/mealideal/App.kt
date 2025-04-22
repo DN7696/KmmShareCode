@@ -27,12 +27,15 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.setSingletonImageLoaderFactory
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImageLoader
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppThemeProvider
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.RequestPermissionScreen
+import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.core.ui.SafeArea
 import dev.icerock.moko.permissions.Permission
 import dev.icerock.moko.permissions.PermissionState
@@ -105,93 +108,33 @@ fun App(appStackHost: AppStackHost) {
                     enter = fadeIn(),
                     exit = fadeOut()
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        // Notification Permission UI
-                        PermissionRequestUI(
-                            permissionType = Permission.REMOTE_NOTIFICATION,
-                            state = permissionStates[Permission.REMOTE_NOTIFICATION]
-                                ?: PermissionState.NotDetermined,
-                            onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION) },
-                            onOpenSettings = { controller.openAppSettings() }
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        // Location Permission UI
-                        PermissionRequestUI(
-                            permissionType = Permission.LOCATION,
-                            state = permissionStates[Permission.LOCATION]
-                                ?: PermissionState.NotDetermined,
-                            onRequestPermission = { appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION) },
-                            onOpenSettings = { controller.openAppSettings() }
-                        )
-                    }
+                    RequestPermissionScreen(
+                        onRequestPermissions = {
+                            appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION)
+                            appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
+                        },
+                        onSkip = {
+                            appPermissionViewModel.onPermissionDialogCancel()
+                        }
+                    )
                 }
 
                 if (showPermissionDialog == true && showPermissionUI != true) {
                     AlertDialog(
                         onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
-                        title = { Text("Permission Required") },
-                        text = { Text("Some permissions are required for better experience. Would you like to grant them?") },
+                        title = { Text(appString(SharedRes.strings.permission_dialog_title)) },
+                        text = { Text(appString(SharedRes.strings.permission_dialog_text)) },
                         confirmButton = {
                             TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
-                                Text("OK")
+                                Text(appString(SharedRes.strings.permission_dialog_confirm))
                             }
                         },
                         dismissButton = {
                             TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
-                                Text("Cancel")
+                                Text(appString(SharedRes.strings.permission_dialog_cancel))
                             }
                         }
                     )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun PermissionRequestUI(
-    permissionType: Permission,
-    state: PermissionState,
-    onRequestPermission: () -> Unit,
-    onOpenSettings: () -> Unit
-) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = when (permissionType) {
-                Permission.REMOTE_NOTIFICATION -> "Notification Permission"
-                Permission.LOCATION -> "Location Permission"
-                else -> ""
-            },
-            style = AppTheme.Typography.h6
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        when (state) {
-            PermissionState.Granted -> {
-                Text("Permission granted!")
-            }
-
-            PermissionState.NotDetermined,
-            PermissionState.NotGranted -> {
-                Button(onClick = onRequestPermission) {
-                    Text("Request permission")
-                }
-            }
-
-            else -> {
-                Text("Permission was declined.")
-                Button(onClick = onOpenSettings) {
-                    Text("Open app settings")
                 }
             }
         }

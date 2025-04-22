@@ -27,8 +27,8 @@ import com.datnguyen.a76.mealideal.feature.auth.presentation.ListScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.LoginNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.MyViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.screens.login.LoginScreen
+import com.datnguyen.a76.mealideal.feature.auth.presentation.screens.register.RegisterScreen
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 

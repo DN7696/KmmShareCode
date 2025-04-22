@@ -64,20 +64,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
 
-class RegisterScreen : IRegisterScreen {
-    @Composable
-    override fun getScreen(navController: IRegisterNavigator, modifier: Modifier) {
-        Column {
-            Text("Registerrrrrrrrrrrr Screen")
-            Button(onClick = {
-                navController.onGoToLogin()
-            }, content = {
-                Text("Go to LOGIN")
-            })
-        }
-    }
-
-}
 
 class ListScreen : IListScreen {
     @Composable
