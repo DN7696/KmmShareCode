@@ -3,12 +3,14 @@ package com.datnguyen.a76.mealideal
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.AlertDialog
 import androidx.compose.material.Button
 import androidx.compose.material.Text
@@ -27,6 +29,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.setSingletonImageLoaderFactory
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImageLoader
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
@@ -46,6 +49,7 @@ import dev.icerock.moko.permissions.compose.PermissionsControllerFactory
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
 import dev.icerock.moko.permissions.location.LOCATION
 import dev.icerock.moko.permissions.notifications.REMOTE_NOTIFICATION
+import dev.icerock.moko.resources.compose.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.getKoin
 import org.koin.compose.koinInject
@@ -54,6 +58,31 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 @Preview
 fun App(appStackHost: AppStackHost) {
+    val appViewModel: AppViewModel = koinViewModel()
+    val isLoadingInitApp by appViewModel.isLoadingInitApp.collectAsState()
+    if (isLoadingInitApp) {
+        SplashScreen()
+    } else {
+        MainApp(appStackHost)
+    }
+}
+
+@Composable
+fun SplashScreen() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = appLocalImagePainter(SharedRes.images.car_black),
+            contentDescription = null,
+            modifier = Modifier.size(200.dp)
+        )
+    }
+}
+
+@Composable
+private fun MainApp(appStackHost: AppStackHost) {
     AppThemeProvider {
         setSingletonImageLoaderFactory { context ->
             AppImageLoader.createImageLoader(context)
@@ -68,8 +97,6 @@ fun App(appStackHost: AppStackHost) {
         val appPermissionViewModel: AppPermissionViewModel = viewModel {
             AppPermissionViewModel(controller, permissionDataSetting)
         }
-
-        val appViewModel: AppViewModel = koinViewModel()
 
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
