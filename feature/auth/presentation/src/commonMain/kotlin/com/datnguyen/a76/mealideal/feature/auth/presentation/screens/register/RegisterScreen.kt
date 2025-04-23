@@ -18,6 +18,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocal
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.IRegisterScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigator
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
@@ -67,17 +68,10 @@ class RegisterScreen : IRegisterScreen {
                 Spacer(modifier = Modifier.height(32.dp))
 
                 // Name Field
-                OutlinedTextField(
+                SimpleOutlinedTextField(
                     value = displayName,
                     onValueChange = { displayName = it },
-                    label = { Text(appString(SharedRes.strings.register_name_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = TextFieldDefaults.outlinedTextFieldColors(
-                        textColor = AppTheme.Colors.onSurface,
-                        cursorColor = AppTheme.Colors.primary,
-                        focusedBorderColor = AppTheme.Colors.primary,
-                        unfocusedBorderColor = AppTheme.Colors.onSurface.copy(alpha = 0.2f)
-                    ),
+                    label = appString(SharedRes.strings.register_name_hint),
                     keyboardOptions = KeyboardOptions(
                         imeAction = ImeAction.Next
                     )
@@ -86,62 +80,39 @@ class RegisterScreen : IRegisterScreen {
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Email Field
-                OutlinedTextField(
+                SimpleOutlinedTextField(
                     value = email,
                     onValueChange = { email = it },
-                    label = { Text(appString(SharedRes.strings.register_email_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = TextFieldDefaults.outlinedTextFieldColors(
-                        textColor = AppTheme.Colors.onSurface,
-                        cursorColor = AppTheme.Colors.primary,
-                        focusedBorderColor = AppTheme.Colors.primary,
-                        unfocusedBorderColor = AppTheme.Colors.onSurface.copy(alpha = 0.2f)
-                    ),
+                    label = appString(SharedRes.strings.register_email_hint),
                     keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Email,
-                        imeAction = ImeAction.Next
                     )
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Password Field
-                OutlinedTextField(
+                SimpleOutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text(appString(SharedRes.strings.register_password_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = TextFieldDefaults.outlinedTextFieldColors(
-                        textColor = AppTheme.Colors.onSurface,
-                        cursorColor = AppTheme.Colors.primary,
-                        focusedBorderColor = AppTheme.Colors.primary,
-                        unfocusedBorderColor = AppTheme.Colors.onSurface.copy(alpha = 0.2f)
-                    ),
-                    visualTransformation = PasswordVisualTransformation(),
+                    label = appString(SharedRes.strings.register_password_hint),
                     keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Next,
                         keyboardType = KeyboardType.Password,
-                        imeAction = ImeAction.Next
                     )
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
 
                 // Confirm Password Field
-                OutlinedTextField(
+                SimpleOutlinedTextField(
                     value = confirmPassword,
                     onValueChange = { confirmPassword = it },
-                    label = { Text(appString(SharedRes.strings.register_confirm_password_hint)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = TextFieldDefaults.outlinedTextFieldColors(
-                        textColor = AppTheme.Colors.onSurface,
-                        cursorColor = AppTheme.Colors.primary,
-                        focusedBorderColor = AppTheme.Colors.primary,
-                        unfocusedBorderColor = AppTheme.Colors.onSurface.copy(alpha = 0.2f)
-                    ),
-                    visualTransformation = PasswordVisualTransformation(),
+                    label = appString(SharedRes.strings.register_confirm_password_hint),
                     keyboardOptions = KeyboardOptions(
+                        imeAction = ImeAction.Done,
                         keyboardType = KeyboardType.Password,
-                        imeAction = ImeAction.Done
                     )
                 )
 

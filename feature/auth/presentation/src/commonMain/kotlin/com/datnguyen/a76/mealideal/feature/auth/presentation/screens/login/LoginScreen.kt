@@ -13,16 +13,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Divider
-import androidx.compose.material.OutlinedTextField
 import androidx.compose.material.Text
-import androidx.compose.material.TextField
-import androidx.compose.material.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -31,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -41,12 +34,12 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appStrin
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.ILoginScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigator
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthState
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
-import com.datnguyen.a76.mealideal.feature.auth.presentation.MyScreen
 import org.koin.compose.viewmodel.koinViewModel
 
 class LoginScreen : ILoginScreen {
@@ -133,17 +126,10 @@ class LoginScreen : ILoginScreen {
                     Spacer(modifier = Modifier.height(32.dp))
 
                     // Email Field
-                    OutlinedTextField(
+                    SimpleOutlinedTextField(
                         value = email,
                         onValueChange = { email = it },
-                        label = { Text(appString(SharedRes.strings.login_email_hint)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = TextFieldDefaults.outlinedTextFieldColors(
-                            textColor = AppTheme.Colors.onSurface,
-                            cursorColor = AppTheme.Colors.primary,
-                            focusedBorderColor = AppTheme.Colors.primary,
-                            unfocusedBorderColor = AppTheme.Colors.onSurface.copy(alpha = 0.2f)
-                        ),
+                        label = appString(SharedRes.strings.login_email_hint),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Email,
                             imeAction = ImeAction.Next
@@ -152,18 +138,10 @@ class LoginScreen : ILoginScreen {
 
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    // Password Field
-                    OutlinedTextField(
+                    SimpleOutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text(appString(SharedRes.strings.login_password_hint)) },
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = TextFieldDefaults.outlinedTextFieldColors(
-                            textColor = AppTheme.Colors.onSurface,
-                            cursorColor = AppTheme.Colors.primary,
-                            focusedBorderColor = AppTheme.Colors.primary,
-                            unfocusedBorderColor = AppTheme.Colors.onSurface.copy(alpha = 0.2f)
-                        ),
+                        label = appString(SharedRes.strings.login_password_hint),
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Password,
