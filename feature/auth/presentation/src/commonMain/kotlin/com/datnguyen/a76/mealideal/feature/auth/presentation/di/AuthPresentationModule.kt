@@ -21,7 +21,6 @@ import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.DetailNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.DetailScreen
-import com.datnguyen.a76.mealideal.feature.auth.presentation.HomeTabNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.ListNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.ListScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.LoginNavigatorFactory
@@ -62,5 +61,4 @@ val provideAuthFeaturePresentationModule = module {
 
     single<ILoginNavigatorFactory> { LoginNavigatorFactory() }
     single<IRegisterNavigatorFactory> { RegisterNavigatorFactory() }
-    single<IHomeTabNavigatorFactory> { HomeTabNavigatorFactory() }
 }

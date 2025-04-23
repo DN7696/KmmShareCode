@@ -36,9 +36,6 @@ class RegisterNavigator(
     override fun onGoToLogin() = goToLogin()
 }
 
-class HomeTabNavigator(componentContext: ComponentContext) : IHomeTabNavigator,
-    ComponentContext by componentContext {}
-
 class LoginNavigatorFactory : ILoginNavigatorFactory {
     override fun getScreenNavigator(
         componentContext: ComponentContext,
@@ -55,11 +52,6 @@ class RegisterNavigatorFactory : IRegisterNavigatorFactory {
         onGoToLogin: () -> Unit
     ): IRegisterNavigator {
         return RegisterNavigator(componentContext, onFinished, onGoToLogin)
-    }
-}
-class HomeTabNavigatorFactory : IHomeTabNavigatorFactory {
-    override fun getScreenNavigator(componentContext: ComponentContext): IHomeTabNavigator {
-        return HomeTabNavigator(componentContext)
     }
 }
 

@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.feature.main.home.presentation.screens
+package com.datnguyen.a76.mealideal.feature.main.home.presentation.screens.chat
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

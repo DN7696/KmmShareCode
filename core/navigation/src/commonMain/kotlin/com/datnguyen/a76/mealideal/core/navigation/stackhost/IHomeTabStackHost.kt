@@ -4,6 +4,7 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
+import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
 import com.datnguyen.a76.mealideal.core.navigation.IAppNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigatorFactory
@@ -17,6 +18,8 @@ interface IHomeTabStackHost {
     sealed interface StackItem {
         @Serializable
         data object TabHomeInit : StackItem
+        @Serializable
+        data object HomeDetail : StackItem
     }
 }
 
@@ -45,6 +48,12 @@ class DefaultHomeTabStackHost(
 
         return when (stackItem) {
             IHomeTabStackHost.StackItem.TabHomeInit -> homeTabNavigatorFactory.getScreenNavigator(
+                componentContext = componentContext,
+                onGoToDetailPage = {
+                    stackNavSource.pushNew(IHomeTabStackHost.StackItem.HomeDetail)
+                }
+            )
+            IHomeTabStackHost.StackItem.HomeDetail -> homeTabNavigatorFactory.getDetailHomeScreenNavigator(
                 componentContext = componentContext
             )
         }
