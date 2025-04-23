@@ -9,7 +9,6 @@ import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISendPasswordResetUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignInWithEmailUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignInWithGoogleUseCase
-import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignOutUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignUpWithEmailUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +18,6 @@ import kotlinx.coroutines.launch
 class AuthViewModel(
     private val signInWithEmailUseCase: ISignInWithEmailUseCase,
     private val signUpWithEmailUseCase: ISignUpWithEmailUseCase,
-    private val signOutUseCase: ISignOutUseCase,
     private val sendPasswordResetUseCase: ISendPasswordResetUseCase,
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,
     private val singInWithGoogleUseCase: ISignInWithGoogleUseCase,
@@ -48,6 +46,12 @@ class AuthViewModel(
             )
         }
     }
+    
+    fun resetState() {
+        _user.value = null
+        _authState.value = AuthState.Initial
+        checkCurrentUser()
+    }
 
     fun signIn(email: String, password: String) {
         viewModelScope.launch {
@@ -67,18 +71,6 @@ class AuthViewModel(
         }
     }
 
-    fun signOut() {
-        viewModelScope.launch {
-            signOutUseCase().handleResult(
-                onSuccess = {
-                    _user.value = null
-                    _authState.value = AuthState.Initial
-                    authStateFactory.setAuthenticated(false)
-                }
-            )
-        }
-    }
-
     fun signInWithGoogle(googleIdToken: String?, onSignInDone: () -> Unit) {
         viewModelScope.launch {
             val result = singInWithGoogleUseCase.invoke(googleIdToken)
@@ -90,5 +82,4 @@ class AuthViewModel(
             )
         }
     }
-
 }

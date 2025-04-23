@@ -21,7 +21,7 @@ import dev.icerock.moko.resources.StringResource
 @Composable
 fun LoadingScreen(
     modifier: Modifier = Modifier,
-    message: StringResource = SharedRes.strings.loading_please_wait,
+    message: StringResource? = SharedRes.strings.loading_please_wait,
     showProgress: Boolean = true
 ) {
     Box(
@@ -41,11 +41,12 @@ fun LoadingScreen(
                 Spacer(modifier = Modifier.height(16.dp))
             }
 
-            Text(
-                text = appString(message),
-                style = AppTheme.Typography.body1,
-                color = AppTheme.Colors.onBackground
-            )
+            if (message != null)
+                Text(
+                    text = appString(message),
+                    style = AppTheme.Typography.body1,
+                    color = AppTheme.Colors.onBackground
+                )
         }
     }
 }

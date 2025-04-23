@@ -1,19 +1,20 @@
 package com.datnguyen.a76.mealideal.feature.main.setting.presentation.screens
 
-import com.datnguyen.a76.mealideal.core.domain.extensions.replaceBy
+import com.datnguyen.a76.mealideal.core.domain.model.AppThemeSetting
+import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.presentation.BaseViewModel
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
-import com.datnguyen.a76.mealideal.core.domain.model.AppThemeSetting
 import com.datnguyen.a76.mealideal.feature.main.setting.domain.usecase.IGetAppSettingUseCase
+import com.datnguyen.a76.mealideal.feature.main.setting.domain.usecase.ISignOutUseCase
 import com.datnguyen.a76.mealideal.feature.main.setting.domain.usecase.IUpdateAppSettingUseCase
 import com.datnguyen.a76.mealideal.feature.main.setting.presentation.state.SettingSuccessDataState
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 
 class SettingViewModel(
     private val getAppSettingUseCase: IGetAppSettingUseCase,
-    private val updateAppSettingUseCase: IUpdateAppSettingUseCase
+    private val updateAppSettingUseCase: IUpdateAppSettingUseCase,
+    private val signOutUseCase: ISignOutUseCase,
+    private val navigationAuthStateFactory: INavigationAuthStateFactory
 ) : BaseViewModel<SettingSuccessDataState>() {
 
     init {
@@ -27,7 +28,8 @@ class SettingViewModel(
                 updateState(
                     BaseScreenState.Success(
                         SettingSuccessDataState(
-                            appSettings = data
+                            appSettings = data,
+                            showMenu = false
                         )
                     )
                 )
@@ -42,6 +44,32 @@ class SettingViewModel(
             onSuccess = {
                 val newStateData = currentSetting.copy(appSettings = currentSetting.appSettings.copy(theme = appThemeSetting))
                 updateState(BaseScreenState.Success(newStateData))
+            }
+        )
+    }
+    
+    fun toggleMenu() {
+        state.value.doOnSuccessState { currentState ->
+            val currentData = currentState.data
+            updateState(currentState.copy(data = currentData.copy(showMenu = !currentData.showMenu)))
+        }
+    }
+    
+    fun hideMenu() {
+        state.value.doOnSuccessState { currentState ->
+            val currentData = currentState.data
+            if (currentData.showMenu) {
+                updateState(currentState.copy(data = currentData.copy(showMenu = false)))
+            }
+        }
+    }
+    
+    fun logout() {
+        hideMenu()
+        appResultExecute(
+            { signOutUseCase() },
+            onSuccess = {
+                navigationAuthStateFactory.setAuthenticated(false)
             }
         )
     }

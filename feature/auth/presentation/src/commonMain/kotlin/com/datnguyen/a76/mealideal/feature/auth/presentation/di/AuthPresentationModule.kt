@@ -37,7 +37,6 @@ val provideAuthFeaturePresentationModule = module {
     viewModel { AuthViewModel(
         signInWithEmailUseCase = get(),
         signUpWithEmailUseCase = get(),
-        signOutUseCase = get(),
         sendPasswordResetUseCase = get(),
         getCurrentUserUseCase = get(),
         singInWithGoogleUseCase = get(),

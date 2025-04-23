@@ -10,7 +10,12 @@ import org.koin.dsl.module
 
 val provideSettingFeaturePresentationModule = module {
     viewModel {
-        SettingViewModel(get(), get())
+        SettingViewModel(
+            getAppSettingUseCase = get(),
+            updateAppSettingUseCase = get(),
+            signOutUseCase = get(),
+            navigationAuthStateFactory = get()
+        )
     }
 
     single<ISettingTabScreen> { SettingTabScreen() }
