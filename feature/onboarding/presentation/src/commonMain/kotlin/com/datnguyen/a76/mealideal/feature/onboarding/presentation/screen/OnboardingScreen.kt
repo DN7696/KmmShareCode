@@ -1,6 +1,7 @@
 package com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -75,7 +76,7 @@ class OnboardingScreen : IOnboardingScreen {
                 val data = (state as BaseScreenState.Success<OnboardingSuccessDataState>).data
 
                 Box(
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)
                 ) {
                     Column(
                         modifier = Modifier.fillMaxSize()
@@ -87,7 +88,9 @@ class OnboardingScreen : IOnboardingScreen {
                             modifier = Modifier.padding(16.dp)
                         ) {
                             // Key for recompose
-                            items(data.availableMetrics, key = {it.metricData.type}) { metricUiItem ->
+                            items(
+                                data.availableMetrics,
+                                key = { it.metricData.type }) { metricUiItem ->
                                 MetricTag(
                                     metricUiItem = metricUiItem,
                                     isSelected = data.isThisMetricSelected(metricUiItem),
