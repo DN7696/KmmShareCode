@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
@@ -59,14 +60,13 @@ class LoginScreen : ILoginScreen {
 //            })
 //        }
         val viewModel: AuthViewModel = koinViewModel()
-        var email by remember { mutableStateOf("") }
+        var email by rememberSaveable { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
         val authState by viewModel.authState.collectAsState()
         val user by viewModel.user.collectAsState()
-        
+
         LaunchedEffect(Unit) {
             viewModel.resetState()
-            email = ""
             password = ""
         }
 

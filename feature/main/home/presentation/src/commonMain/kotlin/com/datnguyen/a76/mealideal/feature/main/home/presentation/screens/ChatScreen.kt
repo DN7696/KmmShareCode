@@ -20,11 +20,10 @@ import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,19 +38,17 @@ fun ChatScreen() {
     val viewModel: ChatViewModel = koinViewModel()
     val messages by viewModel.messages.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
-    var messageText by remember { mutableStateOf("") }
-    val listState = rememberLazyListState()
-
-    LaunchedEffect(messages.size) {
-        if (messages.isNotEmpty()) {
-            listState.animateScrollToItem(messages.size - 1)
-        }
+    var messageText by rememberSaveable {
+        mutableStateOf("")
     }
+
+    val listState = rememberLazyListState()
 
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
+
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
@@ -82,6 +79,7 @@ fun ChatScreen() {
             SimpleOutlinedTextField(
                 value = messageText,
                 onValueChange = { messageText = it },
+                modifier = Modifier.weight(1f),
                 placeholder = "Type a message..."
             )
 
