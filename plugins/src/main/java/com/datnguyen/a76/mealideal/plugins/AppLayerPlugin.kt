@@ -96,6 +96,9 @@ class AppLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("firebase-android-appcheck-debug").get())
                     implementation(libs.findLibrary("firebase-android-google-auth").get())
                     implementation("com.google.android.gms:play-services-auth:20.7.0")
+
+                    // Dung cho android 12, nhung co fallback cho lower ver
+                    implementation("androidx.core:core-splashscreen:1.0.1")
                 }
             }
             getByName("commonMain").apply {

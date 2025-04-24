@@ -2,9 +2,12 @@
 <resources>
     <style name="AppTheme" parent="Theme.AppCompat.NoActionBar" />
 
-    <style name="SplashTheme">
-        <item name="android:windowBackground">@drawable/splash_background</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentOverlay">@null</item>
+    <!--    Still has fallback for < 12-->
+    <style name="SplashThemeGreater12" parent="Theme.SplashScreen">
+        <!--        @color/background implemented dark/light already-->
+        <item name="windowSplashScreenBackground">@color/background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/car_black</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="postSplashScreenTheme">@style/AppTheme</item>
     </style>
 </resources>

@@ -54,7 +54,8 @@ fun MealRecommendScreen(
             Column {
                 Text(
                     text = "Hôm nay bạn nên ăn gì?",
-                    style = AppTheme.Typography.h2
+                    style = AppTheme.Typography.h2,
+                    color = AppTheme.Colors.onBackground
                 )
                 Text(
                     text = "Dựa trên thông tin cá nhân của bạn",
