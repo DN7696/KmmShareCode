@@ -41,15 +41,15 @@ fun BottomNavigationBar(
                         // modifier = Modifier.size(24.dp)
                     )
                 },
-                label = {
-                    Text(
-                        text = appString(navigationItem.title),
-                        style = if (navigationItem.route == currentRoute) AppTheme.Typography.body1
-                        else AppTheme.Typography.caption,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
+//                label = {
+//                    Text(
+//                        text = appString(navigationItem.title),
+//                        style = if (navigationItem.route == currentRoute) AppTheme.Typography.body1
+//                        else AppTheme.Typography.caption,
+//                        maxLines = 1,
+//                        overflow = TextOverflow.Ellipsis
+//                    )
+//                },
             )
         }
     }
