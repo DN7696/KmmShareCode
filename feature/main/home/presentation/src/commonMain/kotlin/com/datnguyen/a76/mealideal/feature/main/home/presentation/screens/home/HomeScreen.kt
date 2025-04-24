@@ -23,7 +23,7 @@ fun HomeScreen(
     val meal by viewModel.meal.collectAsState()
     val nutrition by viewModel.nutrition.collectAsState()
 
-    Box(modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)) {
+    Box(modifier = Modifier.fillMaxSize()) {
 
         Image(
             painter = appLocalImagePainter(SharedRes.images.car_black),

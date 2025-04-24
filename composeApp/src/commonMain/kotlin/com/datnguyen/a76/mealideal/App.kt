@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -116,54 +117,56 @@ private fun MainApp(appStackHost: AppStackHost) {
         val showPermissionDialog by appPermissionViewModel.showPermissionDialog.collectAsState()
         val showPermissionUI by appPermissionViewModel.showPermissionUI.collectAsState()
 
-        KeyboardAwareScreen {
-            SafeArea {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    AnimatedVisibility(
-                        visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
-                        enter = fadeIn(),
-                        exit = fadeOut()
-                    ) {
-                        RootStackEntry(
-                            appStackHost = appStackHost,
-                            authStateFactory = getKoin().get(),
-                            onboardingStateFactory = getKoin().get(),
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                    }
+        Box(modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)) {
+            KeyboardAwareScreen {
+                SafeArea {
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        AnimatedVisibility(
+                            visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
+                            enter = fadeIn(),
+                            exit = fadeOut()
+                        ) {
+                            RootStackEntry(
+                                appStackHost = appStackHost,
+                                authStateFactory = getKoin().get(),
+                                onboardingStateFactory = getKoin().get(),
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        }
 
-                    AnimatedVisibility(
-                        visible = showPermissionUI == true,
-                        enter = fadeIn(),
-                        exit = fadeOut()
-                    ) {
-                        RequestPermissionScreen(
-                            onRequestPermissions = {
-                                appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION)
-                                appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
-                            },
-                            onSkip = {
-                                appPermissionViewModel.onPermissionDialogCancel()
-                            }
-                        )
-                    }
+                        AnimatedVisibility(
+                            visible = showPermissionUI == true,
+                            enter = fadeIn(),
+                            exit = fadeOut()
+                        ) {
+                            RequestPermissionScreen(
+                                onRequestPermissions = {
+                                    appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION)
+                                    appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
+                                },
+                                onSkip = {
+                                    appPermissionViewModel.onPermissionDialogCancel()
+                                }
+                            )
+                        }
 
-                    if (showPermissionDialog == true && showPermissionUI != true) {
-                        AlertDialog(
-                            onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
-                            title = { Text(appString(SharedRes.strings.permission_dialog_title)) },
-                            text = { Text(appString(SharedRes.strings.permission_dialog_text)) },
-                            confirmButton = {
-                                TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
-                                    Text(appString(SharedRes.strings.permission_dialog_confirm))
+                        if (showPermissionDialog == true && showPermissionUI != true) {
+                            AlertDialog(
+                                onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
+                                title = { Text(appString(SharedRes.strings.permission_dialog_title)) },
+                                text = { Text(appString(SharedRes.strings.permission_dialog_text)) },
+                                confirmButton = {
+                                    TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
+                                        Text(appString(SharedRes.strings.permission_dialog_confirm))
+                                    }
+                                },
+                                dismissButton = {
+                                    TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
+                                        Text(appString(SharedRes.strings.permission_dialog_cancel))
+                                    }
                                 }
-                            },
-                            dismissButton = {
-                                TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
-                                    Text(appString(SharedRes.strings.permission_dialog_cancel))
-                                }
-                            }
-                        )
+                            )
+                        }
                     }
                 }
             }
