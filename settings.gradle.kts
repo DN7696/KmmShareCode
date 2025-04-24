@@ -55,6 +55,18 @@ include(":feature:main:metrics:domain")
 include(":feature:main:metrics:data")
 include(":feature:main:metrics:presentation")
 
+include(":feature:main:history:domain")
+include(":feature:main:history:data")
+include(":feature:main:history:presentation")
+
+include(":feature:main:meal:domain")
+include(":feature:main:meal:data")
+include(":feature:main:meal:presentation")
+
+include(":feature:main:nutrition:domain")
+include(":feature:main:nutrition:data")
+include(":feature:main:nutrition:presentation")
+
 include(":feature:main:setting:presentation")
 include(":feature:main:setting:domain")
 include(":feature:main:setting:data")

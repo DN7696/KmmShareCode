@@ -13,6 +13,9 @@ import com.datnguyen.a76.mealideal.feature.main.setting.data.di.provideSettingDa
 import com.datnguyen.a76.mealideal.feature.main.setting.domain.di.provideSettingDomainFeatureModule
 import com.datnguyen.a76.mealideal.feature.main.setting.presentation.di.provideSettingFeaturePresentationModule
 import com.datnguyen.a76.mealideal.feature.main.home.presentation.di.provideHomeFeaturePresentationModule
+import com.datnguyen.a76.mealideal.feature.main.meal.data.di.provideMealFeatureDataModule
+import com.datnguyen.a76.mealideal.feature.main.meal.domain.di.provideMealFeatureDomainModule
+import com.datnguyen.a76.mealideal.feature.main.history.domain.di.provideMealHistoryFeatureDomainModule
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.di.provideMetricsDataModule
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.di.provideMetricsDomainModule
 import com.datnguyen.a76.mealideal.feature.onboarding.data.di.provideOnboardingDataModule
@@ -34,6 +37,11 @@ fun sharedPlatformKoinModules() = listOf(
     provideHomeFeatureDataModule,
     provideHomeFeatureDomainModule,
     provideHomeFeaturePresentationModule,
+
+    provideMealFeatureDataModule,
+    provideMealFeatureDomainModule,
+
+    provideMealHistoryFeatureDomainModule,
 
     provideMetricsDataModule,
     provideMetricsDomainModule,

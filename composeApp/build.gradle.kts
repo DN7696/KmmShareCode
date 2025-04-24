@@ -42,6 +42,18 @@ kotlin {
             implementation(projects.feature.main.metrics.data)
             implementation(projects.feature.main.metrics.domain)
 
+            implementation(projects.feature.main.meal.data)
+            implementation(projects.feature.main.meal.domain)
+            implementation(projects.feature.main.meal.presentation)
+
+            implementation(projects.feature.main.history.data)
+            implementation(projects.feature.main.history.domain)
+            implementation(projects.feature.main.history.presentation)
+
+            implementation(projects.feature.main.nutrition.data)
+            implementation(projects.feature.main.nutrition.domain)
+            implementation(projects.feature.main.nutrition.presentation)
+
             implementation(projects.feature.onboarding.data)
             implementation(projects.feature.onboarding.domain)
             implementation(projects.feature.onboarding.presentation)

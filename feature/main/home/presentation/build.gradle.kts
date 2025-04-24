@@ -28,6 +28,14 @@ kotlin {
             implementation(projects.feature.main.home.data)
             implementation(projects.feature.main.home.domain)
 
+            implementation(projects.feature.main.meal.presentation)
+            implementation(projects.feature.main.meal.domain)
+
+            implementation(projects.feature.main.history.presentation)
+            implementation(projects.feature.main.history.domain)
+
+            implementation(projects.feature.main.nutrition.presentation)
+
         }
     }
 }

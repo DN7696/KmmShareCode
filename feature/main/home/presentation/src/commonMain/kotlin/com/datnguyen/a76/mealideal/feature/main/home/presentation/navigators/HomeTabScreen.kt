@@ -12,12 +12,12 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutli
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabhome.IHomeTabScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeDetailScreenNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigator
-import com.datnguyen.a76.mealideal.feature.main.home.presentation.screens.chat.ChatScreen
+import com.datnguyen.a76.mealideal.feature.main.home.presentation.screens.home.HomeScreen
 
 class HomeTabScreen : IHomeTabScreen {
     @Composable
     override fun getScreen(navController: IHomeTabNavigator, modifier: Modifier) {
-        ChatScreen(navController)
+        HomeScreen()
     }
     @Composable
     override fun getDetailScreen(navController: IHomeDetailScreenNavigator, modifier: Modifier) {
