@@ -5,6 +5,8 @@ import android.content.ComponentCallbacks
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -16,7 +18,33 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.arkivanov.decompose.defaultComponentContext
 import com.datnguyen.a76.mealideal.core.navigation.DefaultAppStackHost
 
+/**
+ * Xử lý theme changed
+ *
+ * - Case tắt app mở lại -> ok với code commonCompose trong SystemAppearance.android.kt
+ * - Case không tắt app
+ *     + App vẫn onResume -> work bằng themeCallback + recreate act ở đây để load theme mới
+ *     + App ẩn trong bg -> không recreate được -> dùng biến check lastUiNightMode khi onResume -> recreate
+ */
 class MainActivity : ComponentActivity() {
+    private var lastUiNightMode = 0
+    // Vẫn giữ ComponentCallbacks để xử lý khi thay đổi theme trong khi ứng dụng đang chạy
+    // Delay 1000s để moko kịp change by theme change -> reset act
+    private val themeCallback = object : ComponentCallbacks {
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            val newNightMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+            val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+
+            if (newNightMode != currentNightMode) {
+                Handler(Looper.getMainLooper()).postDelayed({
+                    recreate()
+                }, 1000)
+            }
+        }
+
+        override fun onLowMemory() {}
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // API 31+ (Android 12+): Sử dụng SplashScreen API mới
@@ -38,41 +66,40 @@ class MainActivity : ComponentActivity() {
 
         // Always create the root component outside Compose on the main thread
         val rootComponent = DefaultAppStackHost(defaultComponentContext())
-
+        lastUiNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         setContent {
-            AndroidRootCompose(rootComponent)
-        }
-    }
-}
-
-@Composable
-private fun AndroidRootCompose(rootComponent: DefaultAppStackHost) {
-    val context = LocalContext.current
-    val currentConfiguration = LocalConfiguration.current
-
-    DisposableEffect(Unit) {
-        // Detect theme change -> recreate act để apply theme mới
-        // Check des in SystemAppearance.android.kt also
-        val callback = object : ComponentCallbacks {
-            override fun onConfigurationChanged(newConfig: Configuration) {
-                val newNightMode = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                val currentNightMode = currentConfiguration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-
-                if (newNightMode != currentNightMode) {
-                    // Theme đã thay đổi, recreate activity
-                    (context as? Activity)?.recreate()
-                }
-            }
-
-            override fun onLowMemory() {}
-        }
-
-        context.registerComponentCallbacks(callback)
-        onDispose {
-            context.unregisterComponentCallbacks(callback)
+            App(rootComponent)
         }
     }
 
-    App(rootComponent)
-}
+    override fun onStart() {
+        super.onStart()
+        // Đăng ký callback khi app đang active
+        applicationContext.registerComponentCallbacks(themeCallback)
+    }
 
+    override fun onResume() {
+        super.onResume()
+
+        // Kiểm tra nếu theme đã thay đổi khi app được mở lại từ background
+        val currentNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        if (lastUiNightMode != 0 && lastUiNightMode != currentNightMode) {
+            // Theme đã thay đổi, delay một chút và recreate
+            Handler(Looper.getMainLooper()).postDelayed({
+                recreate()
+            }, 100)
+        }
+    }
+
+    override fun onStop() {
+        // Lưu lại theme hiện tại khi ứng dụng bị dừng
+        lastUiNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        // Hủy đăng ký callback
+        applicationContext.unregisterComponentCallbacks(themeCallback)
+        super.onDestroy()
+    }
+}
