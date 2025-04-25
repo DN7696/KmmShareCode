@@ -16,6 +16,6 @@ fun Modifier.clickableWithRipple(
     onClickAction: () -> Unit
 ) = this.clickable(
     interactionSource = remember { interactionSource ?: MutableInteractionSource() },
-    indication = ripple(color = AppTheme.Colors.primary),
+    indication = ripple(color = color),
     onClick = onClickAction
 )

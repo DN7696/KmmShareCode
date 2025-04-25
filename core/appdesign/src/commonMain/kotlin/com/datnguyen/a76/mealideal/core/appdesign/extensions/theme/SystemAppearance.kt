@@ -5,8 +5,6 @@ import androidx.compose.ui.graphics.Color
 
 @Composable
 expect fun SystemAppearance(
-    statusBarColor: Color,
-    navigationBarColor: Color? = null,
-    useDarkStatusBarIcons: Boolean,
-    useDarkNavigationBarIcons: Boolean? = null
+    systemBarColor: Color,
+    content: @Composable () -> Unit
 )

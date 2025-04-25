@@ -15,18 +15,30 @@ import platform.UIKit.UIWindow
 import platform.UIKit.UINavigationBar
 import platform.UIKit.statusBarManager
 
+/**
+ * Ios không giống android
+ *
+ *
+ * Android phải làm 2 việc là
+ * 1. Set màu bg cho bar
+ * 2. set icon dark/light tương ứng với độ sáng của màu bg đó
+ *
+ * Còn ở đây ios thông minh hơn, nó chỉ cần làm Step 1
+ *
+ * Step2 icon sẽ tự adaptive theo
+ */
 @Composable
 actual fun SystemAppearance(
-    statusBarColor: Color,
-    navigationBarColor: Color?,
-    useDarkStatusBarIcons: Boolean,
-    useDarkNavigationBarIcons: Boolean?
+    systemBarColor: Color,
+    content: @Composable () -> Unit
 ) {
     val statusBar = statusBarView()
     SideEffect {
-        statusBar.backgroundColor = statusBarColor.toUIColor()
-        UINavigationBar.appearance().backgroundColor = navigationBarColor?.toUIColor()
+        statusBar.backgroundColor = systemBarColor.toUIColor()
+        UINavigationBar.appearance().backgroundColor = systemBarColor.toUIColor()
     }
+
+    content()
 }
 
 @OptIn(ExperimentalForeignApi::class)
