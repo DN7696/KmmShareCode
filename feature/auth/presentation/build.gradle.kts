@@ -19,9 +19,6 @@ kotlin {
             implementation(projects.core.presentation)
             implementation(projects.core.appdesign)
             implementation(projects.core.navigation)
-
-
-            implementation(libs.firebase.android.google.auth)
         }
     }
 }
