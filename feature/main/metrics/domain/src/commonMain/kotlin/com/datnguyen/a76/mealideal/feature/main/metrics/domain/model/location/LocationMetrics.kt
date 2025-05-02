@@ -22,7 +22,8 @@ data class LocationMetrics(
     val city: String = "",
     val postalCode: String = "",
     val accuracy: Float = 0f,
-    var approximateLocation: String = "",
+    var locationName: String? = null,
+    var approximateLocation: String? = null,
     @SerialName("LocationType")
     override val type: MetricType = MetricType.Location
 ) : MetricData() {
@@ -48,13 +49,22 @@ data class LocationMetrics(
     }
 
     override fun isMetricHasSetting(): Boolean {
-        return (latitude != 0.0 && longitude != 0.0) || approximateLocation.isNotBlank()
+        return (latitude != 0.0 && longitude != 0.0) || approximateLocation.isNullOrBlank().not()
     }
 
     override fun clearMetricSetting() {
         latitude = 0.0
         longitude = 0.0
         approximateLocation = ""
+    }
+
+    fun getCurrentLocationInMetrics(): String? {
+        return when {
+            locationName != null -> locationName!!
+            latitude != 0.0 && longitude != 0.0 -> "${latitude}-$longitude"
+            approximateLocation != null -> approximateLocation!!
+            else -> null
+        }
     }
 
     /**

@@ -79,34 +79,34 @@ private val androidPlatformKoinModules: List<Module>
     )
 
 private val androidFlatFormDataLayerModule = module {
-    single<SettingsFactory> {
+    factory<SettingsFactory> {
         SettingsFactory(androidContext())
     }
-    single<EncryptedSettingsFactory> {
+    factory<EncryptedSettingsFactory> {
         EncryptedSettingsFactory(androidContext())
     }
-    single<DatabaseDriver> {
+    factory<DatabaseDriver> {
         DatabaseDriver(androidContext())
     }
 }
 
 private val androidFlatFormFirebaseModule = module {
-    single<FbRemoteConfig> {
+    factory<FbRemoteConfig> {
         FbRemoteConfig()
     }
-    single<FbMessenger> {
+    factory<FbMessenger> {
         AndroidFbMessenger()
     }
-    single<FbAuth> {
+    factory<FbAuth> {
         AndroidFbAuth()
     }
-    single<FbAnalytics> {
+    factory<FbAnalytics> {
         AndroidFbAnalytics()
     }
-    single<FbFireStore> {
+    factory<FbFireStore> {
         AndroidFbFireStore()
     }
-    single<FbCloudFunc> {
+    factory<FbCloudFunc> {
         FbAndroidCloudFunctions()
     }
 }

@@ -49,34 +49,34 @@ private val iosPlatformKoinModules: List<Module>
     )
 
 private val iosFlatFormDataLayerModule = module {
-    single<SettingsFactory> {
+    factory<SettingsFactory> {
         SettingsFactory()
     }
-    single<EncryptedSettingsFactory> {
+    factory<EncryptedSettingsFactory> {
         EncryptedSettingsFactory()
     }
-    single<DatabaseDriver> {
+    factory<DatabaseDriver> {
         DatabaseDriver()
     }
 }
 
 private val iosFlatFormFirebaseModule = module {
-    single<FbRemoteConfig> {
+    factory<FbRemoteConfig> {
         FbRemoteConfig()
     }
-    single<FbAuth> {
+    factory<FbAuth> {
         FbIosAuth()
     }
-    single<FbMessenger> {
+    factory<FbMessenger> {
         FbIosMessenger()
     }
-    single<FbAnalytics> {
+    factory<FbAnalytics> {
         FbIosAnalytics()
     }
-    single<FbFireStore> {
+    factory<FbFireStore> {
         FbIosFireStore()
     }
-    single<FbCloudFunc> {
+    factory<FbCloudFunc> {
         FbIosCloudFunctions()
     }
 }

@@ -70,6 +70,8 @@ class AppPermissionViewModel(
         incrementCancelCount()
     }
 
+    suspend fun isLocationPermissionAllow() = permissionsController.getPermissionState(Permission.LOCATION) == PermissionState.Granted
+
     fun provideOrRequestPermission(permission: Permission) {
         viewModelScope.launch {
             try {

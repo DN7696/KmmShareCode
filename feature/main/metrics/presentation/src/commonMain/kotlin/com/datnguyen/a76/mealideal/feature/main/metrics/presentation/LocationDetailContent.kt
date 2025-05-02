@@ -1,66 +1,191 @@
 package com.datnguyen.a76.mealideal.feature.main.metrics.presentation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Checkbox
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colors.checkboxColors
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
+import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
+import com.datnguyen.a76.mealideal.core.resources.SharedRes
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.location.LocationMetrics
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LocationDetailContent(
-    data: MetricData.Location,
-    onUpdate: (MetricData.Location) -> Unit
+    data: LocationMetrics,
+    onUpdate: (LocationMetrics) -> Unit,
+    modifier: Modifier = Modifier,
+    onLocationPermissionRequest: () -> Unit = {},
+    viewModel: LocationViewModel = koinViewModel()
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-    ) {
-        Text(
-            text = "Location Settings",
-            style = AppTheme.Typography.h3,
-            color = AppTheme.Colors.onSurface
-        )
+    val currentRealTimeLocation by viewModel.currentLocation.collectAsState()
+    val locationAddress by viewModel.locationAddress.collectAsState()
+    val latestLocationFromMetrics = data.getCurrentLocationInMetrics()
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Country selection
-        Text(
-            text = "Select your country",
-            style = AppTheme.Typography.h3,
-            color = AppTheme.Colors.onSurface
-        )
-        // Add country dropdown here
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Location permission
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Checkbox(
-                checked = data.usePreciseLocation,
-                onCheckedChange = { checked ->
-                    onUpdate(data.copy(usePreciseLocation = checked))
-                },
-                colors = checkboxColors
-            )
-            Text(
-                text = "Use precise location for better recommendations",
-                modifier = Modifier.padding(start = 8.dp),
-                color = AppTheme.Colors.onSurface
-            )
+    val latestLocationDisplay by remember(currentRealTimeLocation, latestLocationFromMetrics) {
+        derivedStateOf {
+            currentRealTimeLocation ?: latestLocationFromMetrics
         }
+    }
+
+    LaunchedEffect(Unit) {
+        viewModel.getCurrentLocation()
+
+        // Listen for changes -> update back to card selection = true
+        snapshotFlow { currentRealTimeLocation }
+            .collect {
+                if (it != null) {
+                    onUpdate(
+                        data.apply {
+                            this.locationName = locationAddress
+                            this.latitude = it.coordinates.latitude
+                            this.longitude = it.coordinates.longitude
+                        }
+                    )
+                }
+            }
+    }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.getCurrentLocation()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        // Description text
+        Text(
+            text = appString(SharedRes.strings.location_description),
+            style = AppTheme.Typography.body1,
+            color = AppTheme.Colors.onSurface
+        )
+
+        // Location permission section
+        AnimatedVisibility(
+            visible = latestLocationDisplay == null,
+            content = {
+                PrimaryButton(
+                    onClick = onLocationPermissionRequest,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.LocationOn,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                        tint = AppTheme.Colors.onSurface
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = appString(SharedRes.strings.location_permission_title),
+                        color = AppTheme.Colors.onSurface
+                    )
+                }
+            }
+        )
+
+        // Manual location input section
+        AnimatedVisibility(
+            visible = latestLocationDisplay == null,
+            content = {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = appString(SharedRes.strings.location_manual_description),
+                        style = AppTheme.Typography.body2,
+                        color = AppTheme.Colors.primary
+                    )
+
+                    SimpleOutlinedTextField(
+                        value = data.approximateLocation ?: "",
+                        onValueChange = { onUpdate(data.copy(approximateLocation = it)) },
+                        label = appString(SharedRes.strings.location_input_hint),
+                    )
+                }
+            }
+        )
+
+        // Current location card
+        AnimatedVisibility(
+            visible = latestLocationDisplay != null,
+            content = {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.cardColors(
+                        containerColor = AppTheme.Colors.primary.copy(alpha = 0.1f)
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.LocationOn,
+                            contentDescription = null,
+                            tint = AppTheme.Colors.primary
+                        )
+                        Column {
+                            Text(
+                                text = appString(SharedRes.strings.current_location_title),
+                                color = AppTheme.Colors.onSurface
+                            )
+                            Text(
+                                text = locationAddress ?: "Khong get dc location",
+                                color = AppTheme.Colors.onSurface
+                            )
+                        }
+                    }
+                }
+            }
+        )
+
+
+//        if (data.getCurrentLocation().isNotBlank()) {
+//
+//        }
     }
 }

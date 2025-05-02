@@ -121,8 +121,6 @@
 
     <string name="age_metric_des">Bạn thuộc nhóm tuổi nào?</string>
     <string name="gender_metric_des">Giới tính của bạn?</string>
-    <string name="location_metric_des">Cho phép chúng tôi truy cập địa điểm của bạn để có các đề xuất chính xác hơn</string>
-    <string name="location_metric_des1">Hoặc bạn có thể nhập vị trí tương đối ở đây</string>
     <string name="health_metric_des">Bạn có gặp các vấn đề sức khỏe nào không?</string>
     <string name="health_metric_des1">Vấn đề sức khỏe khác</string>
     <string name="hobbies_history_metric_des">Sở thích cá nhân của bạn?</string>
@@ -181,4 +179,11 @@
     <string name="weather_snowy">Tuyết</string>
     <string name="weather_foggy">Sương mù</string>
     <string name="weather_windy">Gió lớn</string>
+
+    <!-- Location -->
+    <string name="location_description">Vị trí của bạn giúp chúng tôi gợi ý món ăn chính xác hơn dựa trên ẩm thực và khả năng có sẵn trong khu vực. Chúng tôi chỉ sử dụng thông tin này để gợi ý món ăn và không dùng vào bất kì mục đích nào khác.</string>
+    <string name="location_input_hint">Nhập vị trí gần đúng của bạn</string>
+    <string name="location_manual_description">Không muốn chia sẻ vị trí chính xác? Bạn có thể nhập khu vực gần đúng của mình</string>
+    <string name="location_permission_title">Chia sẻ vị trí</string>
+    <string name="current_location_title">Vị trí hiện tại</string>
 </resources>

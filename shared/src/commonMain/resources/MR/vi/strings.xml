@@ -27,8 +27,9 @@
     <string name="clear_selection">Xóa lựa chọn</string>
 
     <!-- Location -->
-    <string name="location_description">Vị trí của bạn giúp chúng tôi gợi ý món ăn chính xác hơn dựa trên ẩm thực và khả năng có sẵn trong khu vực. Chúng tôi chỉ sử dụng thông tin này để gợi ý món ăn và không dùng vào mục đích nào khác.</string>
+    <string name="location_description">Vị trí của bạn giúp chúng tôi gợi ý món ăn chính xác hơn dựa trên ẩm thực và khả năng có sẵn trong khu vực. Chúng tôi chỉ sử dụng thông tin này để gợi ý món ăn và không dùng vào bất kì mục đích nào khác.</string>
     <string name="location_input_hint">Nhập vị trí gần đúng của bạn</string>
-    <string name="location_manual_description">Không muốn chia sẻ vị trí chính xác? Bạn có thể nhập khu vực của mình</string>
+    <string name="location_manual_description">Không muốn chia sẻ vị trí chính xác? Bạn có thể nhập khu vực gần đúng của mình</string>
     <string name="location_permission_title">Chia sẻ vị trí</string>
+    <string name="current_location_title">Vị trí hiện tại</string>
 </resources> 

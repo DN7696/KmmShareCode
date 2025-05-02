@@ -20,6 +20,7 @@ buildkonfigGradlePlugin = "0.17.0"
 compose-multiplatform = "1.7.3"
 firebaseCommon = "1.12.0"
 firebaseFirestore = "1.8.1"
+compass = "1.2.2"
 junit = "4.13.2"
 kotlin = "2.1.10"
 kotlinStdlib = "2.1.20"
@@ -73,6 +74,12 @@ kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", versio
 androidx-runner = { group = "androidx.test", name = "runner", version.ref = "runner" }
 androidx-core = { group = "androidx.test", name = "core", version.ref = "core" }
 activity-ktx = { module = "androidx.activity:activity-ktx", version.ref = "core" }
+
+compass-geolocation = { module = "dev.jordond.compass:geolocation", version.ref = "compass" }
+compass-geolocation-mobile = { module = "dev.jordond.compass:geolocation-mobile", version.ref = "compass" }
+compass-geocoder = { module = "dev.jordond.compass:geocoder", version.ref = "compass" }
+compass-geocoder-mobile = { module = "dev.jordond.compass:geocoder-mobile", version.ref = "compass" }
+compass-core = { module = "dev.jordond.compass:core", version.ref = "compass" }
 
 # For Android only
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }

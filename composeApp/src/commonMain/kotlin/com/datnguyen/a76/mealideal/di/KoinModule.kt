@@ -5,6 +5,7 @@ import com.datnguyen.a76.mealideal.core.data.di.provideCoreDataModule
 import com.datnguyen.a76.mealideal.core.database.di.provideDatabaseModule
 import com.datnguyen.a76.mealideal.core.domain.di.provideCoreDomainModule
 import com.datnguyen.a76.mealideal.core.network.di.provideHttpClientModule
+import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
 import com.datnguyen.a76.mealideal.feature.auth.data.di.provideAuthFeatureDataModule
 import com.datnguyen.a76.mealideal.feature.auth.domain.di.provideAuthFeatureDomainModule
 import com.datnguyen.a76.mealideal.feature.auth.presentation.di.provideAuthFeaturePresentationModule
@@ -66,5 +67,9 @@ fun sharedPlatformKoinModules() = listOf(
 val appScopeModule = module {
     viewModel {
         AppViewModel(get())
+    }
+
+    viewModel {
+        LocationViewModel(get())
     }
 }

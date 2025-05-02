@@ -13,9 +13,12 @@ import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -37,6 +40,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.KeyboardAwa
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.RequestPermissionScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SafeArea
+import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
 import dev.icerock.moko.permissions.Permission
 import dev.icerock.moko.permissions.PermissionsController
 import dev.icerock.moko.permissions.compose.BindEffect
@@ -90,6 +94,22 @@ private fun MainApp(appStackHost: AppStackHost) {
 
         val appPermissionViewModel: AppPermissionViewModel = viewModel {
             AppPermissionViewModel(controller, permissionDataSetting)
+        }
+        val locationViewModel: LocationViewModel = koinViewModel()
+
+        LaunchedEffect(Unit) {
+            // Initial check
+            if (appPermissionViewModel.isLocationPermissionAllow()) {
+                locationViewModel.getCurrentLocation()
+            }
+
+            // Listen for changes
+            snapshotFlow { appPermissionViewModel.permissionStates.value }
+                .collect {
+                    if (appPermissionViewModel.isLocationPermissionAllow()) {
+                        locationViewModel.getCurrentLocation()
+                    }
+                }
         }
 
         DisposableEffect(lifecycleOwner) {

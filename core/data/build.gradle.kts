@@ -14,6 +14,12 @@ kotlin {
             api(projects.config)
             api(projects.core.appfirebase)
             api(projects.core.resources)
+
+            api(libs.compass.core)
+            api(libs.compass.geocoder)
+            api(libs.compass.geocoder.mobile)
+            api(libs.compass.geolocation)
+            api(libs.compass.geolocation.mobile)
         }
     }
 }

@@ -170,4 +170,11 @@
     <string name="weather_snowy">Tuyết</string>
     <string name="weather_foggy">Sương mù</string>
     <string name="weather_windy">Gió lớn</string>
+
+    <!-- Location -->
+    <string name="location_description">Your location helps us suggest more accurate dishes based on local cuisine and availability. We only use this information for food recommendations and nothing else.</string>
+    <string name="location_input_hint">Enter your approximate location</string>
+    <string name="location_manual_description">Don\'t want to share exact location? You can type your area instead</string>
+    <string name="location_permission_title">Share Location</string>
+    <string name="current_location_title">Current Location</string>
 </resources>
