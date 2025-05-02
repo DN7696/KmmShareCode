@@ -6,5 +6,7 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 
 interface MealGateway {
-    suspend fun getMealRecommendation(metrics: Map<MetricType, AppResult<MetricData>>): AppResult<Meal>
+    suspend fun getMealById(id: String): Meal?
+    suspend fun saveMeal(meal: Meal): String
+    suspend fun searchMealsByKeyword(keyword: String): List<Meal>
 }

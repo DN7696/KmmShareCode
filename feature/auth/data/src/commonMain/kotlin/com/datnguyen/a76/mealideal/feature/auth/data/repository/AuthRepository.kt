@@ -7,7 +7,6 @@ import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
 import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
-import com.datnguyen.a76.mealideal.core.data.db.LocalDatabase
 import com.datnguyen.a76.mealideal.core.data.db.RocketLaunch
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
@@ -31,7 +30,6 @@ class AuthRepository(
     private val httpClient: HttpClient,
     private val defaultFactory: SettingsFactory,
     private val encryptedFactory: EncryptedSettingsFactory,
-    private val localDatabase: LocalDatabase,
     private val nativeRemoteConfig: FbRemoteConfig,
     private val nativeFcm: FbMessenger,
     private val nativeAuth: FbAuth,
@@ -77,19 +75,19 @@ class AuthRepository(
         secureSettings.putString("mykey", "he nho encrypt")
         normalSettings.putString("mykey", "he nho normal")
 
-        // Demo sqldelight
-        localDatabase.clearAndCreateLaunches(
-            listOf(
-                RocketLaunch(
-                    1,
-                    "mission db",
-                    "detail",
-                    true,
-                    com.datnguyen.a76.mealideal.core.data.db.Links(null, null)
-                )
-            )
-        )
-        val getFromDb = localDatabase.getAllLaunches().firstOrNull()?.missionName ?: "failed db"
+//        // Demo sqldelight
+//        localDatabase.clearAndCreateLaunches(
+//            listOf(
+//                RocketLaunch(
+//                    1,
+//                    "mission db",
+//                    "detail",
+//                    true,
+//                    com.datnguyen.a76.mealideal.core.data.db.Links(null, null)
+//                )
+//            )
+//        )
+//        val getFromDb = localDatabase.getAllLaunches().firstOrNull()?.missionName ?: "failed db"
 
         // Demo FireStore
 //        val firebaseFirestore = Firebase.firestore

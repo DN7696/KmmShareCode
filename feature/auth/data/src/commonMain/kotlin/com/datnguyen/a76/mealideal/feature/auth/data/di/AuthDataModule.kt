@@ -10,6 +10,6 @@ import org.koin.dsl.module
 
 val provideAuthFeatureDataModule = module {
     factory<AuthGateway> {
-        AuthRepository(get(), get(), get(), get(), get(), get(), get(), get(), get(), get())
+        AuthRepository(get(), get(), get(), get(), get(), get(), get(), get(), get())
     }
 }

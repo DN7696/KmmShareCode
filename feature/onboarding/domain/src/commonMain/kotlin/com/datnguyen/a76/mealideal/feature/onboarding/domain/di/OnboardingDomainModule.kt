@@ -8,7 +8,7 @@ import org.koin.dsl.module
 
 val provideOnboardingDomainModule = module {
     factory<IOnboardingUseCase> {
-        OnboardingUseCase(get())
+        OnboardingUseCase(get(), get())
     }
 
     factory<ICheckOnboardedUseCase> {

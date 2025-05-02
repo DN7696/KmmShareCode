@@ -21,6 +21,7 @@ kotlin {
 
             implementation(projects.core.nativelib)
             implementation(projects.core.network)
+            implementation(projects.core.database)
             implementation(projects.core.data)
             implementation(projects.core.domain)
             implementation(projects.core.presentation)

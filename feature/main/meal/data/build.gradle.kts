@@ -10,6 +10,7 @@ kotlin {
             implementation(projects.core.data)
 
             implementation(projects.feature.main.meal.domain)
+            implementation(projects.feature.main.nutrition.domain)
         }
     }
 }

@@ -63,17 +63,24 @@
 
     <!-- Permission Screen -->
     <string name="permission_title">Chúng Tôi Cần Quyền Truy Cập</string>
-    <string name="permission_description">Để mang đến trải nghiệm tốt nhất, chúng tôi cần sự cho phép của bạn cho các tính năng sau:</string>
+    <string name="permission_description">Để mang đến trải nghiệm tốt nhất, chúng tôi cần sự cho
+        phép của bạn cho các tính năng sau:
+    </string>
     <string name="permission_location_title">Vị trí</string>
-    <string name="permission_location_description">Để gợi ý món ăn dựa trên vị trí và thời tiết của bạn</string>
+    <string name="permission_location_description">Để gợi ý món ăn dựa trên vị trí và thời tiết của
+        bạn
+    </string>
     <string name="permission_notification_title">Thông báo</string>
-    <string name="permission_notification_description">Để nhắc nhở bạn về giờ ăn và các gợi ý</string>
+    <string name="permission_notification_description">Để nhắc nhở bạn về giờ ăn và các gợi ý
+    </string>
     <string name="permission_allow_button">Cho phép truy cập</string>
     <string name="permission_skip_button">Bỏ qua</string>
 
     <!-- Permission Dialog -->
     <string name="permission_dialog_title">Yêu cầu quyền truy cập</string>
-    <string name="permission_dialog_text">Một số quyền truy cập cần thiết để có trải nghiệm tốt nhất. Bạn có muốn cấp quyền không?</string>
+    <string name="permission_dialog_text">Một số quyền truy cập cần thiết để có trải nghiệm tốt
+        nhất. Bạn có muốn cấp quyền không?
+    </string>
     <string name="permission_dialog_confirm">Đồng ý</string>
     <string name="permission_dialog_cancel">Hủy bỏ</string>
 
@@ -91,4 +98,87 @@
 
     <!-- Onboarding Screen -->
     <string name="onboarding_continue_button">Tiếp tục</string>
+
+    <!-- Metrics -->
+    <string name="metric_explain">Việc cung cấp các thông tin cá nhân giúp chúng tôi có thể đề xuất
+        các món ăn chính xác hơn. Các thông tin này sẽ không được sử dụng bởi bất kì mục đích nào
+        khác. Nếu bạn cảm thấy rủi ro, vui lòng bỏ qua nó.
+    </string>
+    <string name="metric_warning">Bỏ qua các thiết lập sẽ khiến chúng tôi không thể đưa ra các món ăn
+        chính xác với nhu cầu của bạn. Bạn chắc chắn muốn bỏ qua chứ?
+    </string>
+
+    <string name="clear_metric_text">Xóa lựa chọn</string>
+    <string name="clear_metric_confirmation">Bạn có muốn xóa cài đặt này không?</string>
+
+    <string name="age_metric_title">Tuổi</string>
+    <string name="gender_metric_title">Giới tính</string>
+    <string name="location_metric_title">Địa điểm</string>
+    <string name="health_metric_title">Sức khỏe</string>
+    <string name="weather_metric_title">Thời tiết</string>
+    <string name="eating_history_metric_title">Lịch sử bữa ăn</string>
+    <string name="hobbies_history_metric_title">Sở thích cá nhân</string>
+
+    <string name="age_metric_des">Bạn thuộc nhóm tuổi nào?</string>
+    <string name="gender_metric_des">Giới tính của bạn?</string>
+    <string name="location_metric_des">Cho phép chúng tôi truy cập địa điểm của bạn để có các đề xuất chính xác hơn</string>
+    <string name="location_metric_des1">Hoặc bạn có thể nhập vị trí tương đối ở đây</string>
+    <string name="health_metric_des">Bạn có gặp các vấn đề sức khỏe nào không?</string>
+    <string name="health_metric_des1">Vấn đề sức khỏe khác</string>
+    <string name="hobbies_history_metric_des">Sở thích cá nhân của bạn?</string>
+    <string name="hobbies_history_metric_des1">Sở thích cá nhân khác</string>
+
+    <string name="metric_gender_male">Nam</string>
+    <string name="metric_gender_female">Nữ</string>
+    <string name="metric_gender_other">Khác</string>
+
+    <string name="metric_age_child">Trẻ em (5-12 tuổi)</string>
+    <string name="metric_age_teenager">Thiếu niên (13-19 tuổi)</string>
+    <string name="metric_young_adult">Thanh niên (20-35 tuổi)</string>
+    <string name="metric_age_adult">Trung niên (36-50 tuổi)</string>
+    <string name="metric_age_middle">Trung cao niên (51-65 tuổi)</string>
+    <string name="metric_age_senior">Cao niên (65+ tuổi)</string>
+
+    <string name="metric_health_add_condition">Thêm vấn đề sức khỏe khác</string>
+    <string name="metric_health_obesity">Béo phì</string>
+    <string name="metric_health_heart_disease">Bệnh tim</string>
+    <string name="metric_health_high_blood">Huyết áp cao</string>
+    <string name="metric_health_high_diabetes">Tiểu đường</string>
+    <string name="metric_health_hyperlipidemia">Máu nhiễm mỡ</string>
+
+    <string name="metric_hobby_sports">Thể thao</string>
+    <string name="metric_hobby_reading">Đọc sách</string>
+    <string name="metric_hobby_gaming">Chơi game</string>
+    <string name="metric_hobby_cooking">Nấu ăn</string>
+    <string name="metric_hobby_traveling">Du lịch</string>
+    <string name="metric_hobby_gym">Tập gym</string>
+    <string name="metric_hobby_yoga">Yoga</string>
+    <string name="metric_hobby_hiking">Leo núi</string>
+    <string name="metric_hobby_swimming">Bơi lội</string>
+    <string name="metric_hobby_cycling">Đạp xe</string>
+    <string name="metric_hobby_running">Chạy bộ</string>
+    <string name="metric_hobby_meditation">Thiền</string>
+    <string name="metric_hobby_gardening">Làm vườn</string>
+    <string name="metric_hobby_photography">Chụp ảnh</string>
+    <string name="metric_hobby_dancing">Khiêu vũ</string>
+    <string name="metric_hobby_music">Âm nhạc</string>
+    <string name="metric_hobby_food_exploring">Khám phá ẩm thực</string>
+    <string name="metric_hobby_camping">Cắm trại</string>
+    <string name="metric_hobby_martial_arts">Võ thuật</string>
+
+    <string name="season_spring">Mùa xuân</string>
+    <string name="season_summer">Mùa hè</string>
+    <string name="season_autumn">Mùa thu</string>
+    <string name="season_winter">Mùa đông</string>
+    <string name="season_rainy">Mùa mưa</string>
+    <string name="season_dry">Mùa khô</string>
+
+    <string name="weather_sunny">Nắng</string>
+    <string name="weather_partly_cloudy">Có mây</string>
+    <string name="weather_cloudy">Nhiều mây</string>
+    <string name="weather_rainy">Mưa</string>
+    <string name="weather_stormy">Bão</string>
+    <string name="weather_snowy">Tuyết</string>
+    <string name="weather_foggy">Sương mù</string>
+    <string name="weather_windy">Gió lớn</string>
 </resources>

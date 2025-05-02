@@ -3,7 +3,9 @@ package com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
@@ -34,16 +36,20 @@ fun CommonBottomSheet(
     }
 
     ModalBottomSheet(
-        modifier = modifier,
+        modifier = modifier.statusBarsPadding().navigationBarsPadding(),
         onDismissRequest = {
             if (canDismiss) {
                 onDismiss()
             }
         },
-        dragHandle = null,
-        sheetState = bottomSheetState
+        dragHandle = { BottomSheetDefaults.DragHandle() }, // thanh kéo mặc định ở trên cùng của bottom sheet
+        sheetState = bottomSheetState,
+        containerColor = AppTheme.Colors.surface,
+        contentWindowInsets = {
+            WindowInsets(0) // hide nav bar space
+        },
     ) {
-        Box(modifier = modifier.background(AppTheme.Colors.surface).statusBarsPadding()) {
+        Box(modifier = modifier) {
             content()
         }
     }

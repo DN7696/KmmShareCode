@@ -7,7 +7,6 @@ class MetricRegistryFactory(
     private val metrics: List<MetricSourceGateway>
 ) {
     fun initialize() {
-        println("11111111111 222222222 - ${metrics}")
         metrics.forEach { metric ->
             registry.register(metric)
         }

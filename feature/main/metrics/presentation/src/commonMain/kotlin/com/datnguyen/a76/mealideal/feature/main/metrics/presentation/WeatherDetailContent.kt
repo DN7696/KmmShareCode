@@ -11,16 +11,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherMetrics
 
 @Composable
 fun WeatherDetailContent(
-    data: MetricData.Weather,
-    onUpdate: (MetricData.Weather) -> Unit
+    data: WeatherMetrics,
+    onUpdate: (WeatherMetrics) -> Unit
 ) {
     Column(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
+            .fillMaxWidth().padding(horizontal = 16.dp)
     ) {
         Text(
             text = "Weather Preferences",

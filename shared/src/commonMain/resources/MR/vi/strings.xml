@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <!-- Hobbies -->
+    <string name="hobby_sports">Thể thao</string>
+    <string name="hobby_reading">Đọc sách</string>
+    <string name="hobby_gaming">Chơi game</string>
+    <string name="hobby_cooking">Nấu ăn</string>
+    <string name="hobby_traveling">Du lịch</string>
+    <string name="hobby_gym">Tập gym</string>
+    <string name="hobby_yoga">Yoga</string>
+    <string name="hobby_hiking">Leo núi</string>
+    <string name="hobby_swimming">Bơi lội</string>
+    <string name="hobby_cycling">Đạp xe</string>
+    <string name="hobby_running">Chạy bộ</string>
+    <string name="hobby_meditation">Thiền</string>
+    <string name="hobby_gardening">Làm vườn</string>
+    <string name="hobby_photography">Chụp ảnh</string>
+    <string name="hobby_dancing">Khiêu vũ</string>
+    <string name="hobby_music">Âm nhạc</string>
+    <string name="hobby_food_exploring">Khám phá ẩm thực</string>
+    <string name="hobby_camping">Cắm trại</string>
+    <string name="hobby_martial_arts">Võ thuật</string>
+
+    <!-- Metrics -->
+    <string name="clear_metric_description">Nhấn vào đây để bỏ chọn độ tuổi</string>
+    <string name="clear_metric_confirmation">Bạn có muốn xóa cài đặt này không?</string>
+    <string name="clear_selection">Xóa lựa chọn</string>
+
+    <!-- Location -->
+    <string name="location_description">Vị trí của bạn giúp chúng tôi gợi ý món ăn chính xác hơn dựa trên ẩm thực và khả năng có sẵn trong khu vực. Chúng tôi chỉ sử dụng thông tin này để gợi ý món ăn và không dùng vào mục đích nào khác.</string>
+    <string name="location_input_hint">Nhập vị trí gần đúng của bạn</string>
+    <string name="location_manual_description">Không muốn chia sẻ vị trí chính xác? Bạn có thể nhập khu vực của mình</string>
+    <string name="location_permission_title">Chia sẻ vị trí</string>
+</resources> 

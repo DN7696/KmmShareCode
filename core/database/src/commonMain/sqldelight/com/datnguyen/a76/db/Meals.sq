@@ -1,0 +1,35 @@
+CREATE TABLE MealEntity (
+    id TEXT PRIMARY KEY,
+    name TEXT,
+    imageUrl TEXT,
+    type TEXT,
+    description TEXT,
+    matchReason TEXT,
+    nutritionId TEXT,
+    keywordsJson TEXT, -- Lưu keywords dưới dạng JSON array
+    createdAt INTEGER,
+    FOREIGN KEY (nutritionId) REFERENCES NutritionEntity(id) ON DELETE SET NULL
+);
+
+getMealById:
+SELECT * FROM MealEntity WHERE id = ?;
+
+getMealWithNutrition:
+SELECT
+    m.*,
+    n.caloriesGoal, n.caloriesConsumed, n.proteinGoal, n.proteinConsumed,
+    n.carbsGoal, n.carbsConsumed, n.fatGoal, n.fatConsumed
+FROM MealEntity m
+LEFT JOIN NutritionEntity n ON m.nutritionId = n.id
+WHERE m.id = ?;
+
+insertMeal:
+INSERT OR REPLACE INTO MealEntity(
+    id, name, imageUrl, type, description,
+    matchReason, nutritionId, keywordsJson, createdAt
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+getMealsWithKeyword:
+SELECT * FROM MealEntity
+WHERE keywordsJson LIKE '%' || ? || '%'
+ORDER BY createdAt DESC;

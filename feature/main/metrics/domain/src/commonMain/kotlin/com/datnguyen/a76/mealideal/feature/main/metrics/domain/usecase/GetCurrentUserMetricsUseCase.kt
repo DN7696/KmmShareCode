@@ -6,25 +6,21 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 
 
-fun interface IGetCurrentUserMetricsUseCase : suspend () ->  AppResult<Map<MetricType, AppResult<MetricData>>>
+fun interface IGetCurrentUserMetricsUseCase : suspend () ->  AppResult<List<MetricData>>
 
 class GetCurrentUserMetricsUseCase(
     private val metricRegistry: MetricRegistry
 ) : IGetCurrentUserMetricsUseCase {
-    override suspend fun invoke(): AppResult<Map<MetricType, AppResult<MetricData>>> {
+    override suspend fun invoke(): AppResult<List<MetricData>> {
         val results = metricRegistry.collectAll()
 
-        // Kiểm tra xem có lỗi nào không
-        val errors = results.filterValues { it is AppResult.Error }
-        if (errors.isNotEmpty()) {
-            throw Exception("Failed to collect some metrics: ${errors.keys}")
+        val errors = results.firstOrNull { it is AppResult.Error } as? AppResult.Error
+        if (errors != null) {
+            return AppResult.Error(errors.errorEntity)
         }
 
-        // Lấy dữ liệu thành công
-        results.mapValues { (_, result) ->
+        return AppResult.Success(results.map { result ->
             (result as AppResult.Success).data
-        }
-
-        return AppResult.Success(results)
+        })
     }
 }

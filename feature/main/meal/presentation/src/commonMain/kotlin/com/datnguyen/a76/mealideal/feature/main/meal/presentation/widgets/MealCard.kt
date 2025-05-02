@@ -90,22 +90,22 @@ fun MealCard(
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     NutritionItem(
-                        value = "${meal.calories} kcal",
+                        value = "${meal.nutrition?.caloriesConsumed} kcal",
                         label = "Calo",
                         icon = Icons.Default.Refresh
                     )
                     NutritionItem(
-                        value = "${meal.protein}g",
+                        value = "${meal.nutrition?.proteinConsumed}g",
                         label = "Protein",
                         icon = Icons.Default.Refresh
                     )
                     NutritionItem(
-                        value = "${meal.carbs}g",
+                        value = "${meal.nutrition?.carbsConsumed}g",
                         label = "Carb",
                         icon = Icons.Default.AccountBox
                     )
                     NutritionItem(
-                        value = "${meal.fat}g",
+                        value = "${meal.nutrition?.fatConsumed}g",
                         label = "Chất béo",
                         icon = Icons.Default.AccountBox
                     )

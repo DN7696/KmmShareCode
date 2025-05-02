@@ -7,5 +7,5 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 interface MetricSourceGateway {
     val type: MetricType
     suspend fun collect(): AppResult<MetricData>
-    suspend fun updateMetrics(newData: MetricData)
+    suspend fun updateMetrics(newData: MetricData): AppResult<Unit>
 }

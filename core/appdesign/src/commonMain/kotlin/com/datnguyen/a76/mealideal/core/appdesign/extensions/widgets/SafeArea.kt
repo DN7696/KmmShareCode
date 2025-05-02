@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.core.ui
+package com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
@@ -17,19 +17,7 @@ fun SafeArea(
 ) {
     Box(
         modifier = modifier
-            .fillMaxSize().statusBarsPadding()
-            .padding(
-                top = if (top) WindowInsets.statusBars.asPaddingValues()
-                    .calculateTopPadding() else 0.dp,
-                bottom = if (bottom) WindowInsets.navigationBars.asPaddingValues()
-                    .calculateBottomPadding() else 0.dp,
-                start = if (start) WindowInsets.displayCutout.asPaddingValues()
-                    .calculateStartPadding(
-                        LayoutDirection.Ltr
-                    ) else 0.dp,
-                end = if (end) WindowInsets.displayCutout.asPaddingValues()
-                    .calculateEndPadding(LayoutDirection.Ltr) else 0.dp
-            )
+            .fillMaxSize().statusBarsPadding().navigationBarsPadding()
     ) {
         content()
     }

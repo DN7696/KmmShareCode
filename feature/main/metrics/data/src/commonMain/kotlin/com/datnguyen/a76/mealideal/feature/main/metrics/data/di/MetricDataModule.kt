@@ -4,6 +4,7 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByAgeMet
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByGenderMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByHealthMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByHobbiesMetricsRepository
+import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByLocationMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByMealHistoryMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByWeatherMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.gateway.MetricSourceGateway
@@ -12,21 +13,24 @@ import org.koin.dsl.module
 
 val provideMetricsDataModule = module {
     factory<MetricSourceGateway>(qualifier = named("age")) {
-        ByAgeMetricsRepository()
+        ByAgeMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("gender")) {
-        ByGenderMetricsRepository()
+        ByGenderMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("health")) {
-        ByHealthMetricsRepository()
+        ByHealthMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("hobbies")) {
-        ByHobbiesMetricsRepository()
+        ByHobbiesMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("weather")) {
-        ByWeatherMetricsRepository()
+        ByWeatherMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("meal_history")) {
-        ByMealHistoryMetricsRepository()
+        ByMealHistoryMetricsRepository(get(), get(), get())
+    }
+    factory<MetricSourceGateway>(qualifier = named("location")) {
+        ByLocationMetricsRepository(get(), get(), get())
     }
 }

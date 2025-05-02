@@ -13,9 +13,9 @@ import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
 import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
-import com.datnguyen.a76.mealideal.core.data.db.DatabaseDriver
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
+import com.datnguyen.a76.mealideal.core.database.DatabaseDriver
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics

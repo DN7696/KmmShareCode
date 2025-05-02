@@ -1,0 +1,2 @@
+./gradlew :core:database:generateCommonMainAppDatabaseSchema
+./gradlew :core:database:verifyCommonMainAppDatabaseMigration

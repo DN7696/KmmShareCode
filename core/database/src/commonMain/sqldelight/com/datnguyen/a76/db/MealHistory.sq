@@ -1,0 +1,70 @@
+CREATE TABLE MealHistoryEntity (
+    id TEXT PRIMARY KEY,
+    userId TEXT NOT NULL,
+    mealId TEXT NOT NULL,
+    mealType TEXT NOT NULL,   -- BREAKFAST, LUNCH, DINNER, SNACK
+    date TEXT NOT NULL,       -- YYYY-MM-DD format
+    timestamp INTEGER NOT NULL,
+    notes TEXT,
+    FOREIGN KEY (mealId) REFERENCES MealEntity(id) ON DELETE CASCADE
+);
+
+-- Index cho tìm kiếm nhanh
+CREATE INDEX meal_history_user_date_idx ON MealHistoryEntity(userId, date);
+
+-- Lấy lịch sử bữa ăn của user theo ngày
+getMealHistoryByUserAndDate:
+SELECT
+    h.id AS historyId,
+    h.mealType,
+    h.date,
+    h.timestamp,
+    h.notes,
+    m.*,
+    n.caloriesGoal, n.caloriesConsumed, n.proteinGoal, n.proteinConsumed,
+    n.carbsGoal, n.carbsConsumed, n.fatGoal, n.fatConsumed
+FROM MealHistoryEntity h
+INNER JOIN MealEntity m ON h.mealId = m.id
+LEFT JOIN NutritionEntity n ON m.nutritionId = n.id
+WHERE h.userId = ? AND h.date = ?
+ORDER BY h.timestamp DESC;
+
+-- Lấy lịch sử n bữa ăn gần nhất
+getRecentMealHistory:
+SELECT
+    h.id AS historyId,
+    h.mealType,
+    h.date,
+    h.timestamp,
+    h.notes,
+    m.*,
+    n.caloriesGoal, n.caloriesConsumed, n.proteinGoal, n.proteinConsumed,
+    n.carbsGoal, n.carbsConsumed, n.fatGoal, n.fatConsumed
+FROM MealHistoryEntity h
+INNER JOIN MealEntity m ON h.mealId = m.id
+LEFT JOIN NutritionEntity n ON m.nutritionId = n.id
+WHERE h.userId = ?
+ORDER BY h.timestamp DESC
+LIMIT ?;
+
+-- Thêm bản ghi lịch sử mới
+insertMealHistory:
+INSERT INTO MealHistoryEntity(
+    id, userId, mealId, mealType, date, timestamp, notes
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+-- Cập nhật lịch sử bữa ăn
+updateMealHistoryNotes:
+UPDATE MealHistoryEntity
+SET notes = ?
+WHERE id = ?;
+
+-- Xóa lịch sử bữa ăn
+deleteMealHistory:
+DELETE FROM MealHistoryEntity WHERE id = ?;
+
+-- Đếm số bữa ăn đã lưu theo loại bữa và ngày
+countMealsByTypeAndDate:
+SELECT COUNT(*)
+FROM MealHistoryEntity
+WHERE userId = ? AND mealType = ? AND date = ?;

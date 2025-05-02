@@ -1,0 +1,27 @@
+CREATE TABLE UserMetricsEntity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    userId TEXT NOT NULL,
+    metricType TEXT NOT NULL,
+    jsonData TEXT NOT NULL,
+    updatedAt INTEGER,
+    UNIQUE(userId, metricType)
+);
+
+-- Index để tìm kiếm nhanh theo userID và metricType
+CREATE INDEX user_metric_type ON UserMetricsEntity(userId, metricType);
+
+getAllMetricsByUserId:
+SELECT * FROM UserMetricsEntity WHERE userId = ?;
+
+getMetricByType:
+SELECT * FROM UserMetricsEntity WHERE userId = ? AND metricType = ? LIMIT 1;
+
+insertOrReplaceMetric:
+INSERT OR REPLACE INTO UserMetricsEntity(userId, metricType, jsonData, updatedAt)
+VALUES (?, ?, ?, ?);
+
+deleteMetric:
+DELETE FROM UserMetricsEntity WHERE userId = ? AND metricType = ?;
+
+deleteAllMetrics:
+DELETE FROM UserMetricsEntity WHERE userId = ?;

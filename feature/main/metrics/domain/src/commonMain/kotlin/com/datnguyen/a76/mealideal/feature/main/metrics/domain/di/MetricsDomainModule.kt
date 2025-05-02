@@ -6,6 +6,8 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.GetCurren
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.GetInitialMetricsUseCase
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetCurrentUserMetricsUseCase
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetInitialMetricsUseCase
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.ISaveUserMetricsUseCase
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.SaveUserMetricsUseCase
 import org.koin.dsl.module
 
 val provideMetricsDomainModule = module {
@@ -15,6 +17,10 @@ val provideMetricsDomainModule = module {
 
     factory<IGetInitialMetricsUseCase> {
         GetInitialMetricsUseCase()
+    }
+
+    factory<ISaveUserMetricsUseCase> {
+        SaveUserMetricsUseCase(get())
     }
 
     // Init registry

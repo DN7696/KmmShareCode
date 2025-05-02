@@ -20,6 +20,10 @@ kotlin {
             implementation(projects.core.appdesign)
             implementation(projects.core.navigation)
         }
+
+        androidMain.dependencies {
+            implementation(libs.firebase.android.google.auth)
+        }
     }
 }
 

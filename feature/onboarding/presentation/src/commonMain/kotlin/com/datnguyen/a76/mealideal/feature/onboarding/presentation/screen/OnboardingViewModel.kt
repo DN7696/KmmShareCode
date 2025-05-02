@@ -52,22 +52,20 @@ class OnboardingViewModel(
                 return@doOnSuccessState
             }
 
-            val newItemState = metric.toggleSelectState()
             val newStateData = currentData.availableMetrics.toMutableList()
-                .replaceBy(newItemState, condition = {
-                    it == metric
+                .replaceBy(metric, condition = {
+                    it.metricData.type == metric.metricData.type
                 })
-
 
             updateState(
                 BaseScreenState.Success(
-                currentData.copy(
-                    availableMetrics = newStateData,
-                    showingDetailMetric = if (newItemState.isSelected) newItemState else null,
-                    isSheetLoading = newItemState.isSelected,
-                    canProceed = newStateData.any { it.isSelected }
-                )
-            ))
+                    currentData.copy(
+                        availableMetrics = newStateData,
+                        showingDetailMetric = metric,
+                        isSheetLoading = true,
+                        canProceed = newStateData.any { it.isSelected }
+                    )
+                ))
         }
     }
 
@@ -81,6 +79,27 @@ class OnboardingViewModel(
                     )
                 )
             )
+        }
+    }
+
+    fun resetAndUnselectedThisMetrics(metric: MetricDataUiItem) {
+        state.value.doOnSuccessState { currentState ->
+            val currentData = currentState.data
+            val newItemState = metric.unselectThisItem()
+            val newStateData = currentData.availableMetrics.toMutableList()
+                .replaceBy(newItemState, condition = {
+                    it.metricData.type == metric.metricData.type
+                })
+
+            updateState(
+                BaseScreenState.Success(
+                    currentData.copy(
+                        availableMetrics = newStateData,
+                        showingDetailMetric = null,
+                        isSheetLoading = false,
+                        canProceed = newStateData.any { it.isSelected }
+                    )
+                ))
         }
     }
 
@@ -110,7 +129,8 @@ class OnboardingViewModel(
     fun updateMetricDetail(newComingMetric: MetricData) {
         state.value.doOnSuccessState { currentState ->
             val currentData = currentState.data
-            val newMetricItem = MetricDataUiItem(newComingMetric, true)
+            val newMetricItem =
+                MetricDataUiItem(newComingMetric, newComingMetric.isMetricHasSetting())
             val newStateData = currentData.availableMetrics.toMutableList()
                 .replaceBy(newMetricItem, condition = {
                     it.metricData.type == newComingMetric.type
@@ -122,16 +142,24 @@ class OnboardingViewModel(
                         availableMetrics = newStateData,
                         showingDetailMetric = newMetricItem
                     )
-                ))
+                )
+            )
         }
     }
 
     fun completeOnboarding() {
-        appResultExecute(
-            { onboardingUseCase(MetricData.getDefaultInitMetricsData()) },
-            onSuccess = {
-                onboardingStateFactory.setOnboarded(true)
+        state.value.doOnSuccessState { currentState ->
+
+            val currentMetricSetting = currentState.data.availableMetrics.map { it.metricData }.filter {
+                it.isMetricHasSetting()
             }
-        )
+            appResultExecute(
+                { onboardingUseCase(currentMetricSetting)
+                },
+                onSuccess = {
+                    onboardingStateFactory.setOnboarded(true)
+                }
+            )
+        }
     }
 }

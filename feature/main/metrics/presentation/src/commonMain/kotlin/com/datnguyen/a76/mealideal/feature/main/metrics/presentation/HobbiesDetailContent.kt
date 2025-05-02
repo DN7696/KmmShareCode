@@ -13,31 +13,34 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colors.checkboxColors
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.Activity
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+import com.datnguyen.a76.mealideal.core.resources.SharedRes
+
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.HobbiesMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
 
 @Composable
 fun HobbiesDetailContent(
-    data: MetricData.Hobbies,
-    onUpdate: (MetricData.Hobbies) -> Unit
+    data: HobbiesMetrics,
+    onUpdate: (HobbiesMetrics) -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(horizontal = 16.dp).padding(horizontal = 16.dp)
     ) {
         Text(
-            text = "Hobbies and Interests",
-            style = AppTheme.Typography.body2,
+            text = appString(SharedRes.strings.hobbies_history_metric_des),
+            style = AppTheme.Typography.h3,
             color = AppTheme.Colors.onSurface
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Activity.entries.forEach { activity ->
+        HobbiesActivity.entries.forEach { activity ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -65,7 +68,7 @@ fun HobbiesDetailContent(
                     colors = checkboxColors
                 )
                 Text(
-                    text = activity.displayName,
+                    text = activity.displayName(),
                     modifier = Modifier.padding(start = 8.dp),
                     color = AppTheme.Colors.onSurface
                 )

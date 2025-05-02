@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <!-- Hobbies -->
+    <string name="hobby_sports">Sports</string>
+    <string name="hobby_reading">Reading</string>
+    <string name="hobby_gaming">Gaming</string>
+    <string name="hobby_cooking">Cooking</string>
+    <string name="hobby_traveling">Traveling</string>
+    <string name="hobby_gym">Gym</string>
+    <string name="hobby_yoga">Yoga</string>
+    <string name="hobby_hiking">Hiking</string>
+    <string name="hobby_swimming">Swimming</string>
+    <string name="hobby_cycling">Cycling</string>
+    <string name="hobby_running">Running</string>
+    <string name="hobby_meditation">Meditation</string>
+    <string name="hobby_gardening">Gardening</string>
+    <string name="hobby_photography">Photography</string>
+    <string name="hobby_dancing">Dancing</string>
+    <string name="hobby_music">Music</string>
+    <string name="hobby_food_exploring">Food Exploring</string>
+    <string name="hobby_camping">Camping</string>
+    <string name="hobby_martial_arts">Martial Arts</string>
+
+    <!-- Metrics -->
+    <string name="clear_metric_description">Click here to remove your age selection</string>
+    <string name="clear_metric_confirmation">Do you want to remove this setting?</string>
+    <string name="clear_selection">Clear selection</string>
+
+    <!-- Location -->
+    <string name="location_description">Your location helps us suggest more accurate dishes based on local cuisine and availability. We only use this information for food recommendations and nothing else.</string>
+    <string name="location_input_hint">Enter your approximate location</string>
+    <string name="location_manual_description">Don\'t want to share exact location? You can type your area instead</string>
+    <string name="location_permission_title">Share Location</string>
+</resources> 

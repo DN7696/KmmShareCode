@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SecondaryButton
-import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.Nutrition
+import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.model.Nutrition
 
 @Composable
 fun NutritionCard(
@@ -55,8 +55,8 @@ fun NutritionCard(
             // Calories progress
             NutritionProgress(
                 label = "Calo",
-                current = nutrition.caloriesConsumed,
-                goal = nutrition.caloriesGoal
+                current = nutrition.caloriesConsumed ?: 0,
+                goal = nutrition.caloriesGoal ?: 0
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -64,8 +64,8 @@ fun NutritionCard(
             // Protein progress
             NutritionProgress(
                 label = "Protein",
-                current = nutrition.proteinConsumed,
-                goal = nutrition.proteinGoal
+                current = nutrition.proteinConsumed ?: 0,
+                goal = nutrition.proteinGoal ?: 0
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -73,8 +73,8 @@ fun NutritionCard(
             // Carbs progress
             NutritionProgress(
                 label = "Carb",
-                current = nutrition.carbsConsumed,
-                goal = nutrition.carbsGoal
+                current = nutrition.carbsConsumed ?: 0,
+                goal = nutrition.carbsGoal ?: 0
             )
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -82,8 +82,8 @@ fun NutritionCard(
             // Fat progress
             NutritionProgress(
                 label = "Chất béo",
-                current = nutrition.fatConsumed,
-                goal = nutrition.fatGoal
+                current = nutrition.fatConsumed ?: 0,
+                goal = nutrition.fatGoal ?: 0
             )
         }
     }

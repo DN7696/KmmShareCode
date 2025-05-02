@@ -3,7 +3,7 @@
     <!-- Common -->
     <string name="app_name">My App</string>
     <string name="welcome_message">Welcome to the app!</string>
-    <string name="new_mes">This is a new mes</string>
+    <string name="empty_default_string" />
 
     <!--    Error -->
     <string name="error_common">Unknown error occurred. Please try again later.</string>
@@ -91,4 +91,83 @@
 
     <!-- Onboarding Screen -->
     <string name="onboarding_continue_button">Continue</string>
+
+    <!-- Metrics -->
+    <string name="metric_explain">Providing personal information helps us make more accurate food recommendations.
+        This information will not be used for any other purposes. If you feel at risk, please skip it.</string>
+    <string name="metric_warning">Skipping settings will prevent us from providing accurate food recommendations based on your needs. Are you sure you want to skip?</string>
+
+    <string name="clear_metric_text">Clear selection</string>
+    <string name="clear_metric_confirmation">Do you want to remove this setting?</string>
+
+    <string name="age_metric_title">Age</string>
+    <string name="gender_metric_title">Gender</string>
+    <string name="location_metric_title">Location</string>
+    <string name="health_metric_title">Health</string>
+    <string name="weather_metric_title">Weather</string>
+    <string name="eating_history_metric_title">Eating History</string>
+    <string name="hobbies_history_metric_title">Personal Interests</string>
+
+    <string name="age_metric_des">Which age group do you belong to?</string>
+    <string name="gender_metric_des">What is your gender?</string>
+    <string name="location_metric_des">Allow us to access your location for more accurate recommendations</string>
+    <string name="location_metric_des1">Or you can enter a relative location here</string>
+    <string name="health_metric_des">Do you have any health conditions?</string>
+    <string name="health_metric_des1">Other health conditions</string>
+    <string name="hobbies_history_metric_des">What are your personal interests?</string>
+    <string name="hobbies_history_metric_des1">Other personal interests</string>
+
+    <string name="metric_gender_male">Male</string>
+    <string name="metric_gender_female">Female</string>
+    <string name="metric_gender_other">Other</string>
+
+    <string name="metric_age_child">Children (5-12 years)</string>
+    <string name="metric_age_teenager">Teenager (13-19 years)</string>
+    <string name="metric_young_adult">Young Adult (20-35 years)</string>
+    <string name="metric_age_adult">Adult (36-50 years)</string>
+    <string name="metric_age_middle">Middle-aged (51-65 years)</string>
+    <string name="metric_age_senior">Senior (65+ years)</string>
+
+    <string name="metric_health_add_condition">Add your health condition</string>
+    <string name="metric_health_obesity">Obesity</string>
+    <string name="metric_health_heart_disease">Heart Disease</string>
+    <string name="metric_health_high_blood">High Blood Pressure</string>
+    <string name="metric_health_high_diabetes">Diabetes</string>
+    <string name="metric_health_hyperlipidemia">Hyperlipidemia</string>
+
+    <string name="metric_hobby_sports">Sports</string>
+    <string name="metric_hobby_reading">Reading</string>
+    <string name="metric_hobby_gaming">Gaming</string>
+    <string name="metric_hobby_cooking">Cooking</string>
+    <string name="metric_hobby_traveling">Traveling</string>
+    <string name="metric_hobby_gym">Gym</string>
+    <string name="metric_hobby_yoga">Yoga</string>
+    <string name="metric_hobby_hiking">Hiking</string>
+    <string name="metric_hobby_swimming">Swimming</string>
+    <string name="metric_hobby_cycling">Cycling</string>
+    <string name="metric_hobby_running">Running</string>
+    <string name="metric_hobby_meditation">Meditation</string>
+    <string name="metric_hobby_gardening">Gardening</string>
+    <string name="metric_hobby_photography">Photography</string>
+    <string name="metric_hobby_dancing">Dancing</string>
+    <string name="metric_hobby_music">Music</string>
+    <string name="metric_hobby_food_exploring">Food Exploring</string>
+    <string name="metric_hobby_camping">Camping</string>
+    <string name="metric_hobby_martial_arts">Martial Arts</string>
+
+    <string name="season_spring">Mùa xuân</string>
+    <string name="season_summer">Mùa hè</string>
+    <string name="season_autumn">Mùa thu</string>
+    <string name="season_winter">Mùa đông</string>
+    <string name="season_rainy">Mùa mưa</string>
+    <string name="season_dry">Mùa khô</string>
+
+    <string name="weather_sunny">Nắng</string>
+    <string name="weather_partly_cloudy">Có mây</string>
+    <string name="weather_cloudy">Nhiều mây</string>
+    <string name="weather_rainy">Mưa</string>
+    <string name="weather_stormy">Bão</string>
+    <string name="weather_snowy">Tuyết</string>
+    <string name="weather_foggy">Sương mù</string>
+    <string name="weather_windy">Gió lớn</string>
 </resources>

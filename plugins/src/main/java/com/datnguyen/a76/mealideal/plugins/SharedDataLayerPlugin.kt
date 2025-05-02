@@ -117,6 +117,9 @@ class SharedDataLayerPlugin : Plugin<Project> {
                     api(libs.findLibrary("multiplatform-settings-no-arg").get())
                     api(libs.findLibrary("multiplatform-settings-coroutines").get())
 
+                    implementation(libs.findLibrary("kotlincrypto-hash").get())
+
+
 ////                    implementation(libs.findLibrary("gitlive-firebase-kotlin-crashlytics").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-common").get())
 //                    implementation(libs.findLibrary("gitlive-firebase-firestore").get())

@@ -1,0 +1,39 @@
+CREATE TABLE MealRecommendationEntity (
+    id TEXT PRIMARY KEY,
+    metricsHash TEXT NOT NULL,
+    rawMetrics TEXT NOT NULL,        -- JSON của List<MetricData>
+    mealId TEXT NOT NULL,            -- Ref đến MealEntity
+    score REAL,
+    createdAt INTEGER,
+    expiresAt INTEGER,
+    FOREIGN KEY (mealId) REFERENCES MealEntity(id) ON DELETE CASCADE
+);
+
+-- Index cho tìm kiếm nhanh
+CREATE INDEX meal_recommendation_metrics_idx ON MealRecommendationEntity(metricsHash);
+
+getRecommendationByMetricsHash:
+SELECT
+    r.id AS recommendationId,
+    r.metricsHash,
+    r.rawMetrics,
+    r.score,
+    r.createdAt,
+    r.expiresAt,
+    m.*,
+    n.caloriesGoal, n.caloriesConsumed, n.proteinGoal, n.proteinConsumed,
+    n.carbsGoal, n.carbsConsumed, n.fatGoal, n.fatConsumed
+FROM MealRecommendationEntity r
+INNER JOIN MealEntity m ON r.mealId = m.id
+LEFT JOIN NutritionEntity n ON m.nutritionId = n.id
+WHERE r.metricsHash = ? AND r.expiresAt > ?
+ORDER BY r.score DESC
+LIMIT 1;
+
+insertRecommendation:
+INSERT OR REPLACE INTO MealRecommendationEntity(
+    id, metricsHash, rawMetrics, mealId, score, createdAt, expiresAt
+) VALUES (?, ?, ?, ?, ?, ?, ?);
+
+deleteExpiredRecommendations:
+DELETE FROM MealRecommendationEntity WHERE expiresAt < ?;

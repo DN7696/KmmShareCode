@@ -1,0 +1,21 @@
+CREATE TABLE NutritionEntity (
+    id TEXT PRIMARY KEY,
+    caloriesGoal INTEGER,
+    caloriesConsumed INTEGER,
+    proteinGoal INTEGER,
+    proteinConsumed INTEGER,
+    carbsGoal INTEGER,
+    carbsConsumed INTEGER,
+    fatGoal INTEGER,
+    fatConsumed INTEGER,
+    createdAt INTEGER
+);
+
+getNutritionById:
+SELECT * FROM NutritionEntity WHERE id = ?;
+
+insertNutrition:
+INSERT OR REPLACE INTO NutritionEntity(
+    id, caloriesGoal, caloriesConsumed, proteinGoal, proteinConsumed,
+    carbsGoal, carbsConsumed, fatGoal, fatConsumed, createdAt
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);

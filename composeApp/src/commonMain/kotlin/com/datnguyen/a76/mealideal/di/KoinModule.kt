@@ -2,6 +2,7 @@ package com.datnguyen.a76.mealideal.di
 
 import com.datnguyen.a76.mealideal.AppViewModel
 import com.datnguyen.a76.mealideal.core.data.di.provideCoreDataModule
+import com.datnguyen.a76.mealideal.core.database.di.provideDatabaseModule
 import com.datnguyen.a76.mealideal.core.domain.di.provideCoreDomainModule
 import com.datnguyen.a76.mealideal.core.network.di.provideHttpClientModule
 import com.datnguyen.a76.mealideal.feature.auth.data.di.provideAuthFeatureDataModule
@@ -18,6 +19,8 @@ import com.datnguyen.a76.mealideal.feature.main.meal.domain.di.provideMealFeatur
 import com.datnguyen.a76.mealideal.feature.main.history.domain.di.provideMealHistoryFeatureDomainModule
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.di.provideMetricsDataModule
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.di.provideMetricsDomainModule
+import com.datnguyen.a76.mealideal.feature.main.nutrition.data.di.provideNutritionDataModule
+import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.di.provideNutritionDomainModule
 import com.datnguyen.a76.mealideal.feature.onboarding.data.di.provideOnboardingDataModule
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.di.provideOnboardingDomainModule
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.di.provideOnboardingFeaturePresentationModule
@@ -26,6 +29,7 @@ import org.koin.dsl.module
 
 fun sharedPlatformKoinModules() = listOf(
     appScopeModule,
+    provideDatabaseModule,
     provideCoreDataModule,
     provideCoreDomainModule,
 
@@ -52,7 +56,10 @@ fun sharedPlatformKoinModules() = listOf(
 
     provideSettingDataFeatureModule,
     provideSettingDomainFeatureModule,
-    provideSettingFeaturePresentationModule
+    provideSettingFeaturePresentationModule,
+
+    provideNutritionDomainModule,
+    provideNutritionDataModule
 )
 
 

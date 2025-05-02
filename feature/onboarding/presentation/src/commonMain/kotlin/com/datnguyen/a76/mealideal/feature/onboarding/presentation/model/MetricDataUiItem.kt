@@ -9,4 +9,10 @@ data class MetricDataUiItem(
     fun toggleSelectState(): MetricDataUiItem {
         return this.copy(isSelected = this.isSelected.not())
     }
+
+    fun unselectThisItem(): MetricDataUiItem {
+        return this.copy(isSelected = false).apply {
+            metricData.clearMetricSetting()
+        }
+    }
 }

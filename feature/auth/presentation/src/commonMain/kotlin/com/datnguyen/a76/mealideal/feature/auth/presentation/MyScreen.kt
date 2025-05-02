@@ -50,7 +50,6 @@ fun MyScreen(viewModel: MyViewModel = koinViewModel()) {
             Column {
 
                 Text(text = "Data: ${state.data}")
-                Text(text = appString(SharedRes.strings.new_mes))
                 Text(
                     text = appString(SharedRes.strings.hello_user, "dat"),
                     color = appColor(SharedRes.colors.valueColor),

@@ -20,6 +20,13 @@ fun <T, NewType> AppResult<T>.mapResultToType(
     }
 }
 
+fun <T> AppResult<T>.mapResultToSuccessData(): T? {
+    return when(this) {
+        is Success -> this.data
+        else -> null
+    }
+}
+
 fun <T> AppResult<T>.doOnSuccess(action: (Success<T>) -> Unit): AppResult<T> {
     if (this is Success) {
         action(this)
