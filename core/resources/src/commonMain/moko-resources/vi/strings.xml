@@ -186,4 +186,5 @@
     <string name="location_manual_description">Không muốn chia sẻ vị trí chính xác? Bạn có thể nhập khu vực gần đúng của mình</string>
     <string name="location_permission_title">Chia sẻ vị trí</string>
     <string name="current_location_title">Vị trí hiện tại</string>
+    <string name="empty_location_title">Không có thông tin vị trí</string>
 </resources>

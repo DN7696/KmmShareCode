@@ -12,7 +12,7 @@ class LocationRepository(
     companion object {
         private const val LOCATION_CACHE_KEY = "LocationRepository.LOCATION_CACHE_KEY"
     }
-    private val secureSettings = encryptedFactory.create("secure_settings")
+    private val secureSettings = encryptedFactory.create("secure_settings_location")
 
     override fun saveLatestLocationToCache(userCoreLocation: UserCoreLocation) {
         val jsonString = json.encodeToString(userCoreLocation)

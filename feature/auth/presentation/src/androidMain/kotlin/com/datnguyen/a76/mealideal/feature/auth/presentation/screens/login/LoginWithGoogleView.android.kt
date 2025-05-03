@@ -50,7 +50,6 @@ actual fun LoginWithGoogleView(viewModel: AuthViewModel, onSignInDone: () -> Uni
             try {
                 val account = task.getResult(ApiException::class.java)
                 viewModel.signInWithGoogle(account.idToken, onSignInDone)
-                println("Google Sign In Success: ${account.email}")
             } catch (e: ApiException) {
                 println("Google Sign In Failed: ${e.message}")
             }

@@ -55,7 +55,8 @@ data class LocationMetrics(
     override fun clearMetricSetting() {
         latitude = 0.0
         longitude = 0.0
-        approximateLocation = ""
+        locationName = null
+        approximateLocation = null
     }
 
     fun getCurrentLocationInMetrics(): String? {
@@ -102,12 +103,6 @@ data class LocationMetrics(
         return degrees * PI / 180.0
     }
 
-    /**
-     * Trả về string representation
-     */
-    override fun toString(): String {
-        return "$latitude,$longitude"
-    }
 
     /**
      * Trả về string chi tiết với địa chỉ nếu có

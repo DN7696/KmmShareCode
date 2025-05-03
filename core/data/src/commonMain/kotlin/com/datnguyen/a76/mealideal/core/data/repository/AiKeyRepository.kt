@@ -15,7 +15,7 @@ class AiKeyRepository(
         private const val AI_KEY = "AiKeyRepository.AI_KEY"
     }
 
-    private val secureSettings = encryptedFactory.create("secure_settings")
+    private val secureSettings = encryptedFactory.create("secure_settings_key")
 
     override suspend fun getKey(): AppResult<String> {
         var key: String? = secureSettings.getString(AI_KEY, "")

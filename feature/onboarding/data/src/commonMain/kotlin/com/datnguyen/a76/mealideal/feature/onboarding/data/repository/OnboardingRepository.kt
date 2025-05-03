@@ -35,7 +35,6 @@ class OnboardingRepository(
             appSettings.putString(ONBOARDING_SETTING_KEY, jsonString)
             AppResult.Success(Unit)
         } catch (e: Exception) {
-            println("adrdrhsdh 5555555 = ${e.message}")
             AppResult.Error(ErrorEntity.CommonError(message = "Failed to save onboarding state: ${e.message}"))
         }
     }

@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.AlertDialog
 import androidx.compose.material.Icon
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
@@ -31,65 +30,51 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.throttleClick
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.CommonBottomSheet
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.CommonDialog
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.ErrorScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScreen
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
+import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IOnboardingScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigator
+import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.HobbiesMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.location.LocationMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.AgeDetailContent
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.EatingHistoryDetailContent
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.GenderDetailContent
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.HealthDetailContent
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.HobbiesDetailContent
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.LocationDetailContent
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.WeatherDetailContent
+import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.model.MetricDataUiItem
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.OnboardingSuccessDataState
-import org.koin.compose.viewmodel.koinViewModel
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.CommonDialog
-import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
-import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
-import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.history.EatingHistoryMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.HobbiesMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.location.LocationMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
-import dev.icerock.moko.permissions.Permission
 import dev.icerock.moko.permissions.PermissionsController
 import dev.icerock.moko.permissions.compose.BindEffect
 import dev.icerock.moko.permissions.compose.PermissionsControllerFactory
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
-import dev.icerock.moko.permissions.location.LOCATION
 import org.koin.compose.koinInject
+import org.koin.compose.viewmodel.koinViewModel
 
 class OnboardingScreen : IOnboardingScreen {
 
@@ -100,23 +85,21 @@ class OnboardingScreen : IOnboardingScreen {
         val state by viewModel.state.collectAsState()
         var showExplainDialog by rememberSaveable { mutableStateOf(true) }
         var showSkipWarningDialog by rememberSaveable { mutableStateOf(false) }
-//        val lifecycleOwner = LocalLifecycleOwner.current
-        val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
-        val controller: PermissionsController =
-            remember(factory) { factory.createPermissionsController() }
-        val permissionDataSetting: SettingsFactory = koinInject()
 
-        val appPermissionViewModel: AppPermissionViewModel =
-            androidx.lifecycle.viewmodel.compose.viewModel {
-                AppPermissionViewModel(controller, permissionDataSetting)
-            }
-        val locationViewModel: LocationViewModel = koinViewModel()
+        val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
+        val controller: PermissionsController = factory.createPermissionsController()
+        val permissionDataSetting: SettingsFactory = koinInject()
+        val appPermissionViewModel = AppPermissionViewModel.createThisViewModelInstance(
+            controller, permissionDataSetting, "LocationDetailContentScreenKey"
+        )
+        BindEffect(controller)
 
         val sheetState = remember {
             object {
                 var bottomSheetState: SheetState? = null
             }
         }
+
 
         if (showExplainDialog) {
             CommonDialog(
@@ -142,18 +125,6 @@ class OnboardingScreen : IOnboardingScreen {
 
             is BaseScreenState.Success -> {
                 val data = (state as BaseScreenState.Success<OnboardingSuccessDataState>).data
-                val isLocationPermissionAllowed by produceState(initialValue = false) {
-                    value = appPermissionViewModel.isLocationPermissionAllow()
-                    // Optional: Listen for changes
-                    snapshotFlow { appPermissionViewModel.permissionStates.value }
-                        .collect {
-                            value = appPermissionViewModel.isLocationPermissionAllow()
-
-                            if (value) {
-                                locationViewModel.getCurrentLocation()
-                            }
-                        }
-                }
 
                 Box(
                     modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)
@@ -170,12 +141,14 @@ class OnboardingScreen : IOnboardingScreen {
                             // Key for recompose
                             items(
                                 data.availableMetrics.filter {
-                                    if (it.metricData.type == MetricType.Location) {
-                                        // Chưa allow per mới show item để setup
-                                        isLocationPermissionAllowed.not()
-                                    } else {
-                                        true
-                                    }
+//                                    if (it.metricData.type == MetricType.Location) {
+//                                        // Chưa allow per mới show item để setup
+//                                        isLocationPermissionAllowed.not()
+//                                    } else {
+//                                        true
+//                                    }
+
+                                    true
                                 },
                                 key = { it.metricData.type }) { metricUiItem ->
                                 MetricTag(
@@ -246,9 +219,7 @@ class OnboardingScreen : IOnboardingScreen {
                             onClearMetricSetting = {
                                 viewModel.resetAndUnselectedThisMetrics(it)
                             },
-                            onRequestLocationPermission = {
-                                appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
-                            }
+                            appPermissionViewModel = appPermissionViewModel
                         )
                     }
                 }
@@ -305,8 +276,9 @@ private fun MetricDetailSheet(
     onClearMetricSetting: (MetricDataUiItem) -> Unit,
     onDismiss: () -> Unit,
     onSheetShown: () -> Unit,
-    onRequestLocationPermission: () -> Unit = {}
+    appPermissionViewModel: AppPermissionViewModel
 ) {
+
     var showExplainDialog by remember { mutableStateOf(false) }
     if (showExplainDialog) {
         CommonDialog(
@@ -379,7 +351,7 @@ private fun MetricDetailSheet(
                 is LocationMetrics -> LocationDetailContent(
                     data = metricUiItem.metricData,
                     onUpdate = { onUpdate(it) },
-                    onLocationPermissionRequest = onRequestLocationPermission
+                    appPermissionViewModel = appPermissionViewModel
                 )
 
                 is HealthMetrics -> HealthDetailContent(

@@ -177,4 +177,5 @@
     <string name="location_manual_description">Don\'t want to share exact location? You can type your area instead</string>
     <string name="location_permission_title">Share Location</string>
     <string name="current_location_title">Current Location</string>
+    <string name="empty_location_title">No location</string>
 </resources>

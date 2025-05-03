@@ -92,26 +92,9 @@ private fun MainApp(appStackHost: AppStackHost) {
         val lifecycleOwner = LocalLifecycleOwner.current
         val permissionDataSetting: SettingsFactory = koinInject()
 
-        val appPermissionViewModel: AppPermissionViewModel = viewModel {
-            AppPermissionViewModel(controller, permissionDataSetting)
-        }
-        val locationViewModel: LocationViewModel = koinViewModel()
-
-        LaunchedEffect(Unit) {
-            // Initial check
-            if (appPermissionViewModel.isLocationPermissionAllow()) {
-                locationViewModel.getCurrentLocation()
-            }
-
-            // Listen for changes
-            snapshotFlow { appPermissionViewModel.permissionStates.value }
-                .collect {
-                    if (appPermissionViewModel.isLocationPermissionAllow()) {
-                        locationViewModel.getCurrentLocation()
-                    }
-                }
-        }
-
+        val appPermissionViewModel = AppPermissionViewModel.createThisViewModelInstance(
+            controller, permissionDataSetting, "AppWrapperScreenKey"
+        )
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_RESUME) {
