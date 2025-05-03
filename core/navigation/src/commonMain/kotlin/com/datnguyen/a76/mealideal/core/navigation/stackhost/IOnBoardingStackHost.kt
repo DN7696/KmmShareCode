@@ -4,9 +4,12 @@ import com.arkivanov.decompose.ComponentContext
 import com.arkivanov.decompose.router.stack.ChildStack
 import com.arkivanov.decompose.router.stack.StackNavigation
 import com.arkivanov.decompose.router.stack.childStack
+import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
 import com.datnguyen.a76.mealideal.core.navigation.IAppNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IIntroductionNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigatorFactory
 import kotlinx.serialization.Serializable
 import org.koin.mp.KoinPlatform.getKoin
 
@@ -18,6 +21,12 @@ interface IOnBoardingStackHost {
 
         @Serializable
         data object Onboarding : StackItem
+
+        @Serializable
+        data object Introduction : StackItem
+
+        @Serializable
+        data object Permission : StackItem
     }
 }
 
@@ -33,7 +42,7 @@ class DefaultOnboardingStackHost(
         key = "OnboardingFlowStack",
         source = stackNavSource,
         serializer = IOnBoardingStackHost.StackItem.serializer(),
-        initialConfiguration = IOnBoardingStackHost.StackItem.Onboarding,
+        initialConfiguration = IOnBoardingStackHost.StackItem.Permission,
         handleBackButton = true,
         childFactory = ::child,
     )
@@ -43,11 +52,25 @@ class DefaultOnboardingStackHost(
         componentContext: ComponentContext
     ): IAppNavigator {
         val onBoardingScreenNavigatorFactory = getKoin().get<IOnboardingNavigatorFactory>()
+        val permissionScreenNavigatorFactory = getKoin().get<IPermissionNavigatorFactory>()
+        val introductionScreenNavigatorFactory = getKoin().get<IIntroductionNavigatorFactory>()
 
         return when (stackItem) {
             IOnBoardingStackHost.StackItem.Onboarding -> onBoardingScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
                 onGoToMain = {  }
+            )
+            IOnBoardingStackHost.StackItem.Permission -> permissionScreenNavigatorFactory.getScreenNavigator(
+                componentContext = componentContext,
+                onGoToOnboarding = {
+                    stackNavSource.pushNew(IOnBoardingStackHost.StackItem.Onboarding)
+                }
+            )
+            IOnBoardingStackHost.StackItem.Introduction -> introductionScreenNavigatorFactory.getScreenNavigator(
+                componentContext = componentContext,
+                onGoToPermissionScreen = {
+                    stackNavSource.pushNew(IOnBoardingStackHost.StackItem.Permission)
+                }
             )
         }
     }

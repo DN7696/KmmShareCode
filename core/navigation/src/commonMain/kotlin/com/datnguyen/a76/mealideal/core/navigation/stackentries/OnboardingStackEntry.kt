@@ -9,10 +9,14 @@ import com.datnguyen.a76.mealideal.core.navigation.stackhost.IAuthStackHost
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IIntroductionScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IOnboardingScreen
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IPermissionScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IIntroductionNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigator
 import com.datnguyen.a76.mealideal.core.navigation.stackhost.IOnBoardingStackHost
 import org.koin.compose.koinInject
 
@@ -22,6 +26,8 @@ fun OnboardingStackEntry(
     modifier: Modifier = Modifier,
 ) {
     val onboardingScreen: IOnboardingScreen = koinInject()
+    val permissionScreen: IPermissionScreen = koinInject()
+    val introductionScreen: IIntroductionScreen = koinInject()
 
     Children(
         stack = component.stackNavObservable,
@@ -30,6 +36,14 @@ fun OnboardingStackEntry(
     ) {
         when (val childController = it.instance) {
             is IOnboardingNavigator -> onboardingScreen.getScreen(
+                navController = childController,
+                modifier = Modifier.fillMaxSize(),
+            )
+            is IIntroductionNavigator -> introductionScreen.getScreen(
+                navController = childController,
+                modifier = Modifier.fillMaxSize(),
+            )
+            is IPermissionNavigator -> permissionScreen.getScreen(
                 navController = childController,
                 modifier = Modifier.fillMaxSize(),
             )
