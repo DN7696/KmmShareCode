@@ -51,10 +51,9 @@ class PermissionScreen: IPermissionScreen {
         val controller: PermissionsController =
             remember(factory) { factory.createPermissionsController() }
         val lifecycleOwner = LocalLifecycleOwner.current
-        val permissionDataSetting: SettingsFactory = koinInject()
 
         val appPermissionViewModel = AppPermissionViewModel.createThisViewModelInstance(
-            controller, permissionDataSetting, "PermissionScreenKey"
+            controller, "PermissionScreenKey"
         )
         DisposableEffect(lifecycleOwner) {
             val observer = LifecycleEventObserver { _, event ->
@@ -73,9 +72,7 @@ class PermissionScreen: IPermissionScreen {
         val allPermissionsGranted = appPermissionViewModel.areAllPermissionsGranted()
         val showPermissionDialog by appPermissionViewModel.showPermissionDialog.collectAsState()
         val showPermissionUI by appPermissionViewModel.showPermissionUI.collectAsState()
-        println("sdfsdf allPermissionsGranted=${allPermissionsGranted}")
-        println("sdfsdf showPermissionDialog=${showPermissionDialog}")
-        println("sdfsdf showPermissionUI=${showPermissionUI}")
+
         Box(modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)) {
             KeyboardAwareScreen {
                 SafeArea {
@@ -85,9 +82,7 @@ class PermissionScreen: IPermissionScreen {
                             enter = fadeIn(),
                             exit = fadeOut()
                         ) {
-                            LoadingScreen()
                             LaunchedEffect(Unit) {
-                                delay(1000)
                                 navController.onGoToOnboarding()
                             }
                         }

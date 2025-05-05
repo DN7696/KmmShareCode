@@ -32,4 +32,13 @@
     <string name="location_manual_description">Don\'t want to share exact location? You can enter your approximate area</string>
     <string name="location_permission_title">Share Location</string>
     <string name="current_location_title">Current Location</string>
+
+    <!-- Location Guide -->
+    <string name="location_guide_title">To enable location services, please follow these steps:</string>
+    <string name="location_guide_step_1">1. Open Settings (by pressing the button above)</string>
+    <string name="location_guide_step_2">2. Scroll down and tap on \'Privacy & Security\'</string>
+    <string name="location_guide_step_3_prefix">3. Tap on</string>
+    <string name="location_guide_step_3_highlight">Location Services</string>
+    <string name="location_guide_step_4">4. Find \'MealIdeal\' in the list</string>
+    <string name="location_guide_step_5">5. Select \'While Using the App\' or \'Always\'</string>
 </resources> 

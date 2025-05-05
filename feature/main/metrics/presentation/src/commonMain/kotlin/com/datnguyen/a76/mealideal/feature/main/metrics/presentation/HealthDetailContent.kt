@@ -73,7 +73,7 @@ fun HealthDetailContent(
                 item {
                     Text(
                         text = appString(SharedRes.strings.health_metric_des),
-                        style = AppTheme.Typography.h3,
+                        style = AppTheme.Typography.h5,
                         color = AppTheme.Colors.onSurface
                     )
 

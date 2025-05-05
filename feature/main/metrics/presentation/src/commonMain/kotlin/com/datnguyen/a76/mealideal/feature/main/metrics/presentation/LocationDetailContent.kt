@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
@@ -26,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -48,6 +50,10 @@ import dev.icerock.moko.permissions.PermissionState
 import dev.icerock.moko.permissions.location.LOCATION
 import org.koin.compose.viewmodel.koinViewModel
 
+
+@Composable
+expect fun LocationSettingNavigationGuideline()
+
 /**
  * Riêng thằng AppPermission phải tạo chay
  * Và đồng thời không được tao trong BottomSheet như này
@@ -59,6 +65,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun LocationDetailContent(
     data: LocationMetrics,
     onUpdate: (LocationMetrics) -> Unit,
+    onCloseSheet: () -> Unit,
     appPermissionViewModel: AppPermissionViewModel,
     modifier: Modifier = Modifier,
     viewModel: LocationViewModel = koinViewModel(),
@@ -70,11 +77,6 @@ fun LocationDetailContent(
     val currentRealTimeLocation by viewModel.currentLocation.collectAsState()
     val locationAddress by viewModel.locationAddress.collectAsState()
     val latestLocationFromMetrics = data.getCurrentLocationInMetrics()
-
-    // Lan dau click request -> denied and do not ask again
-    // Se khong show setting ngay
-    // Lan 2 se show
-    var isTheFirstTimeReceiveDeniedAlwaysPermission by rememberSaveable { mutableStateOf(true) }
 
     val latestLocationCombination by remember(currentRealTimeLocation, latestLocationFromMetrics) {
         derivedStateOf {
@@ -96,6 +98,13 @@ fun LocationDetailContent(
 
     var approximateLocationByManually by rememberSaveable { mutableStateOf(data.approximateLocation) }
 
+    // Using for ios only
+    val isCanShowSettingGuideline by remember {
+        derivedStateOf {
+            locationPermissionStatus == PermissionState.DeniedAlways || !isLocationServiceEnabled.value
+        }
+    }
+
     LaunchedEffect(Unit) {
         locationViewModel.isLocationEnableCheck()
         appPermissionViewModel.checkCurrentPermissionState()
@@ -103,22 +112,15 @@ fun LocationDetailContent(
         isOpenLAppSettingInDeviceScreen = false
 
         appPermissionViewModel.locationPermissionStatus.collect {
-            if (isClickRequestLocationByUser == true) {
+            if (isClickRequestLocationByUser) {
                 handleLocationRequest(
                     locationPermissionStatus = locationPermissionStatus,
                     isLocationServiceEnabled = isLocationServiceEnabled.value,
-                    onRequestLocationPermission = {
-                        appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
-                    },
                     onRequestLocationService = {
                         isOpenLocationSettingInDeviceScreen = true
                     },
                     onRequestAppSetting = {
-                        if (isTheFirstTimeReceiveDeniedAlwaysPermission) {
-                            isTheFirstTimeReceiveDeniedAlwaysPermission = false
-                        } else {
-                            isOpenLAppSettingInDeviceScreen = true
-                        }
+                        isOpenLAppSettingInDeviceScreen = true
                     },
                     onGetCurrentLocation = {
                         locationViewModel.getCurrentLocation()
@@ -127,6 +129,18 @@ fun LocationDetailContent(
             }
         }
     }
+
+    LaunchedEffect(locationPermissionStatus) {
+        // Chi close sheet khi Denied - khu user bam denied
+        // Neu user bam denied_away van keep sheet de navigate qua setting
+        // Lan sau khi mo lai sheet from denied -> NotGranted by lib
+        if (locationPermissionStatus == PermissionState.Denied) {
+            if (isClickRequestLocationByUser) {
+                onCloseSheet()
+            }
+        }
+    }
+
 
     LaunchedEffect(Unit) {
         // Listen for changes -> update back to card selection = true
@@ -160,6 +174,7 @@ fun LocationDetailContent(
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
+            locationViewModel.clearData()
         }
     }
 
@@ -167,7 +182,7 @@ fun LocationDetailContent(
         openLocationServiceSettings()
     }
 
-    if (isOpenLAppSettingInDeviceScreen && isTheFirstTimeReceiveDeniedAlwaysPermission.not()) {
+    if (isOpenLAppSettingInDeviceScreen) {
         openAppSettings()
     }
 
@@ -180,7 +195,7 @@ fun LocationDetailContent(
         // Description text
         Text(
             text = appString(SharedRes.strings.location_description),
-            style = AppTheme.Typography.body1,
+            style = AppTheme.Typography.h5,
             color = AppTheme.Colors.onSurface
         )
 
@@ -188,42 +203,47 @@ fun LocationDetailContent(
         AnimatedVisibility(
             visible = latestLocationCombination == null,
             content = {
-                PrimaryButton(
-                    onClick = {
-                        isClickRequestLocationByUser = true
-                        handleLocationRequest(
-                            locationPermissionStatus = locationPermissionStatus,
-                            isLocationServiceEnabled = isLocationServiceEnabled.value,
-                            onRequestLocationPermission = {
-                                appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
-                            },
-                            onRequestLocationService = {
-                                isOpenLocationSettingInDeviceScreen = true
-                            },
-                            onRequestAppSetting = {
-                                if (isTheFirstTimeReceiveDeniedAlwaysPermission) {
-                                    isTheFirstTimeReceiveDeniedAlwaysPermission = false
-                                } else {
+                Column {
+                    PrimaryButton(
+                        onClick = {
+                            isClickRequestLocationByUser = true
+                            handleLocationRequest(
+                                locationPermissionStatus = locationPermissionStatus,
+                                isLocationServiceEnabled = isLocationServiceEnabled.value,
+                                onRequestLocationPermission = {
+                                    appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
+                                },
+                                onRequestLocationService = {
+                                    isOpenLocationSettingInDeviceScreen = true
+                                },
+                                onRequestAppSetting = {
                                     isOpenLAppSettingInDeviceScreen = true
+                                },
+                                onGetCurrentLocation = {
+                                    locationViewModel.getCurrentLocation()
                                 }
-                            },
-                            onGetCurrentLocation = {
-                                locationViewModel.getCurrentLocation()
-                            }
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.LocationOn,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = AppTheme.Colors.onSurface
                         )
-                    },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.LocationOn,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = AppTheme.Colors.onSurface
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = appString(SharedRes.strings.location_permission_title),
-                        color = AppTheme.Colors.onSurface
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = appString(SharedRes.strings.location_permission_title),
+                            color = AppTheme.Colors.onSurface
+                        )
+                    }
+
+                    AnimatedVisibility(
+                        visible = isCanShowSettingGuideline,
+                        content = {
+                            LocationSettingNavigationGuideline()
+                        }
                     )
                 }
             }
@@ -234,9 +254,12 @@ fun LocationDetailContent(
             visible = latestLocationCombination == null,
             content = {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+
+                    Divider(color = AppTheme.Colors.onSurface)
+
                     Text(
                         text = appString(SharedRes.strings.location_manual_description),
                         style = AppTheme.Typography.body2,
@@ -261,7 +284,13 @@ fun LocationDetailContent(
                         ) {
                             AppShapeIcon(
                                 icon = Icons.Default.Check,
-                                onClick = { onUpdate(data.copy(approximateLocation = approximateLocationByManually)) },
+                                onClick = { onUpdate(
+                                    data.copy(
+                                        approximateLocation = approximateLocationByManually,
+                                        latitude = 0.0,
+                                        longitude = 0.0,
+                                        locationName = null
+                                    )) },
                             )
                         }
                     }
@@ -312,7 +341,7 @@ fun LocationDetailContent(
 private fun handleLocationRequest(
     locationPermissionStatus: PermissionState?,
     isLocationServiceEnabled: Boolean,
-    onRequestLocationPermission: () -> Unit,
+    onRequestLocationPermission: (() -> Unit)? = null,
     onRequestLocationService: () -> Unit,
     onRequestAppSetting: () -> Unit,
     onGetCurrentLocation: () -> Unit
@@ -320,26 +349,22 @@ private fun handleLocationRequest(
 
     // Check per & request
     if (locationPermissionStatus != PermissionState.Granted && locationPermissionStatus != PermissionState.DeniedAlways) {
-        println("sdfsdf 1111 ${locationPermissionStatus}")
-        onRequestLocationPermission.invoke()
+        onRequestLocationPermission?.invoke()
         return
     }
 
     // Check per DeniedAlways -> open setting
     if (locationPermissionStatus == PermissionState.DeniedAlways) {
-        println("sdfsdf 22222 ${locationPermissionStatus}")
         onRequestAppSetting.invoke()
         return
     }
 
     // If per ok -> check service enable
     if (isLocationServiceEnabled.not()) {
-        println("sdfsdf 333 ${isLocationServiceEnabled}")
         onRequestLocationService.invoke()
         return
     }
 
-    println("sdfsdf 4444")
     // Request get location if all conditions met
     onGetCurrentLocation.invoke()
 }

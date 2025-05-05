@@ -24,7 +24,7 @@ fun EatingHistoryDetailContent(
     ) {
         Text(
             text = "Eating Preferences",
-            style = AppTheme.Typography.h3,
+            style = AppTheme.Typography.h5,
             color = AppTheme.Colors.onSurface
         )
 

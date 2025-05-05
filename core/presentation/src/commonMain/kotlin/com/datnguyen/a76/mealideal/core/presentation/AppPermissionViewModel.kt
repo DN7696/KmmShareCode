@@ -5,6 +5,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
+import com.datnguyen.a76.mealideal.core.domain.usecase.IGetPermissionCancelCount
+import com.datnguyen.a76.mealideal.core.domain.usecase.IGetPermissionDeniedAlwaysState
+import com.datnguyen.a76.mealideal.core.domain.usecase.ISavePermissionCancelCount
+import com.datnguyen.a76.mealideal.core.domain.usecase.ISavePermissionDeniedAlwaysState
+import com.datnguyen.a76.mealideal.core.presentation.utils.getPermissionNameKey
 import dev.icerock.moko.permissions.DeniedAlwaysException
 import dev.icerock.moko.permissions.DeniedException
 import dev.icerock.moko.permissions.RequestCanceledException
@@ -17,15 +22,17 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.koin.compose.getKoin
+import org.koin.core.component.getScopeName
 
 class AppPermissionViewModel(
     private val permissionsController: PermissionsController,
-    private val defaultFactory: SettingsFactory,
+    private val getPermissionDeniedAlwaysState: IGetPermissionDeniedAlwaysState,
+    private val savePermissionDeniedAlwaysState: ISavePermissionDeniedAlwaysState,
+    private val getPermissionCancelCount: IGetPermissionCancelCount,
+    private val savePermissionCancelCount: ISavePermissionCancelCount,
 ) : ViewModel() {
     companion object {
-        private const val CANCEL_PERMISSION_COUNT_TIME_KEY = "cancel_permission_count_time"
-
-
         /**
          * Mac dinh viewModel{} func se return SINGLE instance cho tat ca cac lan get
          * Mien la screen nam trong cung 1 stack registry
@@ -35,14 +42,21 @@ class AppPermissionViewModel(
         @Composable
         fun createThisViewModelInstance(
             controller: PermissionsController,
-            permissionDataSetting: SettingsFactory,
-            key: String
+            key: String,
+            getPermissionDeniedAlwaysState: IGetPermissionDeniedAlwaysState = getKoin().get(),
+            savePermissionDeniedAlwaysState: ISavePermissionDeniedAlwaysState = getKoin().get(),
+            getPermissionCancelCount: IGetPermissionCancelCount = getKoin().get(),
+            savePermissionCancelCount: ISavePermissionCancelCount = getKoin().get(),
         ) = viewModel(key = key) {
-            AppPermissionViewModel(controller, permissionDataSetting)
+            AppPermissionViewModel(
+                controller,
+                getPermissionDeniedAlwaysState,
+                savePermissionDeniedAlwaysState,
+                getPermissionCancelCount,
+                savePermissionCancelCount
+            )
         }
     }
-
-    private val permissionDataSetting = defaultFactory.create("permission_settings")
 
     private val _permissionStates = MutableStateFlow(
         mapOf(
@@ -69,17 +83,18 @@ class AppPermissionViewModel(
     fun checkCurrentPermissionState() {
         viewModelScope.launch {
             val newStates = mutableMapOf<Permission, PermissionState>()
-            newStates[Permission.REMOTE_NOTIFICATION] =
-                permissionsController.getPermissionState(Permission.REMOTE_NOTIFICATION)
-            newStates[Permission.LOCATION] =
-                permissionsController.getPermissionState(Permission.LOCATION)
 
-            // Khi DeniedAlways ta da gan o catch
-            // Nhung khi request lan tiep theo -> state = NotGrant. Ta phai keep state DeniedAlways
-            // Nhung neu state moi = grant thi phai update
-            if (_locationPermissionStatus.value != PermissionState.DeniedAlways || newStates[Permission.LOCATION] == PermissionState.Granted)
-                _locationPermissionStatus.value = newStates[Permission.LOCATION]
+            newStates[Permission.REMOTE_NOTIFICATION] = getPermissionStateFromCombination(
+                currentStateCheck = permissionsController.getPermissionState(Permission.REMOTE_NOTIFICATION),
+                isDeniedAlwaysFromPreviousSection = getPermissionDeniedAlwaysState(Permission.REMOTE_NOTIFICATION.getPermissionNameKey())
+            )
 
+            newStates[Permission.LOCATION] = getPermissionStateFromCombination(
+                currentStateCheck = permissionsController.getPermissionState(Permission.LOCATION),
+                isDeniedAlwaysFromPreviousSection = getPermissionDeniedAlwaysState(Permission.LOCATION.getPermissionNameKey())
+            )
+
+            _locationPermissionStatus.value = newStates[Permission.LOCATION]
             _permissionStates.value = newStates
             if (!areAllPermissionsGranted() && getCancelCount() < 2) {
                 _showPermissionDialog.value = true
@@ -114,7 +129,9 @@ class AppPermissionViewModel(
                     resetCancelCount()
                 }
                 _permissionStates.value = currentStates
+                savePermissionDeniedAlwaysState(permission.getPermissionNameKey(), false)
             } catch (e: DeniedAlwaysException) {
+                savePermissionDeniedAlwaysState(permission.getPermissionNameKey(), true)
                 val currentStates = _permissionStates.value.toMutableMap()
                 currentStates[permission] = PermissionState.DeniedAlways
                 _permissionStates.value = currentStates
@@ -125,8 +142,10 @@ class AppPermissionViewModel(
                 val currentStates = _permissionStates.value.toMutableMap()
                 currentStates[permission] = PermissionState.Denied
                 _permissionStates.value = currentStates
+                savePermissionDeniedAlwaysState(permission.toString(), false)
             } catch (e: RequestCanceledException) {
                 e.printStackTrace()
+                savePermissionDeniedAlwaysState(permission.getPermissionNameKey(), false)
             }
         }
     }
@@ -136,14 +155,29 @@ class AppPermissionViewModel(
     }
 
     private fun getCancelCount(): Int {
-        return permissionDataSetting.getInt(CANCEL_PERMISSION_COUNT_TIME_KEY, 0)
+        return getPermissionCancelCount()
     }
 
     private fun incrementCancelCount() {
-        permissionDataSetting.putInt(CANCEL_PERMISSION_COUNT_TIME_KEY, getCancelCount() + 1)
+        savePermissionCancelCount(getCancelCount() + 1)
     }
 
     private fun resetCancelCount() {
-        permissionDataSetting.putInt(CANCEL_PERMISSION_COUNT_TIME_KEY, 0)
+        savePermissionCancelCount(0)
+    }
+
+    private fun getPermissionStateFromCombination(
+        currentStateCheck: PermissionState,
+        isDeniedAlwaysFromPreviousSection: Boolean
+    ): PermissionState {
+
+        // Nếu mới nhat la granted -> ok
+        if (currentStateCheck == PermissionState.Granted) return PermissionState.Granted
+
+        // neu moi nhat khong phai grant thi check DeniedAlways trong storage
+        // Vi lib nay khong luu DeniedAlways state, no van bao la NoGranted
+        if (isDeniedAlwaysFromPreviousSection) return PermissionState.DeniedAlways
+
+        return currentStateCheck
     }
 }

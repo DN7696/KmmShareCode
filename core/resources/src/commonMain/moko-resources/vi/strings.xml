@@ -187,4 +187,12 @@
     <string name="location_permission_title">Chia sẻ vị trí</string>
     <string name="current_location_title">Vị trí hiện tại</string>
     <string name="empty_location_title">Không có thông tin vị trí</string>
+
+    <!-- Location Guide -->
+    <string name="location_guide_title">Để bật dịch vụ vị trí, vui lòng làm theo các bước sau:</string>
+    <string name="location_guide_step_1">1. Mở Cài đặt (bằng cách ấn nút ở trên)</string>
+    <string name="location_guide_step_2">2. Cuộn xuống và chọn \'Quyền riêng tư &amp; Bảo mật\'</string>
+    <string name="location_guide_step_3">3. Chọn \'Dịch vụ vị trí\'</string>
+    <string name="location_guide_step_4">4. Tìm \'MealIdeal\' trong danh sách</string>
+    <string name="location_guide_step_5">5. Chọn \'Khi sử dụng ứng dụng\' hoặc \'Luôn luôn\'</string>
 </resources>

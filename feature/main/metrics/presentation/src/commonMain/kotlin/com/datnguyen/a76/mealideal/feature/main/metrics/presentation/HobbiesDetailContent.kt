@@ -34,7 +34,7 @@ fun HobbiesDetailContent(
     ) {
         Text(
             text = appString(SharedRes.strings.hobbies_history_metric_des),
-            style = AppTheme.Typography.h3,
+            style = AppTheme.Typography.h5,
             color = AppTheme.Colors.onSurface
         )
 

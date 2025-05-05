@@ -34,6 +34,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,6 +74,7 @@ import dev.icerock.moko.permissions.PermissionsController
 import dev.icerock.moko.permissions.compose.BindEffect
 import dev.icerock.moko.permissions.compose.PermissionsControllerFactory
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -88,9 +90,8 @@ class OnboardingScreen : IOnboardingScreen {
 
         val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
         val controller: PermissionsController = factory.createPermissionsController()
-        val permissionDataSetting: SettingsFactory = koinInject()
         val appPermissionViewModel = AppPermissionViewModel.createThisViewModelInstance(
-            controller, permissionDataSetting, "LocationDetailContentScreenKey"
+            controller, "LocationDetailContentScreenKey"
         )
         BindEffect(controller)
 
@@ -278,7 +279,7 @@ private fun MetricDetailSheet(
     onSheetShown: () -> Unit,
     appPermissionViewModel: AppPermissionViewModel
 ) {
-
+    val coroutineScope = rememberCoroutineScope()
     var showExplainDialog by remember { mutableStateOf(false) }
     if (showExplainDialog) {
         CommonDialog(
@@ -351,6 +352,11 @@ private fun MetricDetailSheet(
                 is LocationMetrics -> LocationDetailContent(
                     data = metricUiItem.metricData,
                     onUpdate = { onUpdate(it) },
+                    onCloseSheet = {
+                        coroutineScope.launch {
+                            bottomSheetState.hide()
+                        }
+                    },
                     appPermissionViewModel = appPermissionViewModel
                 )
 

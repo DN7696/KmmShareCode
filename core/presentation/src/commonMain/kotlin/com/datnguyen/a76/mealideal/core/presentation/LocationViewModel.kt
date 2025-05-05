@@ -67,4 +67,10 @@ class LocationViewModel(
             _locationAddress.value = "${geo?.street} - ${geo?.country}"
         }
     }
+
+    fun clearData() {
+        _currentLocation.value = null
+        _locationAddress.value = null
+        _locationServiceEnable.value = false
+    }
 }

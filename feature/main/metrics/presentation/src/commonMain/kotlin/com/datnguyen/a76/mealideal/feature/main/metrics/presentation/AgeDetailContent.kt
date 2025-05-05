@@ -52,7 +52,7 @@ fun AgeDetailContent(
     ) {
         Text(
             text = appString(SharedRes.strings.age_metric_des),
-            style = AppTheme.Typography.h3,
+            style = AppTheme.Typography.h5,
             color = AppTheme.Colors.onSurface
         )
 
