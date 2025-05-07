@@ -7,7 +7,11 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByHobbie
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByLocationMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByMealHistoryMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.ByWeatherMetricsRepository
+import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.MetricPromptRepository
+import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.MetricUtilStringRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.gateway.MetricSourceGateway
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.gateway.MetricsPromptGateway
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.gateway.MetricsStringUtilGateway
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
@@ -25,12 +29,20 @@ val provideMetricsDataModule = module {
         ByHobbiesMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("weather")) {
-        ByWeatherMetricsRepository(get(), get(), get())
+        ByWeatherMetricsRepository(get(), get(), get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("meal_history")) {
         ByMealHistoryMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("location")) {
         ByLocationMetricsRepository(get(), get(), get())
+    }
+
+    factory<MetricsPromptGateway> {
+        MetricPromptRepository(get(), get())
+    }
+
+    factory<MetricsStringUtilGateway> {
+        MetricUtilStringRepository(get())
     }
 }

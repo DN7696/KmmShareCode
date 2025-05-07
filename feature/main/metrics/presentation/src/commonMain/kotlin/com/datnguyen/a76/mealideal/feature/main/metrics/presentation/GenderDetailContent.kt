@@ -19,12 +19,12 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colo
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderType
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
 
 @Composable
 fun GenderDetailContent(
     data: GenderMetrics,
-    onUpdate: (GenderMetrics) -> Unit
+    onUpdate: (GenderMetrics) -> Unit,
+    onGetUiText: (Any) -> String
 ) {
     Column(
         modifier = Modifier
@@ -52,7 +52,7 @@ fun GenderDetailContent(
                     colors = radioButtonColors
                 )
                 Text(
-                    text = gender.displayName(),
+                    text = onGetUiText(gender),
                     modifier = Modifier.padding(start = 8.dp),
                     color = AppTheme.Colors.onSurface
                 )

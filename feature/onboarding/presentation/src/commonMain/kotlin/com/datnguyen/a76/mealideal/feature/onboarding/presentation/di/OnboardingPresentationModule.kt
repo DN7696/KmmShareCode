@@ -20,7 +20,7 @@ import org.koin.dsl.module
 
 val provideOnboardingFeaturePresentationModule = module {
     viewModel {
-        OnboardingViewModel(get(), get(), get())
+        OnboardingViewModel(get(), get(), get(), get())
     }
 
     single<IOnboardingScreen> { OnboardingScreen() }

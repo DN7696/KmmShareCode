@@ -13,7 +13,7 @@ import kotlinx.serialization.json.Json
 
 abstract class BaseMetricsRepository<T : MetricData>(
     private val database: AppDatabase,
-    private val json: Json = Json { ignoreUnknownKeys = true },
+    val json: Json = Json { ignoreUnknownKeys = true },
     private val getCurrentUserUseCase: IGetCurrentUserUseCase
 ) : MetricSourceGateway {
 
@@ -27,7 +27,9 @@ abstract class BaseMetricsRepository<T : MetricData>(
 
             if (metric != null) {
 //                json.decodeFromString<T>(metric.jsonData)
-                json.decodeFromString(getSerializer(), metric.jsonData)
+                json.decodeFromString(getSerializer(), metric.jsonData).apply {
+                    updatedAt = metric.updatedAt
+                }
             } else {
                 getDefaultValue()
             }

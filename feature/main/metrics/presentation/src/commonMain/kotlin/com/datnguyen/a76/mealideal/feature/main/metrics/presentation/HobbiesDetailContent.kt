@@ -18,14 +18,13 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickabl
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colors.checkboxColors
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
-
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.HobbiesMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
 
 @Composable
 fun HobbiesDetailContent(
     data: HobbiesMetrics,
-    onUpdate: (HobbiesMetrics) -> Unit
+    onUpdate: (HobbiesMetrics) -> Unit,
+    onGetUiText: (Any) -> String
 ) {
     Column(
         modifier = Modifier
@@ -68,7 +67,7 @@ fun HobbiesDetailContent(
                     colors = checkboxColors
                 )
                 Text(
-                    text = activity.displayName(),
+                    text = onGetUiText(activity),
                     modifier = Modifier.padding(start = 8.dp),
                     color = AppTheme.Colors.onSurface
                 )

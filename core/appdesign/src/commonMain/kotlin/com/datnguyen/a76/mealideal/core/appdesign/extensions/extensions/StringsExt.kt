@@ -9,6 +9,8 @@ import dev.icerock.moko.resources.desc.ResourceFormatted
 import dev.icerock.moko.resources.desc.StringDesc
 import dev.icerock.moko.resources.compose.pluralStringResource
 
+// Các ext fun này là default support cho @Composable -> dùng trong UI layer
+// Nếu muốn gọi moko res string trong data layer -> Dùng MokoResByNativeCall
 @Composable
 fun appString(id: StringResource): String {
     return stringResource(id)

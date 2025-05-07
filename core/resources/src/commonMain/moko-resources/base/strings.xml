@@ -186,4 +186,29 @@
     <string name="location_guide_step_3">3. Tap on \'Location Services\'</string>
     <string name="location_guide_step_4">4. Find \'MealIdeal\' in the list</string>
     <string name="location_guide_step_5">5. Select \'While Using the App\' or \'Always\'</string>
+
+    <!-- Prompt -->
+    <string name="prompt_age">Age: %s</string>
+    <string name="prompt_eating_history">Recent meals: %s</string>
+    <string name="prompt_gender">Gender: %s</string>
+    <string name="prompt_health">Health conditions: %s</string>
+    <string name="prompt_hobbies">Hobbies: %s</string>
+    <string name="prompt_location">Region: %s, Country: %s</string>
+    <string name="prompt_weather">Current season: %s, Weather: %s, Temperature: %s°C, Humidity: %s%, Current time is: %s</string>
+    <string name="final_structured_prompt">
+        Based on the following user information: %s
+
+        . Please suggest a suitable dish.
+
+        . IMPORTANT: Return the result in EXACTLY the following JSON format:
+        {
+        "name": "Dish name",
+        "type": "BREAKFAST|LUNCH|DINNER|SNACK",
+        "imageUrl": "Image URL (leave blank if not available)",
+        "description": "Short description of the dish",
+        "matchReason": "Reason why this dish is suitable (Do not mention location/geography)"
+        }
+
+        . ONLY RETURN JSON, no extra text.
+    </string>
 </resources>

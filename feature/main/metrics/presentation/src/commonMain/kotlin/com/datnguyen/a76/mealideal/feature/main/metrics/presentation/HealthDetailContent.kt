@@ -41,12 +41,12 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutli
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
 
 @Composable
 fun HealthDetailContent(
     data: HealthMetrics,
-    onUpdate: (HealthMetrics) -> Unit
+    onUpdate: (HealthMetrics) -> Unit,
+    onGetUiText: (Any) -> String
 ) {
     var newCondition by rememberSaveable { mutableStateOf("") }
     val windowInfo = LocalWindowInfo.current
@@ -109,7 +109,7 @@ fun HealthDetailContent(
                             modifier = Modifier.padding(0.dp) // remove default padding
                         )
                         Text(
-                            text = condition.displayName(),
+                            text = onGetUiText(condition),
                             modifier = Modifier.padding(start = 8.dp),
                             color = AppTheme.Colors.onSurface
                         )

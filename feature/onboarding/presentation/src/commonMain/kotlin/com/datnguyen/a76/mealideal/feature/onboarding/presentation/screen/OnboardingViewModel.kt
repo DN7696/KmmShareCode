@@ -8,6 +8,7 @@ import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetInitialMetricsUseCase
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetMetricsStringUtilUseCase
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.usecase.IOnboardingUseCase
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.model.MetricDataUiItem
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.OnboardingSuccessDataState
@@ -15,7 +16,8 @@ import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.Onboard
 class OnboardingViewModel(
     private val onboardingStateFactory: INavigationOnboardingStateFactory,
     private val onboardingUseCase: IOnboardingUseCase,
-    private val getInitialMetricsUseCase: IGetInitialMetricsUseCase
+    private val getInitialMetricsUseCase: IGetInitialMetricsUseCase,
+    private val getMetricsStringUtilUseCase: IGetMetricsStringUtilUseCase,
 ) : BaseViewModel<OnboardingSuccessDataState>() {
 
     init {
@@ -41,6 +43,10 @@ class OnboardingViewModel(
                 )
             }
         )
+    }
+
+    fun getTextDisplayForObject(objectInput: Any): String {
+        return getMetricsStringUtilUseCase(objectInput)
     }
 
     fun toggleMetric(metric: MetricDataUiItem) {

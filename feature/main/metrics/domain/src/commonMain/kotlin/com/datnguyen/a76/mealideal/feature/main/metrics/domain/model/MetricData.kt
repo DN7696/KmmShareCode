@@ -12,6 +12,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 abstract class MetricData {
     abstract val type: MetricType
+    var updatedAt: Long? = null
+
     open fun isMetricHasSetting(): Boolean = false
     open fun clearMetricSetting() {}
 

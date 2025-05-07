@@ -27,7 +27,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -66,6 +65,7 @@ fun LocationDetailContent(
     data: LocationMetrics,
     onUpdate: (LocationMetrics) -> Unit,
     onCloseSheet: () -> Unit,
+    onGetUiText: (Any) -> String,
     appPermissionViewModel: AppPermissionViewModel,
     modifier: Modifier = Modifier,
     viewModel: LocationViewModel = koinViewModel(),

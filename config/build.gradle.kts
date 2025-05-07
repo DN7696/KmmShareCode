@@ -21,6 +21,7 @@ kotlin {
             buildConfigField(FieldSpec.Type.BOOLEAN, "IS_DEBUG", true.toString())
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_DEBUG"))
             buildConfigField(FieldSpec.Type.STRING, "AI_KEY", getLocalProperty("AI_KEY"))
+            buildConfigField(FieldSpec.Type.STRING, "WEATHER_KEY", getLocalProperty("WEATHER_KEY"))
         }
 
         defaultConfigs("release") {
@@ -29,6 +30,7 @@ kotlin {
             buildConfigField(FieldSpec.Type.BOOLEAN, "IS_DEBUG", false.toString())
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_RELEASE"))
             buildConfigField(FieldSpec.Type.STRING, "AI_KEY", getLocalProperty("AI_KEY"))
+            buildConfigField(FieldSpec.Type.STRING, "WEATHER_KEY", getLocalProperty("WEATHER_KEY"))
         }
 
 //        targetConfigs {

@@ -19,9 +19,7 @@ class OnboardingUseCase(
     override suspend fun invoke(selectedMetrics: List<MetricData>): AppResult<Unit> {
         onboardingGateway.updateOnboardingState(
             OnboardingData(
-                isCompleted = true,
-                selectedMetrics = selectedMetrics,
-                lastUpdated = 0L
+                isCompleted = true
             )
         )
         return saveUserMetricsUseCase.invoke(autoFillLocationMetricsIfPossible(selectedMetrics))

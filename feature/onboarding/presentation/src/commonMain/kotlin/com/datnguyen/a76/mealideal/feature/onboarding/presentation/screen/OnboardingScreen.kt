@@ -50,7 +50,6 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.CommonDialo
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.ErrorScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
-import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IOnboardingScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigator
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
@@ -67,7 +66,6 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.GenderDetai
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.HealthDetailContent
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.HobbiesDetailContent
 import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.LocationDetailContent
-import com.datnguyen.a76.mealideal.feature.main.metrics.presentation.utils.displayName
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.model.MetricDataUiItem
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.OnboardingSuccessDataState
 import dev.icerock.moko.permissions.PermissionsController
@@ -155,7 +153,10 @@ class OnboardingScreen : IOnboardingScreen {
                                 MetricTag(
                                     metricUiItem = metricUiItem,
                                     isSelected = data.isThisMetricSelected(metricUiItem),
-                                    onToggle = { viewModel.toggleMetric(metricUiItem) }
+                                    onToggle = { viewModel.toggleMetric(metricUiItem) },
+                                    onGetUiText = {
+                                        viewModel.getTextDisplayForObject(it)
+                                    }
                                 )
                             }
                         }
@@ -220,7 +221,10 @@ class OnboardingScreen : IOnboardingScreen {
                             onClearMetricSetting = {
                                 viewModel.resetAndUnselectedThisMetrics(it)
                             },
-                            appPermissionViewModel = appPermissionViewModel
+                            appPermissionViewModel = appPermissionViewModel,
+                            onGetUiText = {
+                                viewModel.getTextDisplayForObject(it)
+                            }
                         )
                     }
                 }
@@ -240,7 +244,8 @@ class OnboardingScreen : IOnboardingScreen {
 private fun MetricTag(
     metricUiItem: MetricDataUiItem,
     isSelected: Boolean,
-    onToggle: () -> Unit
+    onToggle: () -> Unit,
+    onGetUiText: (Any) -> String
 ) {
     Surface(
         modifier = Modifier
@@ -258,7 +263,7 @@ private fun MetricTag(
             Image(painter = appLocalImagePainter(SharedRes.images.car_black), "")
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = metricUiItem.metricData.displayName(),
+                text = onGetUiText(metricUiItem.metricData),
                 style = AppTheme.Typography.body2,
                 color = if (isSelected) AppTheme.Colors.onPrimary
                 else AppTheme.Colors.onSurface
@@ -277,6 +282,7 @@ private fun MetricDetailSheet(
     onClearMetricSetting: (MetricDataUiItem) -> Unit,
     onDismiss: () -> Unit,
     onSheetShown: () -> Unit,
+    onGetUiText: (Any) -> String,
     appPermissionViewModel: AppPermissionViewModel
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -341,12 +347,14 @@ private fun MetricDetailSheet(
                     inputData = metricUiItem.metricData,
                     onAgeMetricUpdate = {
                         onUpdate(it)
-                    }
+                    },
+                    onGetUiText = onGetUiText
                 )
 
                 is GenderMetrics -> GenderDetailContent(
                     data = metricUiItem.metricData,
-                    onUpdate = { onUpdate(it) }
+                    onUpdate = { onUpdate(it) },
+                    onGetUiText = onGetUiText
                 )
 
                 is LocationMetrics -> LocationDetailContent(
@@ -357,17 +365,20 @@ private fun MetricDetailSheet(
                             bottomSheetState.hide()
                         }
                     },
-                    appPermissionViewModel = appPermissionViewModel
+                    appPermissionViewModel = appPermissionViewModel,
+                    onGetUiText = onGetUiText
                 )
 
                 is HealthMetrics -> HealthDetailContent(
                     data = metricUiItem.metricData,
-                    onUpdate = { onUpdate(it) }
+                    onUpdate = { onUpdate(it) },
+                    onGetUiText = onGetUiText
                 )
 
                 is HobbiesMetrics -> HobbiesDetailContent(
                     data = metricUiItem.metricData,
-                    onUpdate = { onUpdate(it) }
+                    onUpdate = { onUpdate(it) },
+                    onGetUiText = onGetUiText
                 )
             }
         }

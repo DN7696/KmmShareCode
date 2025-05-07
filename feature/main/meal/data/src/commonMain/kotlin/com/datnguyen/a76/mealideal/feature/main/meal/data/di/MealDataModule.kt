@@ -12,6 +12,6 @@ val provideMealFeatureDataModule = module {
         MealRepository(get(), get(), get(), get())
     }
     factory<MealRecommendationGateway> {
-        MealRecommendationRepository(get(), get(), get())
+        MealRecommendationRepository(get(), get(), get(), get(), get())
     }
 }

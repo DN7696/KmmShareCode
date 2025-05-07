@@ -6,6 +6,7 @@ import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
 import io.ktor.client.plugins.HttpRequestTimeoutException
 import io.ktor.client.statement.HttpResponse
+import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -23,7 +24,7 @@ suspend inline fun <reified T> safeApiCall(
     return try {
         val json = Json { ignoreUnknownKeys = true }
         val response = withContext(defaultDispatcher ?: Dispatchers.IO) {
-            json.decodeFromString<T>(apiCall().toString())
+            json.decodeFromString<T>(apiCall().bodyAsText())
         }
         when (response) {
             is HttpResponse -> {
