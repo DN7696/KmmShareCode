@@ -14,6 +14,8 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImageLoader
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppThemeProvider
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.KeyboardAwareScreen
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SafeArea
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
@@ -53,12 +55,15 @@ private fun MainApp(appStackHost: AppStackHost) {
         setSingletonImageLoaderFactory { context ->
             AppImageLoader.createImageLoader(context)
         }
-
-        RootStackEntry(
-            appStackHost = appStackHost,
-            authStateFactory = getKoin().get(),
-            onboardingStateFactory = getKoin().get(),
-            modifier = Modifier.fillMaxSize(),
-        )
+        KeyboardAwareScreen {
+            SafeArea {
+                RootStackEntry(
+                    appStackHost = appStackHost,
+                    authStateFactory = getKoin().get(),
+                    onboardingStateFactory = getKoin().get(),
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+        }
     }
 }

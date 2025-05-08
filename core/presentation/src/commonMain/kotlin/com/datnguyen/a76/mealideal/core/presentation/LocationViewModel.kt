@@ -32,7 +32,6 @@ class LocationViewModel(
             val location: Location? = geoLocator.currentLocationOrNull()
             _currentLocation.value = location
             location?.let {
-                getPlaceFromCoordinates(location.coordinates.latitude, location.coordinates.longitude)
                 saveLocationImmediately(location)
             }
         }
@@ -50,6 +49,10 @@ class LocationViewModel(
      */
     private fun saveLocationImmediately(location: Location) {
         viewModelScope.launch {
+            val geocoder = Geocoder()
+            val geo = geocoder.placeOrNull(location.coordinates.latitude, location.coordinates.longitude)
+            _locationAddress.value = "${geo?.street} - ${geo?.country}"
+            print("gargadrg dddd -- ${_locationServiceEnable.value}")
             saveCurrentLocationToCacheUseCase.invoke(
                 UserCoreLocation(
                     lat = location.coordinates.latitude,
@@ -57,14 +60,6 @@ class LocationViewModel(
                     name = _locationAddress.value
                 )
             )
-        }
-    }
-
-    private fun getPlaceFromCoordinates(lat: Double, lng: Double) {
-        viewModelScope.launch {
-            val geocoder = Geocoder()
-            val geo = geocoder.placeOrNull(lat, lng)
-            _locationAddress.value = "${geo?.street} - ${geo?.country}"
         }
     }
 

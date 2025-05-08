@@ -30,9 +30,9 @@ class OnboardingUseCase(
             addAll(selectedMetrics)
         }
         val locationMetrics = selectedMetrics.firstOrNull { it.type == MetricType.Location }
+        val locationFromCache = getCurrentLocationFromCacheUseCase()
 
         if (locationMetrics == null) {
-            val locationFromCache = getCurrentLocationFromCacheUseCase()
             locationFromCache?.let {
                 res.add(LocationMetrics(
                     locationName = locationFromCache.name,
@@ -40,6 +40,13 @@ class OnboardingUseCase(
                     longitude = locationFromCache.long ?: 0.0,
                 ))
             }
+        } else {
+            val currentMetrics = locationMetrics as LocationMetrics
+            res.add(LocationMetrics(
+                locationName = currentMetrics.locationName ?: locationFromCache?.name,
+                latitude = currentMetrics.latitude,
+                longitude = currentMetrics.longitude,
+            ))
         }
 
         return res

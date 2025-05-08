@@ -6,6 +6,7 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeGroup
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthCondition
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.TastePreference
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherSeason
 
@@ -23,6 +24,7 @@ class GetMetricsStringUtilUseCase(
             is HobbiesActivity -> metricsStringUtilGateway.hobbiesActivityDisplayName(objectInput)
             is WeatherCondition -> metricsStringUtilGateway.weatherConditionDisplayName(objectInput)
             is HealthCondition -> metricsStringUtilGateway.healthConditionDisplayName(objectInput)
+            is TastePreference -> metricsStringUtilGateway.tasteDisplayName(objectInput)
             else -> ""
         }
     }

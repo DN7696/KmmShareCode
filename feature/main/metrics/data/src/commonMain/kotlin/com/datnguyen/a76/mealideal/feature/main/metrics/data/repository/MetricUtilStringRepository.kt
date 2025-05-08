@@ -13,6 +13,7 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.Heal
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.history.EatingHistoryMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.HobbiesMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.TastePreference
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.location.LocationMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherMetrics
@@ -126,4 +127,16 @@ class MetricUtilStringRepository(
         )
     }
 
+    override fun tasteDisplayName(tastePreference: TastePreference): String {
+        return nativeCall.getString(
+            when(tastePreference) {
+                TastePreference.SWEET -> SharedRes.strings.taste_sweet
+                TastePreference.SALTY -> SharedRes.strings.taste_salty
+                TastePreference.SPICY -> SharedRes.strings.taste_spicy
+                TastePreference.SOUR -> SharedRes.strings.taste_sour
+                TastePreference.BITTER -> SharedRes.strings.taste_bitter
+                TastePreference.BLAND -> SharedRes.strings.taste_bland
+            }.desc()
+        )
+    }
 }

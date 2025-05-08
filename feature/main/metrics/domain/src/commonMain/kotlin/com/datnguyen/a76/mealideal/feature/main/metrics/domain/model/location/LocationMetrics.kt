@@ -68,6 +68,10 @@ data class LocationMetrics(
         }
     }
 
+    fun getCurrentLocationDisplayPrompt(): String {
+        return locationName ?: approximateLocation ?: ""
+    }
+
     /**
      * Tính khoảng cách đến một vị trí khác (theo km)
      */

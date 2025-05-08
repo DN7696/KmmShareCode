@@ -9,6 +9,7 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.Gend
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.history.EatingHistoryMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.HobbiesMetrics
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.location.LocationMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetMetricsStringUtilUseCase
 import dev.icerock.moko.resources.format
 
@@ -51,6 +52,11 @@ class MetricPromptRepository(
                                 it.activities.joinToString("-") { condition ->
                                     getMetricsStringUtilUseCase(condition)
                                 }
+                            })",
+                            "(${
+                                it.tastePreferences.joinToString("-") { condition ->
+                                    getMetricsStringUtilUseCase(condition)
+                                }
                             })"
                         )
                     )
@@ -63,9 +69,13 @@ class MetricPromptRepository(
                             })"
                         )
                     )
-//        is LocationMetrics -> SharedRes.strings.prompt_location.format(
-//            metric.region, metric.country
-//        )
+
+                    is LocationMetrics -> mokoResByNativeCall.getString(
+                        SharedRes.strings.prompt_location.format(
+                            "Việt Nam", it.getCurrentLocationDisplayPrompt()
+                        )
+                    )
+
 //        is WeatherMetrics -> SharedRes.strings.prompt_weather.format(
 //            metric.weatherSeason.displayName,
 //            metric.weatherCondition.displayName,

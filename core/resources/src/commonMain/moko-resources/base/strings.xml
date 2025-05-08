@@ -155,6 +155,15 @@
     <string name="metric_hobby_camping">Camping</string>
     <string name="metric_hobby_martial_arts">Martial Arts</string>
 
+    <string name="hobbies_activity">Activities</string>
+    <string name="hobbies_taste">Tastes</string>
+    <string name="taste_sweet">Sweet</string>
+    <string name="taste_salty">Salty</string>
+    <string name="taste_spicy">Spicy</string>
+    <string name="taste_sour">Sour</string>
+    <string name="taste_bitter">Bitter</string>
+    <string name="taste_bland">Bland</string>
+
     <string name="season_spring">Mùa xuân</string>
     <string name="season_summer">Mùa hè</string>
     <string name="season_autumn">Mùa thu</string>
@@ -192,8 +201,8 @@
     <string name="prompt_eating_history">Recent meals: %s</string>
     <string name="prompt_gender">Gender: %s</string>
     <string name="prompt_health">Health conditions: %s</string>
-    <string name="prompt_hobbies">Hobbies: %s</string>
-    <string name="prompt_location">Region: %s, Country: %s</string>
+    <string name="prompt_hobbies">Hobbies: %s, Tastes: %s</string>
+    <string name="prompt_location">Nationality: %s, Region: %s (If the user's region is different from where they were born, 2 items can be suggested: 1 item will still be suitable according to the nationality criteria, 1 item will be according to the current location where they live, If nationality and living area are the same, suggest only 1 dish.)</string>
     <string name="prompt_weather">Current season: %s, Weather: %s, Temperature: %s°C, Humidity: %s%, Current time is: %s</string>
     <string name="final_structured_prompt">
         Based on the following user information: %s
@@ -206,7 +215,7 @@
         "type": "BREAKFAST|LUNCH|DINNER|SNACK",
         "imageUrl": "Image URL (leave blank if not available)",
         "description": "Short description of the dish",
-        "matchReason": "Reason why this dish is suitable (Do not mention location/geography)"
+        "matchReason": "Reason why this dish is suitable (No need to give reasons about their geography or location but use this information to suggest dishes.)"
         }
 
         . ONLY RETURN JSON, no extra text.

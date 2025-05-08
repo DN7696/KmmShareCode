@@ -41,6 +41,7 @@ class MealRecommendationRepository(
             val x = getMetricsPromptUseCase(metrics)
             println("gargadrg ${getMealRecommendationPrompt(x)}")
             database.mealRecommendationQueries.getRecommendationByMetricsHash(metricsHash, now)
+
                 .executeAsOneOrNull()
                 ?.let { row ->
                     val nutrition = if (row.caloriesGoal != null) {
@@ -184,8 +185,8 @@ class MealRecommendationRepository(
     fun createStructuredPrompt(): String {
         return """
   
-    - Là người việt nam -> -> check location promt
-    - Ở khu vực miền trung việt nam -> check location promt
+    - Là người việt nam -> 
+    - Ở thành phố Hồ chí mình, khu vực miền nam việt nam 
     - Hiện tại dang la mùa dong -> check weather promt
     - Đang la buổi tối -> cai nay check trong WeatherApiResponse xem co khong
     """

@@ -5,6 +5,7 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeGroup
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.health.HealthCondition
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.hobbies.TastePreference
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherSeason
 
@@ -16,4 +17,5 @@ interface MetricsStringUtilGateway {
     fun hobbiesActivityDisplayName(hobbiesActivity: HobbiesActivity): String
     fun weatherConditionDisplayName(weatherCondition: WeatherCondition): String
     fun weatherSeasonDisplayName(weatherSeason: WeatherSeason): String
+    fun tasteDisplayName(tastePreference: TastePreference): String
 }

@@ -74,53 +74,49 @@ class PermissionScreen: IPermissionScreen {
         val showPermissionUI by appPermissionViewModel.showPermissionUI.collectAsState()
 
         Box(modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)) {
-            KeyboardAwareScreen {
-                SafeArea {
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        AnimatedVisibility(
-                            visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
-                            enter = fadeIn(),
-                            exit = fadeOut()
-                        ) {
-                            LaunchedEffect(Unit) {
-                                navController.onGoToOnboarding()
+            Box(modifier = Modifier.fillMaxSize()) {
+                AnimatedVisibility(
+                    visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    LaunchedEffect(Unit) {
+                        navController.onGoToOnboarding()
+                    }
+                }
+
+                AnimatedVisibility(
+                    visible = showPermissionUI == true,
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    RequestPermissionScreen(
+                        onRequestPermissions = {
+                            appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION)
+                            appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
+                        },
+                        onSkip = {
+                            appPermissionViewModel.onPermissionDialogCancel()
+                        }
+                    )
+                }
+
+                if (showPermissionDialog == true && showPermissionUI != true) {
+                    AlertDialog(
+                        onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
+                        title = { Text(appString(SharedRes.strings.permission_dialog_title)) },
+                        text = { Text(appString(SharedRes.strings.permission_dialog_text)) },
+                        confirmButton = {
+                            TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
+                                Text(appString(SharedRes.strings.permission_dialog_confirm))
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
+                                Text(appString(SharedRes.strings.permission_dialog_cancel))
                             }
                         }
-
-                        AnimatedVisibility(
-                            visible = showPermissionUI == true,
-                            enter = fadeIn(),
-                            exit = fadeOut()
-                        ) {
-                            RequestPermissionScreen(
-                                onRequestPermissions = {
-                                    appPermissionViewModel.provideOrRequestPermission(Permission.REMOTE_NOTIFICATION)
-                                    appPermissionViewModel.provideOrRequestPermission(Permission.LOCATION)
-                                },
-                                onSkip = {
-                                    appPermissionViewModel.onPermissionDialogCancel()
-                                }
-                            )
-                        }
-
-                        if (showPermissionDialog == true && showPermissionUI != true) {
-                            AlertDialog(
-                                onDismissRequest = { appPermissionViewModel.onPermissionDialogCancel() },
-                                title = { Text(appString(SharedRes.strings.permission_dialog_title)) },
-                                text = { Text(appString(SharedRes.strings.permission_dialog_text)) },
-                                confirmButton = {
-                                    TextButton(onClick = { appPermissionViewModel.onPermissionDialogConfirm() }) {
-                                        Text(appString(SharedRes.strings.permission_dialog_confirm))
-                                    }
-                                },
-                                dismissButton = {
-                                    TextButton(onClick = { appPermissionViewModel.onPermissionDialogCancel() }) {
-                                        Text(appString(SharedRes.strings.permission_dialog_cancel))
-                                    }
-                                }
-                            )
-                        }
-                    }
+                    )
                 }
             }
         }

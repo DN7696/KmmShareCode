@@ -10,13 +10,19 @@ import kotlinx.serialization.Serializable
 data class HobbiesMetrics(
     var activities: List<HobbiesActivity> = emptyList(),
     var customActivities: List<String> = emptyList(),
+    var tastePreferences: List<TastePreference> = emptyList(),
+    var customTastePreferences: List<TastePreference> = emptyList(),
     @SerialName("HobbiesType")
     override val type: MetricType = MetricType.Hobbies
 ) : MetricData() {
-    override fun isMetricHasSetting(): Boolean = activities.isNotEmpty() || customActivities.isNotEmpty()
+    override fun isMetricHasSetting(): Boolean =
+        activities.isNotEmpty() || customActivities.isNotEmpty() ||
+                tastePreferences.isNotEmpty() || customTastePreferences.isNotEmpty()
 
     override fun clearMetricSetting() {
         activities = emptyList()
         customActivities = emptyList()
+        tastePreferences = emptyList()
+        customTastePreferences = emptyList()
     }
 }
