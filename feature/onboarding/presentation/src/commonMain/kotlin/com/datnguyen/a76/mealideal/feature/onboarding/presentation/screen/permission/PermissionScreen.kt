@@ -21,11 +21,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.KeyboardAwareScreen
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.RequestPermissionScreen
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SafeArea
-import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IPermissionScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigator
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
@@ -37,8 +33,6 @@ import dev.icerock.moko.permissions.compose.PermissionsControllerFactory
 import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
 import dev.icerock.moko.permissions.location.LOCATION
 import dev.icerock.moko.permissions.notifications.REMOTE_NOTIFICATION
-import kotlinx.coroutines.delay
-import org.koin.compose.koinInject
 
 class PermissionScreen: IPermissionScreen {
 
@@ -81,7 +75,7 @@ class PermissionScreen: IPermissionScreen {
                     exit = fadeOut()
                 ) {
                     LaunchedEffect(Unit) {
-                        navController.onGoToOnboarding()
+                        navController.onGoToCountry()
                     }
                 }
 

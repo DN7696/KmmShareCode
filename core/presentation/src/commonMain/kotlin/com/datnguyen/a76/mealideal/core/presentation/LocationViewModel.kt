@@ -52,7 +52,6 @@ class LocationViewModel(
             val geocoder = Geocoder()
             val geo = geocoder.placeOrNull(location.coordinates.latitude, location.coordinates.longitude)
             _locationAddress.value = "${geo?.street} - ${geo?.country}"
-            print("gargadrg dddd -- ${_locationServiceEnable.value}")
             saveCurrentLocationToCacheUseCase.invoke(
                 UserCoreLocation(
                     lat = location.coordinates.latitude,

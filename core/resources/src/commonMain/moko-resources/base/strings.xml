@@ -4,7 +4,7 @@
     <string name="app_name">My App</string>
     <string name="welcome_message">Welcome to the app!</string>
     <string name="empty_default_string" />
-
+    <string name="current_language">en</string>
     <!--    Error -->
     <string name="error_common">Unknown error occurred. Please try again later.</string>
     <string name="error_network">Network error. Please check your connection.</string>
@@ -121,12 +121,12 @@
     <string name="metric_gender_female">Female</string>
     <string name="metric_gender_other">Other</string>
 
-    <string name="metric_age_child">Children (5-12 years)</string>
-    <string name="metric_age_teenager">Teenager (13-19 years)</string>
-    <string name="metric_young_adult">Young Adult (20-35 years)</string>
-    <string name="metric_age_adult">Adult (36-50 years)</string>
-    <string name="metric_age_middle">Middle-aged (51-65 years)</string>
-    <string name="metric_age_senior">Senior (65+ years)</string>
+    <string name="metric_age_child">5-12 years</string>
+    <string name="metric_age_teenager">13-19 years</string>
+    <string name="metric_young_adult">20-35 years</string>
+    <string name="metric_age_adult">36-50 years</string>
+    <string name="metric_age_middle">51-65 years</string>
+    <string name="metric_age_senior">65+ years</string>
 
     <string name="metric_health_add_condition">Add your health condition</string>
     <string name="metric_health_obesity">Obesity</string>
@@ -164,23 +164,25 @@
     <string name="taste_bitter">Bitter</string>
     <string name="taste_bland">Bland</string>
 
-    <string name="season_spring">Mùa xuân</string>
-    <string name="season_summer">Mùa hè</string>
-    <string name="season_autumn">Mùa thu</string>
-    <string name="season_winter">Mùa đông</string>
-    <string name="season_rainy">Mùa mưa</string>
-    <string name="season_dry">Mùa khô</string>
+    <string name="season_spring">Spring</string>
+    <string name="season_summer">Summer</string>
+    <string name="season_autumn">Autumn</string>
+    <string name="season_winter">Winter</string>
+    <string name="season_rainy">Rainy Season</string>
+    <string name="season_dry">Dry Season</string>
 
-    <string name="weather_sunny">Nắng</string>
-    <string name="weather_partly_cloudy">Có mây</string>
-    <string name="weather_cloudy">Nhiều mây</string>
-    <string name="weather_rainy">Mưa</string>
-    <string name="weather_stormy">Bão</string>
-    <string name="weather_snowy">Tuyết</string>
-    <string name="weather_foggy">Sương mù</string>
-    <string name="weather_windy">Gió lớn</string>
+    <string name="weather_sunny">Sunny</string>
+    <string name="weather_partly_cloudy">Partly Cloudy</string>
+    <string name="weather_cloudy">Cloudy</string>
+    <string name="weather_rainy">Rainy</string>
+    <string name="weather_stormy">Stormy</string>
+    <string name="weather_snowy">Snowy</string>
+    <string name="weather_foggy">Foggy</string>
+    <string name="weather_windy">Windy</string>
 
     <!-- Location -->
+    <string name="search_countries">Search countries...</string>
+    <string name="select_country_title">Select Your Country</string>
     <string name="location_description">Your location helps us suggest more accurate dishes based on local cuisine and availability. We only use this information for food recommendations and nothing else.</string>
     <string name="location_input_hint">Enter your approximate location</string>
     <string name="location_manual_description">Don\'t want to share exact location? You can type your area instead</string>
@@ -203,7 +205,7 @@
     <string name="prompt_health">Health conditions: %s</string>
     <string name="prompt_hobbies">Hobbies: %s, Tastes: %s</string>
     <string name="prompt_location">Nationality: %s, Region: %s (If the user's region is different from where they were born, 2 items can be suggested: 1 item will still be suitable according to the nationality criteria, 1 item will be according to the current location where they live, If nationality and living area are the same, suggest only 1 dish.)</string>
-    <string name="prompt_weather">Current season: %s, Weather: %s, Temperature: %s°C, Humidity: %s%, Current time is: %s</string>
+    <string name="prompt_weather">Current season: %s, Weather: %s, Temperature: %s°C, Humidity: %s, Current time is: %s</string>
     <string name="final_structured_prompt">
         Based on the following user information: %s
 
@@ -218,6 +220,6 @@
         "matchReason": "Reason why this dish is suitable (No need to give reasons about their geography or location but use this information to suggest dishes.)"
         }
 
-        . ONLY RETURN JSON, no extra text.
+        . ONLY RETURN JSON, no extra text. Return result in English.
     </string>
 </resources>

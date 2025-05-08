@@ -7,6 +7,7 @@ import com.arkivanov.decompose.router.stack.childStack
 import com.arkivanov.decompose.router.stack.pushNew
 import com.arkivanov.decompose.value.Value
 import com.datnguyen.a76.mealideal.core.navigation.IAppNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.ICountryNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IIntroductionNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigatorFactory
@@ -20,13 +21,16 @@ interface IOnBoardingStackHost {
     sealed interface StackItem {
 
         @Serializable
-        data object Onboarding : StackItem
+        data class Onboarding(val countryName: String) : StackItem
 
         @Serializable
         data object Introduction : StackItem
 
         @Serializable
         data object Permission : StackItem
+
+        @Serializable
+        data object Country : StackItem
     }
 }
 
@@ -54,22 +58,30 @@ class DefaultOnboardingStackHost(
         val onBoardingScreenNavigatorFactory = getKoin().get<IOnboardingNavigatorFactory>()
         val permissionScreenNavigatorFactory = getKoin().get<IPermissionNavigatorFactory>()
         val introductionScreenNavigatorFactory = getKoin().get<IIntroductionNavigatorFactory>()
+        val countryScreenNavigatorFactory = getKoin().get<ICountryNavigatorFactory>()
 
         return when (stackItem) {
-            IOnBoardingStackHost.StackItem.Onboarding -> onBoardingScreenNavigatorFactory.getScreenNavigator(
+            is IOnBoardingStackHost.StackItem.Onboarding -> onBoardingScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
-                onGoToMain = {  }
+                onGoToMain = {  },
+                countryName = stackItem.countryName
             )
             IOnBoardingStackHost.StackItem.Permission -> permissionScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
-                onGoToOnboarding = {
-                    stackNavSource.pushNew(IOnBoardingStackHost.StackItem.Onboarding)
+                onGoToCountry = {
+                    stackNavSource.pushNew(IOnBoardingStackHost.StackItem.Country)
                 }
             )
             IOnBoardingStackHost.StackItem.Introduction -> introductionScreenNavigatorFactory.getScreenNavigator(
                 componentContext = componentContext,
                 onGoToPermissionScreen = {
                     stackNavSource.pushNew(IOnBoardingStackHost.StackItem.Permission)
+                }
+            )
+            IOnBoardingStackHost.StackItem.Country -> countryScreenNavigatorFactory.getScreenNavigator(
+                componentContext = componentContext,
+                onGoToOnboardingScreen = { countryName ->
+                    stackNavSource.pushNew(IOnBoardingStackHost.StackItem.Onboarding(countryName))
                 }
             )
         }

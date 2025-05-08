@@ -1,5 +1,6 @@
 package com.datnguyen.a76.mealideal.core.data.utils
 
+import dev.icerock.moko.resources.FileResource
 import dev.icerock.moko.resources.desc.StringDesc
 
 /**
@@ -9,4 +10,5 @@ import dev.icerock.moko.resources.desc.StringDesc
  */
 expect class MokoResByNativeCall {
     fun getString(stringDesc: StringDesc): String
+    fun getFileAsText(fileResource: FileResource): String
 }

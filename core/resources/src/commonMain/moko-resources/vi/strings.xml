@@ -4,6 +4,7 @@
     <string name="app_name">Ứng dụng của tôi</string>
     <string name="welcome_message">Chào mừng đến với ứng dụng!</string>
     <string name="new_mes">Đây là mes mới</string>
+    <string name="current_language">vi</string>
 
     <!--    Error-->
     <string name="error_common">Đã xảy ra lỗi. Vui lòng thử lại sau.</string>
@@ -130,12 +131,12 @@
     <string name="metric_gender_female">Nữ</string>
     <string name="metric_gender_other">Khác</string>
 
-    <string name="metric_age_child">Trẻ em (5-12 tuổi)</string>
-    <string name="metric_age_teenager">Thiếu niên (13-19 tuổi)</string>
-    <string name="metric_young_adult">Thanh niên (20-35 tuổi)</string>
-    <string name="metric_age_adult">Trung niên (36-50 tuổi)</string>
-    <string name="metric_age_middle">Trung cao niên (51-65 tuổi)</string>
-    <string name="metric_age_senior">Cao niên (65+ tuổi)</string>
+    <string name="metric_age_child">5-12 tuổi</string>
+    <string name="metric_age_teenager">13-19 tuổi</string>
+    <string name="metric_young_adult">20-35 tuổi</string>
+    <string name="metric_age_adult">36-50 tuổi</string>
+    <string name="metric_age_middle">51-65 tuổi</string>
+    <string name="metric_age_senior">65+ tuổi</string>
 
     <string name="metric_health_add_condition">Thêm vấn đề sức khỏe khác</string>
     <string name="metric_health_obesity">Béo phì</string>
@@ -189,12 +190,16 @@
     <string name="weather_windy">Gió lớn</string>
 
     <!-- Location -->
-    <string name="location_description">Vị trí của bạn giúp chúng tôi gợi ý món ăn cFahính xác hơn dựa trên ẩm thực và khả năng có sẵn trong khu vực. Chúng tôi chỉ sử dụng thông tin này để gợi ý món ăn và không dùng vào bất kì mục đích nào khác.</string>
+    <string name="search_countries">Tìm kiếm quốc gia...</string>
+    <string name="select_country_title">Chọn Quốc Gia Của Bạn</string>
+    <string name="location_description">Vị trí của bạn giúp chúng tôi gợi ý món ăn chính xác hơn dựa trên ẩm thực và khả năng có sẵn trong khu vực. Chúng tôi chỉ sử dụng thông tin này để gợi ý món ăn và không dùng vào bất kì mục đích nào khác.</string>
     <string name="location_input_hint">Nhập vị trí gần đúng của bạn</string>
     <string name="location_manual_description">Không muốn chia sẻ vị trí chính xác? Bạn có thể nhập khu vực gần đúng của mình</string>
     <string name="location_permission_title">Chia sẻ vị trí</string>
     <string name="current_location_title">Vị trí hiện tại</string>
     <string name="empty_location_title">Không có thông tin vị trí</string>
+    <string name="search_countries">Tìm kiếm quốc gia...</string>
+    <string name="select_country_title">Chọn Quốc Gia Của Bạn</string>
 
     <!-- Location Guide -->
     <string name="location_guide_title">Để bật dịch vụ vị trí, vui lòng làm theo các bước sau:</string>
@@ -211,7 +216,7 @@
     <string name="prompt_health">Tình trạng sức khỏe: %s</string>
     <string name="prompt_hobbies">Sở thích: %s, Khẩu vị ăn: %s</string>
     <string name="prompt_location">Là người: %s, Khu vực: %s (Nếu khu vực của người dùng ở khác với nơi họ sinh ra, có thể đề xuất 2 món: 1 món vẫn là phù hợp theo tiêu chí quốc tịch, 1 món sẽ là theo địa điểm hiện tại nơi họ sống. Còn nếu quốc tịch và khu vực sống đang giống nhau thì đề xuất 1 món thôi)</string>
-    <string name="prompt_weather">Mùa hiện tại: %s, Thời tiết: %s, Nhiệt độ: %s°C, Độ ẩm: %s%, Thời gian đang là: %s</string>
+    <string name="prompt_weather">Mùa hiện tại: %s, Thời tiết: %s, Nhiệt độ: %s°C, Độ ẩm: %s, Thời gian đang là: %s</string>
     <string name="final_structured_prompt">
         Dựa trên thông tin sau đây của người dùng: %s
 
@@ -226,6 +231,6 @@
         "matchReason": "Lý do tại sao món ăn này phù hợp (Không cần nói lý do về địa lý hay vị trí của họ nhưng hãy dựa trên thông tin này để đề xuất món ăn.)"
         }
 
-        . CHỈ TRẢ VỀ JSON, không kèm theo text nào khác.
+        . CHỈ TRẢ VỀ JSON, không kèm theo text nào khác. Trả về kết quả bằng Tiếng Việt.
     </string>
 </resources>

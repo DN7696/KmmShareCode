@@ -13,5 +13,10 @@ data class WeatherMetrics(
     val weatherCondition: WeatherCondition? = null,
     @SerialName("WeatherType")
     override val type: MetricType = MetricType.Weather
-) : MetricData()
+) : MetricData() {
+    override fun isMetricHasSetting(): Boolean {
+        // Will fill in ByWeatherMetricsRepository if empty
+        return true
+    }
+}
 

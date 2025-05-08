@@ -99,6 +99,8 @@ class OnboardingScreen : IOnboardingScreen {
             }
         }
 
+        // Access country name from navController
+        val countryName = navController.countryName
 
         if (showExplainDialog) {
             CommonDialog(
@@ -112,7 +114,7 @@ class OnboardingScreen : IOnboardingScreen {
                 messageId = SharedRes.strings.metric_warning,
                 onDismiss = { showSkipWarningDialog = false },
                 onConfirm = {
-                    viewModel.completeOnboarding()
+                    viewModel.completeOnboarding(countryName)
                 }
             )
         }
@@ -131,6 +133,7 @@ class OnboardingScreen : IOnboardingScreen {
                     Column(
                         modifier = Modifier.fillMaxSize().padding(top = 48.dp)
                     ) {
+
                         LazyVerticalGrid(
                             columns = GridCells.Fixed(2),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -164,7 +167,7 @@ class OnboardingScreen : IOnboardingScreen {
 
                     PrimaryButton(
                         text = appString(SharedRes.strings.onboarding_continue_button),
-                        onClick = { viewModel.completeOnboarding() },
+                        onClick = { viewModel.completeOnboarding(countryName) },
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .padding(16.dp)

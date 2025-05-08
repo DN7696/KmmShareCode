@@ -7,6 +7,7 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboar
 class OnboardingNavigator(
     componentContext: ComponentContext,
     private val onGoToMainAction: () -> Unit,
+    override val countryName: String
 ) : IOnboardingNavigator, ComponentContext by componentContext {
     override fun onGoToMain() = onGoToMainAction()
 }
@@ -14,8 +15,9 @@ class OnboardingNavigator(
 class OnboardingNavigatorFactory : IOnboardingNavigatorFactory {
     override fun getScreenNavigator(
         componentContext: ComponentContext,
-        onGoToMain: () -> Unit
+        onGoToMain: () -> Unit,
+        countryName: String
     ): IOnboardingNavigator {
-        return OnboardingNavigator(componentContext, onGoToMain)
+        return OnboardingNavigator(componentContext, onGoToMain, countryName)
     }
 }

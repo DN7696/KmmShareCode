@@ -181,15 +181,4 @@ class MealRecommendationRepository(
         val userInfo = metricPrompts.joinToString("-")
         return mokoResByNativeCall.getString(SharedRes.strings.final_structured_prompt.format(userInfo))
     }
-
-    fun createStructuredPrompt(): String {
-        return """
-  
-    - Là người việt nam -> 
-    - Ở thành phố Hồ chí mình, khu vực miền nam việt nam 
-    - Hiện tại dang la mùa dong -> check weather promt
-    - Đang la buổi tối -> cai nay check trong WeatherApiResponse xem co khong
-    """
-    }
-
 }

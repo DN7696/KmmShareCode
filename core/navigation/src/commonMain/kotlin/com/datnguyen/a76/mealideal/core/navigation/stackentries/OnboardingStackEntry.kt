@@ -9,11 +9,13 @@ import com.datnguyen.a76.mealideal.core.navigation.stackhost.IAuthStackHost
 import com.arkivanov.decompose.extensions.compose.stack.Children
 import com.arkivanov.decompose.extensions.compose.stack.animation.slide
 import com.arkivanov.decompose.extensions.compose.stack.animation.stackAnimation
+import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.ICountryScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IIntroductionScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IOnboardingScreen
 import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IPermissionScreen
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigator
+import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.ICountryNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IIntroductionNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigator
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigator
@@ -28,6 +30,7 @@ fun OnboardingStackEntry(
     val onboardingScreen: IOnboardingScreen = koinInject()
     val permissionScreen: IPermissionScreen = koinInject()
     val introductionScreen: IIntroductionScreen = koinInject()
+    val countryScreen: ICountryScreen = koinInject()
 
     Children(
         stack = component.stackNavObservable,
@@ -44,6 +47,10 @@ fun OnboardingStackEntry(
                 modifier = Modifier.fillMaxSize(),
             )
             is IPermissionNavigator -> permissionScreen.getScreen(
+                navController = childController,
+                modifier = Modifier.fillMaxSize(),
+            )
+            is ICountryNavigator -> countryScreen.getScreen(
                 navController = childController,
                 modifier = Modifier.fillMaxSize(),
             )

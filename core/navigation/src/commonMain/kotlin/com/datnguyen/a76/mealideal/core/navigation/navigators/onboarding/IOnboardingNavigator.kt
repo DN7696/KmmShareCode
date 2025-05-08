@@ -6,11 +6,13 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigat
 
 interface IOnboardingNavigator : IAppNavigator {
     fun onGoToMain()
+    val countryName: String
 }
 
 interface IOnboardingNavigatorFactory {
     fun getScreenNavigator(
         componentContext: ComponentContext,
-        onGoToMain: () -> Unit
+        onGoToMain: () -> Unit,
+        countryName: String
     ): IOnboardingNavigator
 }

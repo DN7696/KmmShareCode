@@ -153,14 +153,14 @@ class OnboardingViewModel(
         }
     }
 
-    fun completeOnboarding() {
+    fun completeOnboarding(currentCountry: String) {
         state.value.doOnSuccessState { currentState ->
 
             val currentMetricSetting = currentState.data.availableMetrics.map { it.metricData }.filter {
                 it.isMetricHasSetting()
             }
             appResultExecute(
-                { onboardingUseCase(currentMetricSetting)
+                { onboardingUseCase(currentMetricSetting, currentCountry)
                 },
                 onSuccess = {
                     onboardingStateFactory.setOnboarded(true)
