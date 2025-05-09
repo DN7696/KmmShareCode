@@ -79,11 +79,10 @@ class MetricPromptRepository(
 
                     is WeatherMetrics -> mokoResByNativeCall.getString(
                         SharedRes.strings.prompt_weather.format(
-                            "${getMetricsStringUtilUseCase(it.weatherSeason)}",
-                            "${getMetricsStringUtilUseCase(it.weatherCondition)}",
+                            getMetricsStringUtilUseCase(it.weatherSeason),
+                            getMetricsStringUtilUseCase(it.weatherCondition),
                             "${it.temperature}",
-                            "${it.humidity}",
-                            "Buooir toi"
+                            getMetricsStringUtilUseCase(it.mealType)
                         )
                     )
 

@@ -15,7 +15,6 @@ fun interface IOnboardingUseCase : suspend (List<MetricData>, String) -> AppResu
 class OnboardingUseCase(
     private val onboardingGateway: OnboardingGateway,
     private val saveUserMetricsUseCase: ISaveUserMetricsUseCase,
-    private val getCurrentLocationFromCacheUseCase: IGetCurrentLocationFromCacheUseCase,
 ) : IOnboardingUseCase {
     override suspend fun invoke(
         selectedMetrics: List<MetricData>,
@@ -27,48 +26,28 @@ class OnboardingUseCase(
             )
         )
         return saveUserMetricsUseCase.invoke(
-            autoFillLocationMetricsIfPossible(
+            autoFillLocationAndWeatherMetrics(
                 selectedMetrics,
                 currentCountry
             )
         )
     }
 
-    private fun autoFillLocationMetricsIfPossible(
+    private fun autoFillLocationAndWeatherMetrics(
         selectedMetrics: List<MetricData>,
         currentCountry: String
     ): List<MetricData> {
         val res = mutableListOf<MetricData>().apply {
             addAll(selectedMetrics)
         }
-        var locationMetrics = selectedMetrics.firstOrNull { it.type == MetricType.Location }
-        val locationFromCache = getCurrentLocationFromCacheUseCase()
-
+        val locationMetrics = selectedMetrics.firstOrNull { it.type == MetricType.Location }
         if (locationMetrics == null) {
-            locationFromCache?.let {
-                locationMetrics = LocationMetrics(
-                    country = currentCountry,
-                    locationName = locationFromCache.name,
-                    latitude = locationFromCache.lat ?: 0.0,
-                    longitude = locationFromCache.long ?: 0.0,
-                )
-                res.add(locationMetrics)
-            }
+            res.add(LocationMetrics(country = currentCountry))
         } else {
             val currentMetrics = locationMetrics as LocationMetrics
-            locationMetrics = LocationMetrics(
-                country = currentCountry,
-                locationName = currentMetrics.locationName ?: locationFromCache?.name,
-                latitude = currentMetrics.latitude,
-                longitude = currentMetrics.longitude,
-            )
-            res.add(locationMetrics)
+            res.add(currentMetrics.copy(country = currentCountry))
         }
-
-        locationMetrics?.let {
-            res.add(WeatherMetrics())
-        }
-
+        res.add(WeatherMetrics())
         return res
     }
 }

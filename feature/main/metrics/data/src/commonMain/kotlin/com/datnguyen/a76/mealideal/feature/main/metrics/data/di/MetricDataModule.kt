@@ -29,13 +29,13 @@ val provideMetricsDataModule = module {
         ByHobbiesMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("weather")) {
-        ByWeatherMetricsRepository(get(), get(), get(), get(), get())
+        ByWeatherMetricsRepository(get(), get(), get(), get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("meal_history")) {
         ByMealHistoryMetricsRepository(get(), get(), get())
     }
     factory<MetricSourceGateway>(qualifier = named("location")) {
-        ByLocationMetricsRepository(get(), get(), get())
+        ByLocationMetricsRepository(get(), get(), get(), get())
     }
 
     factory<MetricsPromptGateway> {

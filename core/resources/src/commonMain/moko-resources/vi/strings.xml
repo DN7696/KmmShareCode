@@ -189,6 +189,11 @@
     <string name="weather_foggy">Sương mù</string>
     <string name="weather_windy">Gió lớn</string>
 
+    <string name="meal_breakfast">Bữa sáng</string>
+    <string name="meal_lunch">Bữa trưa</string>
+    <string name="meal_dinner">Bữa tối</string>
+    <string name="meal_snack">Bữa phụ</string>
+
     <!-- Location -->
     <string name="search_countries">Tìm kiếm quốc gia...</string>
     <string name="select_country_title">Chọn Quốc Gia Của Bạn</string>
@@ -210,27 +215,27 @@
     <string name="location_guide_step_5">5. Chọn \'Khi sử dụng ứng dụng\' hoặc \'Luôn luôn\'</string>
 
     <!-- Prompt -->
-    <string name="prompt_age">Tuổi: %s</string>
-    <string name="prompt_eating_history">Lịch sử ăn uống gần đây: %s</string>
-    <string name="prompt_gender">Giới tính: %s</string>
-    <string name="prompt_health">Tình trạng sức khỏe: %s</string>
-    <string name="prompt_hobbies">Sở thích: %s, Khẩu vị ăn: %s</string>
-    <string name="prompt_location">Là người: %s, Khu vực: %s (Nếu khu vực của người dùng ở khác với nơi họ sinh ra, có thể đề xuất 2 món: 1 món vẫn là phù hợp theo tiêu chí quốc tịch, 1 món sẽ là theo địa điểm hiện tại nơi họ sống. Còn nếu quốc tịch và khu vực sống đang giống nhau thì đề xuất 1 món thôi)</string>
-    <string name="prompt_weather">Mùa hiện tại: %s, Thời tiết: %s, Nhiệt độ: %s°C, Độ ẩm: %s, Thời gian đang là: %s</string>
+    <string name="prompt_age">Tuổi: %s (Độ tuổi ảnh hưởng tới sở thích, Ví dụ trẻ em thích đồ ăn vặt, thanh niên thích đồ ăn giàu dinh dưỡng, ngươi già cần đồ ăn đảm bảo sức khỏe).</string>
+    <string name="prompt_eating_history">Lịch sử ăn uống gần đây: %s.</string>
+    <string name="prompt_gender">Giới tính: %s (Nữ thường có xu hướng ăn vặt nhiều hơn nam).</string>
+    <string name="prompt_health">Tình trạng sức khỏe: %s.</string>
+    <string name="prompt_hobbies">Sở thích: %s, Khẩu vị ăn: %s.</string>
+    <string name="prompt_location">Là người: %s, Khu vực: %s (Nếu khu vực của người dùng ở khác với nơi họ sinh ra, có thể đề xuất 2 món: 1 món vẫn là phù hợp theo tiêu chí quốc tịch, 1 món sẽ là theo địa điểm hiện tại nơi họ sống. Còn nếu quốc tịch và khu vực sống đang giống nhau thì đề xuất 1 món thôi).</string>
+    <string name="prompt_weather">Mùa hiện tại: %s, Thời tiết: %s, Nhiệt độ: %s°C, Thời gian đang là: %s.</string>
     <string name="final_structured_prompt">
         Dựa trên thông tin sau đây của người dùng: %s
 
-        . Hãy đề xuất một món ăn phù hợp.
+        .Hãy đề xuất một món ăn phù hợp.
 
-        . QUAN TRỌNG: Trả về kết quả CHÍNH XÁC theo định dạng JSON như sau:
+        .QUAN TRỌNG: Trả về kết quả CHÍNH XÁC theo định dạng JSON như sau:
         {
         "name": "Tên món ăn",
         "type": "BREAKFAST|LUNCH|DINNER|SNACK",
         "imageUrl": "URL hình ảnh (để trống nếu không có)",
         "description": "Mô tả ngắn gọn về món ăn",
-        "matchReason": "Lý do tại sao món ăn này phù hợp (Không cần nói lý do về địa lý hay vị trí của họ nhưng hãy dựa trên thông tin này để đề xuất món ăn.)"
+        "matchReason": "Lý do tại sao món ăn này phù hợp (Không cần nói lý do về địa lý hay vị trí của họ nhưng hãy dựa trên thông tin này để đề xuất món ăn. Lý do về thời tiết chỉ )"
         }
 
-        . CHỈ TRẢ VỀ JSON, không kèm theo text nào khác. Trả về kết quả bằng Tiếng Việt.
+        .CHỈ TRẢ VỀ JSON, không kèm theo text nào khác. Trả về kết quả bằng Tiếng Việt.
     </string>
 </resources>

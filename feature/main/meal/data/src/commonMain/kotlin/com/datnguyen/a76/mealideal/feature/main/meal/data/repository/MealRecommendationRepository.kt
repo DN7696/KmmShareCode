@@ -8,7 +8,7 @@ import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealGateway
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealRecommendationGateway
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.Meal
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.MealRecommendation
-import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.MealType
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetMetricsPromptUseCase
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.utils.MetricsHashUtil
@@ -34,83 +34,89 @@ class MealRecommendationRepository(
     private val json = Json { ignoreUnknownKeys = true }
 
     override suspend fun getMealRecommendation(metrics: List<MetricData>): AppResult<MealRecommendation?> {
+        val x = getMetricsPromptUseCase(metrics)
+        println("gargadrg ${getMealRecommendationPrompt(x)}")
 
-        return withContext(Dispatchers.IO) {
-            val metricsHash = MetricsHashUtil.calculateMetricsHash(metrics)
-            val now = Clock.System.now().toEpochMilliseconds()
-            val x = getMetricsPromptUseCase(metrics)
-            println("gargadrg ${getMealRecommendationPrompt(x)}")
-            database.mealRecommendationQueries.getRecommendationByMetricsHash(metricsHash, now)
 
-                .executeAsOneOrNull()
-                ?.let { row ->
-                    val nutrition = if (row.caloriesGoal != null) {
-                        Nutrition(
-                            caloriesGoal = row.caloriesGoal?.toInt(),
-                            caloriesConsumed = row.caloriesConsumed?.toInt(),
-                            proteinGoal = row.proteinGoal?.toInt(),
-                            proteinConsumed = row.proteinConsumed?.toInt(),
-                            carbsGoal = row.carbsGoal?.toInt(),
-                            carbsConsumed = row.carbsConsumed?.toInt(),
-                            fatGoal = row.fatGoal?.toInt(),
-                            fatConsumed = row.fatConsumed?.toInt()
-                        )
-                    } else null
-
-                    val keywords = try {
-                        row.keywordsJson?.let { json.decodeFromString<List<String>>(it) }
-                            ?: emptyList()
-                    } catch (e: Exception) {
-                        emptyList()
-                    }
-
-                    val meal = Meal(
-                        id = row.id,
-                        name = row.name,
-                        imageUrl = row.imageUrl,
-                        type = row.type?.let { MealType.valueOf(it) },
-                        description = row.description,
-                        matchReason = row.matchReason,
-                        nutrition = nutrition,
-                        keywords = keywords
-                    )
-
-                    val originalMetrics = try {
-                        json.decodeFromString<List<MetricData>>(row.rawMetrics)
-                    } catch (e: Exception) {
-                        emptyList()
-                    }
-
-                    AppResult.Success(MealRecommendation(
-                        id = row.recommendationId,
-                        meal = meal,
-                        metrics = originalMetrics,
-                        score = row.score?.toFloat() ?: 1.0f,
-                        createdAt = row.createdAt ?: 0,
-                        expiresAt = row.expiresAt
-                    ))
-                } ?: AppResult.Success(null)
-//            return AppResult.Success(
-//                Meal(
-//                    imageUrl = "https://example.com/meal_image.jpg",
-//                    type = MealType.LUNCH,
-//                    name = "Cơm gà sốt nấm",
-//                    description = "Món cơm gà sốt nấm đậm đà, giàu protein và thơm ngon. Một bữa trưa lý tưởng cho ngày làm việc bận rộn.",
-//                    matchReason = "Phù hợp với mục tiêu tăng cơ, giảm mỡ của bạn",
-//                    nutrition = Nutrition(
-//                        caloriesGoal = 2000,
-//                        caloriesConsumed = 1350,
-//                        proteinGoal = 120,
-//                        proteinConsumed = 75,
-//                        carbsGoal = 250,
-//                        carbsConsumed = 180,
-//                        fatGoal = 60,
-//                        fatConsumed = 40
+//        return withContext(Dispatchers.IO) {
+//            val metricsHash = MetricsHashUtil.calculateMetricsHash(metrics)
+//            val now = Clock.System.now().toEpochMilliseconds()
+//            val x = getMetricsPromptUseCase(metrics)
+//            println("gargadrg ${getMealRecommendationPrompt(x)}")
+//            database.mealRecommendationQueries.getRecommendationByMetricsHash(metricsHash, now)
+//
+//                .executeAsOneOrNull()
+//                ?.let { row ->
+//                    val nutrition = if (row.caloriesGoal != null) {
+//                        Nutrition(
+//                            caloriesGoal = row.caloriesGoal?.toInt(),
+//                            caloriesConsumed = row.caloriesConsumed?.toInt(),
+//                            proteinGoal = row.proteinGoal?.toInt(),
+//                            proteinConsumed = row.proteinConsumed?.toInt(),
+//                            carbsGoal = row.carbsGoal?.toInt(),
+//                            carbsConsumed = row.carbsConsumed?.toInt(),
+//                            fatGoal = row.fatGoal?.toInt(),
+//                            fatConsumed = row.fatConsumed?.toInt()
+//                        )
+//                    } else null
+//
+//                    val keywords = try {
+//                        row.keywordsJson?.let { json.decodeFromString<List<String>>(it) }
+//                            ?: emptyList()
+//                    } catch (e: Exception) {
+//                        emptyList()
+//                    }
+//
+//                    val meal = Meal(
+//                        id = row.id,
+//                        name = row.name,
+//                        imageUrl = row.imageUrl,
+//                        type = row.type?.let { MealType.valueOf(it) },
+//                        description = row.description,
+//                        matchReason = row.matchReason,
+//                        nutrition = nutrition,
+//                        keywords = keywords
 //                    )
-//                )
-//            )
-        }
+//
+//                    val originalMetrics = try {
+//                        json.decodeFromString<List<MetricData>>(row.rawMetrics)
+//                    } catch (e: Exception) {
+//                        emptyList()
+//                    }
+//
+//                    AppResult.Success(MealRecommendation(
+//                        id = row.recommendationId,
+//                        meal = meal,
+//                        metrics = originalMetrics,
+//                        score = row.score?.toFloat() ?: 1.0f,
+//                        createdAt = row.createdAt ?: 0,
+//                        expiresAt = row.expiresAt
+//                    ))
+//                } ?: AppResult.Success(null)
+        return AppResult.Success(
+            MealRecommendation(
+                meal = Meal(
+                    imageUrl = "https://example.com/meal_image.jpg",
+                    type = MealType.LUNCH,
+                    name = "Cơm gà sốt nấm",
+                    description = "Món cơm gà sốt nấm đậm đà, giàu protein và thơm ngon. Một bữa trưa lý tưởng cho ngày làm việc bận rộn.",
+                    matchReason = "Phù hợp với mục tiêu tăng cơ, giảm mỡ của bạn",
+                    nutrition = Nutrition(
+                        caloriesGoal = 2000,
+                        caloriesConsumed = 1350,
+                        proteinGoal = 120,
+                        proteinConsumed = 75,
+                        carbsGoal = 250,
+                        carbsConsumed = 180,
+                        fatGoal = 60,
+                        fatConsumed = 40
+                    )
+                ),
+                metrics = emptyList()
+            )
+        )
     }
+
 
     @OptIn(ExperimentalUuidApi::class)
     override suspend fun saveRecommendation(
@@ -133,7 +139,7 @@ class MealRecommendationRepository(
             val nowMs = now.toEpochMilliseconds()
 
             // Set expiration (24 hours from now)
-            val expiresAt =  now.plus(1.days).toEpochMilliseconds()
+            val expiresAt = now.plus(1.days).toEpochMilliseconds()
 
             // Create recommendation ID
             val recommendationId = Uuid.random().toString()
@@ -179,6 +185,10 @@ class MealRecommendationRepository(
 
     private fun getMealRecommendationPrompt(metricPrompts: List<String>): String {
         val userInfo = metricPrompts.joinToString("-")
-        return mokoResByNativeCall.getString(SharedRes.strings.final_structured_prompt.format(userInfo))
+        return mokoResByNativeCall.getString(
+            SharedRes.strings.final_structured_prompt.format(
+                userInfo
+            )
+        )
     }
 }

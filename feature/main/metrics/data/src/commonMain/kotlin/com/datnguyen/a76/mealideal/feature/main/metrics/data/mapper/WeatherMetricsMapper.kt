@@ -1,9 +1,11 @@
 package com.datnguyen.a76.mealideal.feature.main.metrics.data.mapper
 
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.model.WeatherApiResponse
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherCondition
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherSeason
+import kotlinx.datetime.Clock
 
 /**
  * OpenWeatherApi Temp = Kelvin
@@ -14,7 +16,8 @@ fun WeatherApiResponse.toWeatherMetrics(): WeatherMetrics {
         temperature = (main.temp - 273.15).toFloat(),
         humidity = main.humidity.toFloat(),
         weatherSeason = determineWeatherSeason(main.temp),
-        weatherCondition = determineWeatherCondition(weather.firstOrNull()?.main)
+        weatherCondition = determineWeatherCondition(weather.firstOrNull()?.main),
+        mealType = MealType.getMealTypeFromTime()
     )
 }
 

@@ -4,7 +4,7 @@ import com.datnguyen.a76.db.AppDatabase
 import com.datnguyen.a76.mealideal.core.domain.result.mapResultToSuccessData
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealGateway
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.Meal
-import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.MealType
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.model.Nutrition
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.usecase.IGetNutritionUseCase
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.usecase.ISaveNutritionUseCase

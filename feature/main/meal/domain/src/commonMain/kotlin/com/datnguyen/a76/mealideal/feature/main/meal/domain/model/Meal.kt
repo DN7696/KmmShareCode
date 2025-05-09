@@ -1,5 +1,6 @@
 package com.datnguyen.a76.mealideal.feature.main.meal.domain.model
 
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.model.Nutrition
 
 import kotlinx.serialization.Serializable

@@ -4,6 +4,7 @@ import HobbiesActivity
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.gateway.MetricsStringUtilGateway
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeGroup
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeMetrics
@@ -136,6 +137,17 @@ class MetricUtilStringRepository(
                 TastePreference.SOUR -> SharedRes.strings.taste_sour
                 TastePreference.BITTER -> SharedRes.strings.taste_bitter
                 TastePreference.BLAND -> SharedRes.strings.taste_bland
+            }.desc()
+        )
+    }
+
+    override fun mealTypeDisplayName(mealType: MealType): String {
+        return nativeCall.getString(
+            when(mealType) {
+                MealType.BREAKFAST -> SharedRes.strings.meal_breakfast
+                MealType.LUNCH -> SharedRes.strings.meal_lunch
+                MealType.DINNER -> SharedRes.strings.meal_dinner
+                MealType.SNACK -> SharedRes.strings.meal_snack
             }.desc()
         )
     }

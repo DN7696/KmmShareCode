@@ -62,7 +62,7 @@ fun MealCard(
                     modifier = Modifier.align(Alignment.TopStart)
                 ) {
                     Text(
-                        text = meal.type?.displayName ?: "",
+                        text = meal.type?.toString() ?: "",
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                         color = AppTheme.Colors.onPrimary,
                         style = AppTheme.Typography.caption

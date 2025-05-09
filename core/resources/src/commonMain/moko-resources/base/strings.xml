@@ -180,6 +180,11 @@
     <string name="weather_foggy">Foggy</string>
     <string name="weather_windy">Windy</string>
 
+    <string name="meal_breakfast">Breakfast</string>
+    <string name="meal_lunch">Lunch</string>
+    <string name="meal_dinner">Dinner</string>
+    <string name="meal_snack">Snack</string>
+
     <!-- Location -->
     <string name="search_countries">Search countries...</string>
     <string name="select_country_title">Select Your Country</string>
@@ -199,19 +204,19 @@
     <string name="location_guide_step_5">5. Select \'While Using the App\' or \'Always\'</string>
 
     <!-- Prompt -->
-    <string name="prompt_age">Age: %s</string>
-    <string name="prompt_eating_history">Recent meals: %s</string>
-    <string name="prompt_gender">Gender: %s</string>
-    <string name="prompt_health">Health conditions: %s</string>
-    <string name="prompt_hobbies">Hobbies: %s, Tastes: %s</string>
-    <string name="prompt_location">Nationality: %s, Region: %s (If the user's region is different from where they were born, 2 items can be suggested: 1 item will still be suitable according to the nationality criteria, 1 item will be according to the current location where they live, If nationality and living area are the same, suggest only 1 dish.)</string>
-    <string name="prompt_weather">Current season: %s, Weather: %s, Temperature: %s°C, Humidity: %s, Current time is: %s</string>
+    <string name="prompt_age">Age: %s (Age affects preferences, for example children like snacks, young people like nutritious food, old horses need healthy food).</string>
+    <string name="prompt_eating_history">Recent meals: %s.</string>
+    <string name="prompt_gender">Gender: %s (Women tend to snack more than men).</string>
+    <string name="prompt_health">Health conditions: %s.</string>
+    <string name="prompt_hobbies">Hobbies: %s, Tastes: %s.</string>
+    <string name="prompt_location">Nationality: %s, Region: %s (If the user's region is different from where they were born, 2 items can be suggested: 1 item will still be suitable according to the nationality criteria, 1 item will be according to the current location where they live, If nationality and living area are the same, suggest only 1 dish.).</string>
+    <string name="prompt_weather">Current season: %s, Weather: %s, Temperature: %s°C, Current time is: %s.</string>
     <string name="final_structured_prompt">
         Based on the following user information: %s
 
-        . Please suggest a suitable dish.
+        Please suggest a suitable dish.
 
-        . IMPORTANT: Return the result in EXACTLY the following JSON format:
+        IMPORTANT: Return the result in EXACTLY the following JSON format:
         {
         "name": "Dish name",
         "type": "BREAKFAST|LUNCH|DINNER|SNACK",
@@ -220,6 +225,6 @@
         "matchReason": "Reason why this dish is suitable (No need to give reasons about their geography or location but use this information to suggest dishes.)"
         }
 
-        . ONLY RETURN JSON, no extra text. Return result in English.
+        ONLY RETURN JSON, no extra text. Return result in English.
     </string>
 </resources>

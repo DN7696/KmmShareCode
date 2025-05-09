@@ -2,6 +2,7 @@ package com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase
 
 import HobbiesActivity
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.gateway.MetricsStringUtilGateway
+import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeGroup
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.gender.GenderType
@@ -25,6 +26,7 @@ class GetMetricsStringUtilUseCase(
             is WeatherCondition -> metricsStringUtilGateway.weatherConditionDisplayName(objectInput)
             is HealthCondition -> metricsStringUtilGateway.healthConditionDisplayName(objectInput)
             is TastePreference -> metricsStringUtilGateway.tasteDisplayName(objectInput)
+            is MealType -> metricsStringUtilGateway.mealTypeDisplayName(objectInput)
             else -> ""
         }
     }
