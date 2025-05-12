@@ -16,3 +16,61 @@ captures
 !*.xcodeproj/project.xcworkspace/
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
+
+# CocoaPods
+Pods/
+Podfile.lock
+*.xcworkspace
+*.xcodeproj/*.pbxuser
+*.xcodeproj/*.mode*
+*.xcodeproj/*.perspectivev3
+*.xcodeproj/*.xcuserstate
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/
+*.xcodeproj/xcshareddata/
+
+# Kotlin/Native
+kotlin-native-dependencies*
+konan/
+
+# Framework gen
+**/build/cocoapods/**
+**/build/bin/iosArm64/**
+**/build/bin/iosX64/**
+**/build/bin/iosSimulatorArm64/**
+**/build/fat-framework/**
+**/build/xcode-frameworks/**
+**/build/ios/**
+
+# Podspecs generated
+*.podspec
+
+# Local Pod storage
+~/Library/Caches/CocoaPods/
+.cocoapods/
+.symlinks/
+
+# CocoaPods analytics
+analytics/
+
+# CocoaPods dependency management
+.Pods.version
+.netrc
+
+# XCFramework
+**/build/XCFrameworks/**
+
+# KMM specific Pod related
+composeApp/build/cocoapods/**
+composeApp/build/generated/source/buildConfig/**
+core/appfirebase/build/cocoapods/**
+core/appfirebase/build/generated/source/buildConfig/**
+*/build/generated/source/buildConfig/**
+
+# Gen dir
+gen/
+derived_data/
+
+# Specific CocoaPods files
+.pod_build_xcconfig
+.podInstallReport.json
