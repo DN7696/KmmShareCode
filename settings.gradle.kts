@@ -33,7 +33,6 @@ includeBuild("plugins")
 include(":composeApp")
 include(":config")
 
-include(":core:appfirebase")
 include(":core:nativelib")
 include(":core:data")
 include(":core:domain")

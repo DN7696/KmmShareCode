@@ -14,6 +14,8 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
+            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+            implementation(compose.components.resources)
             api(libs.moko.resources)
             api(libs.moko.resources.compose)
             api(libs.compose.material3)

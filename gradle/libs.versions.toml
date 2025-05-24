@@ -8,7 +8,7 @@ android-minSdk = "26"
 android-targetSdk = "36"
 android-versionCode = "1"
 android-versionName = "1.0"
-
+cocoapods = "2.1.20"
 androidx-activityCompose = "1.10.1"
 androidx-appcompat = "1.7.0"
 androidx-constraintlayout = "2.2.1"
@@ -226,3 +226,4 @@ sqldelight = { id = "app.cash.sqldelight", version.ref = "sqlDelight" }
 moko = { id = "dev.icerock.mobile.multiplatform-resources", version.ref = "moko-resources" }
 crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "gradlePlugins-crashlytics" }
 google-services = { id = "com.google.gms.google-services", version.ref = "gradlePlugins-google-services" }
+cocoapods = { id = "org.jetbrains.kotlin.native.cocoapods", version.ref = "cocoapods" }

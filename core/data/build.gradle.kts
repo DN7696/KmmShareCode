@@ -12,7 +12,6 @@ kotlin {
             implementation(projects.core.domain)
             api(projects.core.database)
             api(projects.config)
-            api(projects.core.appfirebase)
             api(projects.core.resources)
             api(projects.core.network)
 
