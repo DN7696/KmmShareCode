@@ -1,0 +1,32 @@
+Đáng ra như bình thường đã tạo 1 module riêng là
+
+:appfirebase và cấu hình pod cho nó với các lib của firebase
+
+Nhưng hiện tại KMM pod với multiple module vẫn có issue
+
+https://docs.google.com/document/d/11HlzmprW8ZQIkDcQ6AOiKxUTpSk9c9FUHvuIvkHcNHE/edit?tab=t.0#heading=h.7g9guqawci37
+
+
+Nên buộc là phải dùng POD trong root module như này
+
+- Tức là trong 1 app chỉ có duy nhất 1 pod Definition
+
+
+Với code kiểu này đương nhiên sẽ không đúng architect
+
+vì thằng nào cũng access đc code firebase
+
+
+Issue tiếp: do Firebase đc def ở :composeApp
+
+thì những module khác sao mà ref nó đc ?
+
+Vì bản chất :composeApp chỉ ref module khác chứ module khác k đc ref lại (trong android mà
+case này chỉ có duy nhất Dynamic Feature module)
+
+Giải pháp: Tạo :composeAppGateway mục đích như là interface
+
+thằng :composeApp sẽ impl
+
+
+Mấy module con thằng nào cần ref sé ref interface module này thay vì ref trực tiếp tới :composeApp

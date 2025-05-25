@@ -7,7 +7,7 @@ import com.google.firebase.remoteconfig.ktx.remoteConfigSettings
 import com.google.firebase.remoteconfig.remoteConfig
 import kotlinx.coroutines.tasks.await
 
-actual class FbRemoteConfig {
+class FbAndroidRemoteConfig: FbRemoteConfig {
     private val remoteConfig = Firebase.remoteConfig
 
     init {
@@ -22,7 +22,7 @@ actual class FbRemoteConfig {
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
     }
 
-    actual suspend fun fetchAndActivate(forceFetchIgnoreCache: Boolean?): Boolean {
+    override suspend fun fetchAndActivate(forceFetchIgnoreCache: Boolean?): Boolean {
         return try {
             val fetchMinTime =
                 if (forceFetchIgnoreCache == true) 0 else AppPublicConfig.REMOTE_CONFIG_MIN_INTERVAL_FETCH
@@ -33,19 +33,19 @@ actual class FbRemoteConfig {
         }
     }
 
-    actual fun getString(key: String): String {
+    override fun getString(key: String): String {
         return remoteConfig.getString(key)
     }
 
-    actual fun getBoolean(key: String): Boolean {
+    override fun getBoolean(key: String): Boolean {
         return remoteConfig.getBoolean(key)
     }
 
-    actual fun getLong(key: String): Long {
+    override fun getLong(key: String): Long {
         return remoteConfig.getLong(key)
     }
 
-    actual fun getDouble(key: String): Double {
+    override fun getDouble(key: String): Double {
         return remoteConfig.getDouble(key)
     }
 }

@@ -1,6 +1,6 @@
 package com.datnguyen.a76.mealideal.firebasefeature
 
-actual class FbRemoteConfig {
+class FbIosRemoteConfig: FbRemoteConfig {
 //    private val remoteConfig = FIRRemoteConfig.remoteConfig()
 //
 //    init {
@@ -10,7 +10,7 @@ actual class FbRemoteConfig {
 //    }
 
 
-    actual suspend fun fetchAndActivate(forceFetchIgnoreCache: Boolean?): Boolean {
+    override suspend fun fetchAndActivate(forceFetchIgnoreCache: Boolean?): Boolean {
         return try {
 //            remoteConfig.fetchAndActivate()
             true
@@ -19,22 +19,22 @@ actual class FbRemoteConfig {
         }
     }
 
-    actual fun getString(key: String): String {
+    override fun getString(key: String): String {
         return ""
 //        return remoteConfig.configValueForKey(key).stringValue ?: ""
     }
 
-    actual fun getBoolean(key: String): Boolean {
+    override fun getBoolean(key: String): Boolean {
         return false
 //        return remoteConfig.configValueForKey(key).boolValue
     }
 
-    actual fun getLong(key: String): Long {
+    override fun getLong(key: String): Long {
         return 0
 //        return remoteConfig.configValueForKey(key).numberValue.longValue
     }
 
-    actual fun getDouble(key: String): Double {
+    override fun getDouble(key: String): Double {
         return 0.0
 //        return remoteConfig.configValueForKey(key).numberValue.doubleValue
     }

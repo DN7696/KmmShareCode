@@ -13,6 +13,25 @@ import com.datnguyen.a76.mealideal.core.appfirebase.FbIosFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbIosMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
+import com.arkivanov.decompose.DefaultComponentContext
+import com.arkivanov.essenty.lifecycle.ApplicationLifecycle
+import com.datnguyen.a76.mealideal.composeappgateway.FbAnalyticsGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbAuthGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbCloudFuncGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbFireStoreGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbMessengerGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbRemoteConfigGateway
+import com.datnguyen.a76.mealideal.firebasefeature.FbAnalytics
+import com.datnguyen.a76.mealideal.firebasefeature.FbAuth
+import com.datnguyen.a76.mealideal.firebasefeature.FbCloudFunc
+import com.datnguyen.a76.mealideal.firebasefeature.FbFireStore
+import com.datnguyen.a76.mealideal.firebasefeature.FbIosAnalytics
+import com.datnguyen.a76.mealideal.firebasefeature.FbIosAuth
+import com.datnguyen.a76.mealideal.firebasefeature.FbIosCloudFunctions
+import com.datnguyen.a76.mealideal.firebasefeature.FbIosFireStore
+import com.datnguyen.a76.mealideal.firebasefeature.FbIosMessenger
+import com.datnguyen.a76.mealideal.firebasefeature.FbMessenger
+import com.datnguyen.a76.mealideal.firebasefeature.FbIosRemoteConfig
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
@@ -60,22 +79,22 @@ private val iosFlatFormDataLayerModule = module {
 }
 
 private val iosFlatFormFirebaseModule = module {
-    factory<FbRemoteConfig> {
-        FbRemoteConfig()
+    factory<FbRemoteConfigGateway> {
+        FbIosRemoteConfig()
     }
-    factory<FbAuth> {
+    factory<FbAuthGateway> {
         FbIosAuth()
     }
-    factory<FbMessenger> {
+    factory<FbMessengerGateway> {
         FbIosMessenger()
     }
-    factory<FbAnalytics> {
+    factory<FbAnalyticsGateway> {
         FbIosAnalytics()
     }
-    factory<FbFireStore> {
+    factory<FbFireStoreGateway> {
         FbIosFireStore()
     }
-    factory<FbCloudFunc> {
+    factory<FbCloudFuncGateway> {
         FbIosCloudFunctions()
     }
 }

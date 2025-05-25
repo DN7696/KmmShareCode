@@ -6,10 +6,17 @@ package com.datnguyen.a76.mealideal.feature.auth.data.repository
 import com.datnguyen.a76.mealideal.core.appfirebase.AnalyticsEvent
 import com.datnguyen.a76.mealideal.core.appfirebase.AnalyticsParam
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
-import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
 import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
+import com.datnguyen.a76.mealideal.composeappgateway.AnalyticsEvent
+import com.datnguyen.a76.mealideal.composeappgateway.AnalyticsParam
+import com.datnguyen.a76.mealideal.composeappgateway.FbAnalyticsGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbAuthGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbFireStoreGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbMessengerGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbRemoteConfigGateway
+import com.datnguyen.a76.mealideal.core.data.db.RocketLaunch
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.domain.gateway.CurrentUserGateway
@@ -24,11 +31,11 @@ import kotlinx.coroutines.flow.flow
 class AuthRepository(
     private val defaultFactory: SettingsFactory,
     private val encryptedFactory: EncryptedSettingsFactory,
-    private val nativeRemoteConfig: FbRemoteConfig,
-    private val nativeFcm: FbMessenger,
-    private val nativeAuth: FbAuth,
-    private val nativeAnalytics: FbAnalytics,
-    private val nativeFireStore: FbFireStore,
+    private val nativeRemoteConfig: FbRemoteConfigGateway,
+    private val nativeFcm: FbMessengerGateway,
+    private val nativeAuth: FbAuthGateway,
+    private val nativeAnalytics: FbAnalyticsGateway,
+    private val nativeFireStore: FbFireStoreGateway,
     private val currentUserRepository: CurrentUserGateway
 ) : AuthGateway {
     private val normalSettings = defaultFactory.create("normal_settings")

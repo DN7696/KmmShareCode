@@ -1,7 +1,7 @@
 package com.datnguyen.a76.mealideal.core.data.repository
 
+import com.datnguyen.a76.mealideal.composeappgateway.FbCloudFuncGateway
 import com.datnguyen.a76.mealideal.config.AppPublicConfig
-import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.domain.gateway.KeyGateway
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
@@ -9,7 +9,7 @@ import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
 
 class KeyRepository(
-    private val nativeCloudFunc: FbCloudFunc,
+    private val nativeCloudFunc: FbCloudFuncGateway,
     encryptedFactory: EncryptedSettingsFactory,
 ) : KeyGateway {
     companion object {

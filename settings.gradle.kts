@@ -31,6 +31,7 @@ dependencyResolutionManagement {
 includeBuild("plugins")
 
 include(":composeApp")
+include(":composeAppGateway")
 include(":config")
 
 include(":core:nativelib")

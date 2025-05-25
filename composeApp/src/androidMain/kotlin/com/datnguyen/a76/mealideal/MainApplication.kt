@@ -1,18 +1,24 @@
 package com.datnguyen.a76.mealideal
 
 import android.app.Application
+import com.datnguyen.a76.mealideal.composeappgateway.FbAnalyticsGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbAuthGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbCloudFuncGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbFireStoreGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbMessengerGateway
+import com.datnguyen.a76.mealideal.composeappgateway.FbRemoteConfigGateway
 import com.datnguyen.a76.mealideal.config.AppPublicConfig
-import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAnalytics
-import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbAuth
-import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbFireStore
-import com.datnguyen.a76.mealideal.core.appfirebase.AndroidFbMessenger
-import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
-import com.datnguyen.a76.mealideal.core.appfirebase.FbAndroidCloudFunctions
-import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
-import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
-import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
-import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
-import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
+import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbAnalytics
+import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbAuth
+import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbFireStore
+import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbMessenger
+import com.datnguyen.a76.mealideal.firebasefeature.FbAnalytics
+import com.datnguyen.a76.mealideal.firebasefeature.FbAndroidCloudFunctions
+import com.datnguyen.a76.mealideal.firebasefeature.FbAuth
+import com.datnguyen.a76.mealideal.firebasefeature.FbCloudFunc
+import com.datnguyen.a76.mealideal.firebasefeature.FbFireStore
+import com.datnguyen.a76.mealideal.firebasefeature.FbMessenger
+import com.datnguyen.a76.mealideal.firebasefeature.FbAndroidRemoteConfig
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
@@ -97,22 +103,22 @@ private val androidFlatFormDataLayerModule = module {
 }
 
 private val androidFlatFormFirebaseModule = module {
-    factory<FbRemoteConfig> {
-        FbRemoteConfig()
+    factory<FbRemoteConfigGateway> {
+        FbAndroidRemoteConfig()
     }
-    factory<FbMessenger> {
+    factory<FbMessengerGateway> {
         AndroidFbMessenger()
     }
-    factory<FbAuth> {
+    factory<FbAuthGateway> {
         AndroidFbAuth()
     }
-    factory<FbAnalytics> {
+    factory<FbAnalyticsGateway> {
         AndroidFbAnalytics()
     }
-    factory<FbFireStore> {
+    factory<FbFireStoreGateway> {
         AndroidFbFireStore()
     }
-    factory<FbCloudFunc> {
+    factory<FbCloudFuncGateway> {
         FbAndroidCloudFunctions()
     }
 

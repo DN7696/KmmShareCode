@@ -1,5 +1,6 @@
 package com.datnguyen.a76.mealideal.firebasefeature
 
+import com.datnguyen.a76.mealideal.composeappgateway.FbUser
 import com.google.firebase.Firebase
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
