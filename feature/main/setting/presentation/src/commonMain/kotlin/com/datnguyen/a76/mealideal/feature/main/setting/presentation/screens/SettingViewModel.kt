@@ -3,19 +3,21 @@ package com.datnguyen.a76.mealideal.feature.main.setting.presentation.screens
 import com.datnguyen.a76.mealideal.core.domain.model.AppThemeSetting
 import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
-import com.datnguyen.a76.mealideal.core.presentation.BaseViewModel
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
+import com.datnguyen.a76.mealideal.core.presentation.viewmodel.BaseViewModel
+import com.datnguyen.a76.mealideal.core.presentation.viewmodel.ViewModelHandler
 import com.datnguyen.a76.mealideal.feature.main.setting.domain.usecase.IGetAppSettingUseCase
 import com.datnguyen.a76.mealideal.feature.main.setting.domain.usecase.ISignOutUseCase
 import com.datnguyen.a76.mealideal.feature.main.setting.domain.usecase.IUpdateAppSettingUseCase
 import com.datnguyen.a76.mealideal.feature.main.setting.presentation.state.SettingSuccessDataState
 
 class SettingViewModel(
+    viewModelHandler: ViewModelHandler<SettingSuccessDataState>,
     private val getAppSettingUseCase: IGetAppSettingUseCase,
     private val updateAppSettingUseCase: IUpdateAppSettingUseCase,
     private val signOutUseCase: ISignOutUseCase,
     private val navigationAuthStateFactory: INavigationAuthStateFactory
-) : BaseViewModel<SettingSuccessDataState>() {
+) : BaseViewModel<SettingSuccessDataState>(viewModelHandler) {
 
     init {
         loadInitialState()

@@ -3,10 +3,10 @@ package com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen
 import com.datnguyen.a76.mealideal.core.domain.extensions.replaceBy
 import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
-import com.datnguyen.a76.mealideal.core.presentation.BaseViewModel
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
+import com.datnguyen.a76.mealideal.core.presentation.viewmodel.BaseViewModel
+import com.datnguyen.a76.mealideal.core.presentation.viewmodel.ViewModelHandler
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
-import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetInitialMetricsUseCase
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetMetricsStringUtilUseCase
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.usecase.IOnboardingUseCase
@@ -14,11 +14,12 @@ import com.datnguyen.a76.mealideal.feature.onboarding.presentation.model.MetricD
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.OnboardingSuccessDataState
 
 class OnboardingViewModel(
+    viewModelHandler: ViewModelHandler<OnboardingSuccessDataState>,
     private val onboardingStateFactory: INavigationOnboardingStateFactory,
     private val onboardingUseCase: IOnboardingUseCase,
     private val getInitialMetricsUseCase: IGetInitialMetricsUseCase,
     private val getMetricsStringUtilUseCase: IGetMetricsStringUtilUseCase,
-) : BaseViewModel<OnboardingSuccessDataState>() {
+) : BaseViewModel<OnboardingSuccessDataState>(viewModelHandler) {
 
     init {
         loadInitialState()

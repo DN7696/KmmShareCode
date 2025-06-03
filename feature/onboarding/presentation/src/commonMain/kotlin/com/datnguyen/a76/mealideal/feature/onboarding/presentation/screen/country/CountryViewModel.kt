@@ -1,14 +1,16 @@
 package com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country
 
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
-import com.datnguyen.a76.mealideal.core.presentation.BaseViewModel
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
+import com.datnguyen.a76.mealideal.core.presentation.viewmodel.BaseViewModel
+import com.datnguyen.a76.mealideal.core.presentation.viewmodel.ViewModelHandler
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.model.Country
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.usecase.IGetCountriesUseCase
 
 class CountryViewModel(
+    viewModelHandler: ViewModelHandler<CountryScreenState>,
     private val getCountriesUseCase: IGetCountriesUseCase
-) : BaseViewModel<CountryScreenState>() {
+) : BaseViewModel<CountryScreenState>(viewModelHandler) {
 
     init {
         loadCountries()

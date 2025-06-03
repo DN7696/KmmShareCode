@@ -6,6 +6,7 @@ import com.datnguyen.a76.mealideal.core.database.di.provideDatabaseModule
 import com.datnguyen.a76.mealideal.core.domain.di.provideCoreDomainModule
 import com.datnguyen.a76.mealideal.core.network.di.provideHttpClientModule
 import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
+import com.datnguyen.a76.mealideal.core.presentation.di.coreViewModelModule
 import com.datnguyen.a76.mealideal.feature.auth.data.di.provideAuthFeatureDataModule
 import com.datnguyen.a76.mealideal.feature.auth.domain.di.provideAuthFeatureDomainModule
 import com.datnguyen.a76.mealideal.feature.auth.presentation.di.provideAuthFeaturePresentationModule
@@ -30,6 +31,7 @@ import org.koin.dsl.module
 
 fun sharedPlatformKoinModules() = listOf(
     appScopeModule,
+    coreViewModelModule,
     provideDatabaseModule,
     provideCoreDataModule,
     provideCoreDomainModule,
