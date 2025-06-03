@@ -37,6 +37,7 @@ import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
 import com.datnguyen.a76.mealideal.core.database.DatabaseDriver
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
+import com.datnguyen.a76.mealideal.firebasefeature.FirebaseInit
 //import dev.gitlive.firebase.Firebase
 //import dev.gitlive.firebase.crashlytics.crashlytics
 //import dev.gitlive.firebase.initialize
@@ -49,7 +50,7 @@ fun MainViewController() = ComposeUIViewController(
         startKoin {
             modules(sharedPlatformKoinModules() + iosPlatformKoinModules)
         }
-
+        FirebaseInit.init()
     }
 ) {
 

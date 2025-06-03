@@ -94,13 +94,29 @@ kotlin {
         // Limitation: KMM pod plugin dang chua work với multiple mopdule
         // nên việc tách 1 submodule :firebaseApp dùng riêng cho firebase pod này hiện k đc
         // https://docs.google.com/document/d/11HlzmprW8ZQIkDcQ6AOiKxUTpSk9c9FUHvuIvkHcNHE/edit?tab=t.0#heading=h.7g9guqawci37
-//        pod("FirebaseCore") {
-//            version = "11.11.0"
-//            extraOpts += listOf("-compiler-option", "-fmodules")
-//            moduleName = "FirebaseCore"
-//        }
+        pod("FirebaseCore") {
+            version = "11.11.0"
+            extraOpts += listOf("-compiler-option", "-fmodules")
+            moduleName = "FirebaseCore"
+        }
+        pod("FirebaseAuth") {
+            version = "11.11.0"
+            extraOpts += listOf("-compiler-option", "-fmodules")
+            moduleName = "FirebaseAuth"
+        }
+        pod("FirebaseCrashlytics") {
+            version = "11.11.0"
+            extraOpts += listOf("-compiler-option", "-fmodules")
+            moduleName = "FirebaseCrashlytics"
+        }
+        pod("FirebaseAnalytics") {
+            version = "11.11.0"
+            extraOpts += listOf("-compiler-option", "-fmodules")
+            moduleName = "FirebaseAnalytics"
+        }
     }
 }
+
 
 android {
     namespace = "com.datnguyen.a76.mealideal"

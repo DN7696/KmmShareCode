@@ -1,0 +1,40 @@
+target 'iosApp' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+  platform :ios, '15.8'
+  # pod name == module name
+  pod 'composeApp', :path => '../composeApp'
+
+  # Pods for iosApp
+#    pod 'FirebaseAnalytics'
+#    pod 'FirebaseAuth',
+#   pod 'FirebaseFirestore'
+
+  # For sqldelight libraries
+  libraries = 'sqlite3'
+
+end
+
+# post_install do |installer|
+#   installer.pods_project.targets.each do |target|
+#     target.build_configurations.each do |config|
+#       config.build_settings['OTHER_SWIFT_FLAGS'] ||= ['$(inherited)']
+#       config.build_settings['OTHER_SWIFT_FLAGS'] << '-enable-experimental-feature AccessLevelOnImport'
+#     end
+#   end
+# end
+
+# Force dSYM generation for all pods
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      # Enable dSYM generation
+      config.build_settings['DEBUG_INFORMATION_FORMAT'] = 'dwarf-with-dsym'
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+
+      # Ensure dSYM is preserved
+      config.build_settings['DWARF_DSYM_FOLDER_PATH'] = '$(BUILT_PRODUCTS_DIR)'
+      config.build_settings['DWARF_DSYM_FILE_NAME'] = '$(PRODUCT_NAME).dSYM'
+    end
+  end
+end
