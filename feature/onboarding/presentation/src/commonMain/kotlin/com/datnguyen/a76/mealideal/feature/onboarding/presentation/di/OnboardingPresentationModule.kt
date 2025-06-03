@@ -10,6 +10,10 @@ import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboar
 import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigatorFactory
 import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.di.viewModelHandler
+import com.datnguyen.a76.mealideal.core.presentation.screenbase.DetailScreenData
+import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedDetailViewModel
+import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedItem
+import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedRepository
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.OnboardingNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.OnboardingScreen
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.NavigationOnboardingStateFactory
@@ -32,9 +36,16 @@ val provideOnboardingFeaturePresentationModule = module {
     viewModel {
         OnboardingViewModel(get(), get(), get(), get(), get())
     }
-
     viewModel {
         CountryViewModel(get(), get())
+    }
+
+    viewModelHandler<DetailScreenData<FeedItem>>()
+    factory {
+        FeedRepository()
+    }
+    viewModel {
+        FeedDetailViewModel(get(), get())
     }
 
     single<IOnboardingScreen> { OnboardingScreen() }
