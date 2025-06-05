@@ -15,7 +15,6 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImage
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppThemeProvider
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.KeyboardAwareScreen
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SafeArea
 import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
 import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
@@ -56,14 +55,12 @@ private fun MainApp(appStackHost: AppStackHost) {
             AppImageLoader.createImageLoader(context)
         }
         KeyboardAwareScreen {
-            SafeArea {
-                RootStackEntry(
-                    appStackHost = appStackHost,
-                    authStateFactory = getKoin().get(),
-                    onboardingStateFactory = getKoin().get(),
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
+            RootStackEntry(
+                appStackHost = appStackHost,
+                authStateFactory = getKoin().get(),
+                onboardingStateFactory = getKoin().get(),
+                modifier = Modifier.fillMaxSize(),
+            )
         }
     }
 }

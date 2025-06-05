@@ -50,7 +50,7 @@ class CountryScreen : ICountryScreen {
                 val data = (state as BaseScreenState.Success<CountryScreenState>).data
                 Column(
                     modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)
-                        .padding(16.dp)
+                        .padding(horizontal = 16.dp)
                 ) {
                     Text(
                         text = appString(SharedRes.strings.select_country_title),

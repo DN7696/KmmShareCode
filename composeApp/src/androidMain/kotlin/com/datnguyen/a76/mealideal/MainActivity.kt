@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -67,6 +68,12 @@ class MainActivity : ComponentActivity() {
         // Always create the root component outside Compose on the main thread
         val rootComponent = DefaultAppStackHost(defaultComponentContext())
         lastUiNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+
+        // Mean: "Hey Android, let my app use FULL screen và give me proper insets,
+        // i will set padding by myself!"
+        // Enabled automatically From android 15
+        enableEdgeToEdge()
+
         setContent {
             App(rootComponent)
         }

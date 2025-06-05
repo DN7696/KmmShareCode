@@ -3,10 +3,15 @@ package com.datnguyen.a76.mealideal.core.appdesign.extensions.theme
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
+import android.util.Log
 import android.view.View
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -19,12 +24,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appColor
 
 /**
  * Handle ở đây là static way -> change theme tắt app mở lại thì ok
@@ -41,16 +46,28 @@ actual fun SystemAppearance(
     systemBarColor: Color,
     content: @Composable () -> Unit
 ) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-        HandleSystemBarForAndroidBellow15(
-            systemBarColor,
-            content
-        )
-    } else {
-        HandleSystemBarForAndroidFrom15(
-            systemBarColor,
-            content
-        )
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+        Log.d("WindowInsets", "Original: $innerPadding")
+        Log.d("WindowInsets", "Orientation: ${LocalConfiguration.current.orientation}")
+        Log.d("WindowInsets", "Has cutout: ${hasInsetCutout()}")
+
+        val adjustedPadding = getOrientationAndCutoutAwarePadding(innerPadding)
+        Log.d("WindowInsets", "Adjusted: $adjustedPadding")
+
+        Box(modifier = Modifier.background(systemBarColor).padding(adjustedPadding)) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                HandleSystemBarForAndroidBellow15(
+                    systemBarColor,
+                    content
+                )
+            } else {
+                HandleSystemBarForAndroidFrom15(
+                    systemBarColor,
+                    content
+                )
+            }
+        }
     }
 }
 
@@ -90,11 +107,11 @@ private fun HandleSystemBarForAndroidFrom15(
     }
 
     // Code ve color bg = modifier ext
-    Scaffold(
+    Box(
         modifier = Modifier.drawColorBackgroundForSystemBarsInAndroidFrom15(
             systemBarColor = systemBarColor
         )
-    ) { _ ->
+    ) {
         content()
     }
 }
