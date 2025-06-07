@@ -18,8 +18,6 @@ import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Send
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,12 +30,11 @@ import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
-import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigator
 import com.datnguyen.a76.mealideal.feature.main.home.domain.model.ChatMessage
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun ChatScreen(navController: IHomeTabNavigator) {
+fun ChatScreen() {
     val viewModel: ChatViewModel = koinViewModel()
     val messages by viewModel.messages.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -97,7 +94,7 @@ fun ChatScreen(navController: IHomeTabNavigator) {
                 },
                 enabled = messageText.isNotBlank() && !isLoading
             ) {
-                Icon(Icons.Default.Send, contentDescription = "Send")
+//                Icon(Icons.Default.Send, contentDescription = "Send")
             }
         }
 
@@ -106,7 +103,6 @@ fun ChatScreen(navController: IHomeTabNavigator) {
         PrimaryButton(
             text = "Go to detail page",
             onClick = {
-                navController.onGoToDetailPage()
             }
         )
     }

@@ -14,6 +14,9 @@ kotlin {
 //            implementation(projects.core.data)
             implementation(projects.core.resources)
             implementation(projects.core.appdesign)
+
+            implementation(libs.navigation.compose)
+            implementation(libs.compose.material3)
         }
     }
 }

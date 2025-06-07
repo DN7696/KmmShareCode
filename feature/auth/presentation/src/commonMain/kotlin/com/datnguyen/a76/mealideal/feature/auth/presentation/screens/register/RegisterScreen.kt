@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.*
 import androidx.compose.runtime.*
@@ -12,23 +11,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.IRegisterScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigator
+import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
+import com.datnguyen.a76.mealideal.core.navigation.auth.IRegisterScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthState
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
-class RegisterScreen : IRegisterScreen {
+class RegisterScreen : IRegisterScreen{
     @Composable
-    override fun getScreen(navController: IRegisterNavigator, modifier: Modifier) {
+    override fun getScreen(
+        goToScreenInRoot: (ScreenRouter) -> Unit,
+        goToScreenInAuthFlow: (ScreenRouter) -> Unit
+    ) {
         val viewModel: AuthViewModel = koinViewModel()
         var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
@@ -181,7 +183,7 @@ class RegisterScreen : IRegisterScreen {
                         style = AppTheme.Typography.body2,
                         color = AppTheme.Colors.primary,
                         modifier = Modifier.clickable {
-                            navController.onGoToLogin()
+                            goToScreenInAuthFlow(ScreenRouter.LoginRoute)
                         }
                     )
                 }

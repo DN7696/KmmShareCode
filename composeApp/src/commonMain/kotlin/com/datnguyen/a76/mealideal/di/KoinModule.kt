@@ -4,6 +4,7 @@ import com.datnguyen.a76.mealideal.AppViewModel
 import com.datnguyen.a76.mealideal.core.data.di.provideCoreDataModule
 import com.datnguyen.a76.mealideal.core.database.di.provideDatabaseModule
 import com.datnguyen.a76.mealideal.core.domain.di.provideCoreDomainModule
+import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.IHomeWrapperScreen
 import com.datnguyen.a76.mealideal.core.network.di.provideHttpClientModule
 import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
 import com.datnguyen.a76.mealideal.core.presentation.di.coreViewModelModule
@@ -26,6 +27,7 @@ import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.di.provideNutri
 import com.datnguyen.a76.mealideal.feature.onboarding.data.di.provideOnboardingDataModule
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.di.provideOnboardingDomainModule
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.di.provideOnboardingFeaturePresentationModule
+import com.datnguyen.a76.mealideal.homeWrapper.HomeWrapperScreen
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -74,4 +76,6 @@ val appScopeModule = module {
     viewModel {
         LocationViewModel(get())
     }
+
+    factory<IHomeWrapperScreen> { HomeWrapperScreen() }
 }

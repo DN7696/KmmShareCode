@@ -15,8 +15,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.AppImage
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppThemeProvider
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.KeyboardAwareScreen
-import com.datnguyen.a76.mealideal.core.navigation.AppStackHost
-import com.datnguyen.a76.mealideal.core.navigation.stackentries.RootStackEntry
+import com.datnguyen.a76.mealideal.core.navigation.appNavHost
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.getKoin
@@ -24,13 +23,13 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 @Preview
-fun App(appStackHost: AppStackHost) {
+fun App() {
     val appViewModel: AppViewModel = koinViewModel()
     val isLoadingInitApp by appViewModel.isLoadingInitApp.collectAsState()
     if (isLoadingInitApp) {
         SplashScreen()
     } else {
-        MainApp(appStackHost)
+        MainApp()
     }
 }
 
@@ -49,17 +48,15 @@ fun SplashScreen() {
 }
 
 @Composable
-private fun MainApp(appStackHost: AppStackHost) {
+private fun MainApp() {
     AppThemeProvider {
         setSingletonImageLoaderFactory { context ->
             AppImageLoader.createImageLoader(context)
         }
         KeyboardAwareScreen {
-            RootStackEntry(
-                appStackHost = appStackHost,
+            appNavHost(
                 authStateFactory = getKoin().get(),
                 onboardingStateFactory = getKoin().get(),
-                modifier = Modifier.fillMaxSize(),
             )
         }
     }

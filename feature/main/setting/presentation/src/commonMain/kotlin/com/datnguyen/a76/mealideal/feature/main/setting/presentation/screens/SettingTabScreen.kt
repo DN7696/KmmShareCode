@@ -12,10 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material.Colors
 import androidx.compose.material.DropdownMenu
 import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.Icon
@@ -23,28 +19,26 @@ import androidx.compose.material.IconButton
 import androidx.compose.material.RadioButton
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.ExitToApp
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme.Colors.radioButtonColors
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.ErrorScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabsetting.ISettingTabScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.tabsetting.ISettingTabNavigator
-import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.domain.model.AppThemeSetting
+import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
+import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.tabSetting.ISettingTabScreen
+import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.setting.presentation.state.SettingSuccessDataState
 import org.koin.compose.viewmodel.koinViewModel
@@ -52,7 +46,11 @@ import org.koin.compose.viewmodel.koinViewModel
 class SettingTabScreen : ISettingTabScreen {
 
     @Composable
-    override fun getScreen(navController: ISettingTabNavigator, modifier: Modifier) {
+    override fun getScreen(
+        goToScreenInRoot: (ScreenRouter) -> Unit,
+        goToScreenInHomeTabFlow: (ScreenRouter) -> Unit,
+        goToScreenInSettingTabFlow: (ScreenRouter) -> Unit
+    ) {
         val viewModel: SettingViewModel = koinViewModel()
         val appSetting by viewModel.state.collectAsState()
         Box {
@@ -78,7 +76,7 @@ class SettingTabScreen : ISettingTabScreen {
                                 text = "Theme Settings",
                                 style = AppTheme.Typography.h1
                             )
-                            
+
                             // Menu icon
                             Box(modifier = Modifier.wrapContentSize(Alignment.TopEnd)) {
                                 IconButton(
@@ -91,7 +89,7 @@ class SettingTabScreen : ISettingTabScreen {
                                         tint = AppTheme.Colors.onBackground
                                     )
                                 }
-                                
+
                                 // Dropdown menu
                                 DropdownMenu(
                                     expanded = data.showMenu,

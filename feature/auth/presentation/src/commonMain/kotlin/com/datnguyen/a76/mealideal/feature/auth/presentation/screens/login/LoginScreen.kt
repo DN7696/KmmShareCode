@@ -31,14 +31,15 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.ILoginScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigator
+import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
+import com.datnguyen.a76.mealideal.core.navigation.auth.ILoginScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthState
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
@@ -46,18 +47,10 @@ import org.koin.compose.viewmodel.koinViewModel
 
 class LoginScreen : ILoginScreen {
     @Composable
-    override fun getScreen(navController: ILoginNavigator, modifier: Modifier) {
-//        Box(modifier = Modifier.padding(50.dp)) {
-//            MyScreen()
-//        }
-//        Column {
-//            Text("Login Screen")
-//            Button(onClick = {
-//                navController.onGoToRegister()
-//            }, content = {
-//                Text("Go to register")
-//            })
-//        }
+    override fun getScreen(
+        goToScreenInRoot: (ScreenRouter) -> Unit,
+        goToScreenInAuthFlow: (ScreenRouter) -> Unit
+    ) {
         val viewModel: AuthViewModel = koinViewModel()
         var email by rememberSaveable { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
@@ -212,7 +205,7 @@ class LoginScreen : ILoginScreen {
                             style = AppTheme.Typography.body2,
                             color = AppTheme.Colors.primary,
                             modifier = Modifier.clickableWithRipple {
-                                navController.onGoToRegister()
+                                goToScreenInAuthFlow.invoke(ScreenRouter.RegisterRoute)
                             }
                         )
                     }

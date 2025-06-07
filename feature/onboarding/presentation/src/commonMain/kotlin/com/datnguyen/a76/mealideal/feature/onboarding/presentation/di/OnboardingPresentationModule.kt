@@ -1,27 +1,19 @@
 package com.datnguyen.a76.mealideal.feature.onboarding.presentation.di
 
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.ICountryScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IIntroductionScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IOnboardingScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IPermissionScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.ICountryNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IIntroductionNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.onboarding.IIntroductionScreen
+import com.datnguyen.a76.mealideal.core.navigation.onboarding.IOnboardingScreen
+import com.datnguyen.a76.mealideal.core.navigation.onboarding.IPermissionScreen
+import com.datnguyen.a76.mealideal.core.navigation.onboarding.ISelectCountryScreen
 import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.di.viewModelHandler
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.DetailScreenData
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedDetailViewModel
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedItem
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedRepository
-import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.OnboardingNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.OnboardingScreen
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.NavigationOnboardingStateFactory
-import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.country.CountryNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.introduction.IntroductionNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.permission.PermissionNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.OnboardingViewModel
-import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country.CountryScreen
+import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country.SelectCountryScreen
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country.CountryScreenState
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country.CountryViewModel
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.introduction.IntroductionScreen
@@ -49,16 +41,9 @@ val provideOnboardingFeaturePresentationModule = module {
     }
 
     single<IOnboardingScreen> { OnboardingScreen() }
-    single<IOnboardingNavigatorFactory> { OnboardingNavigatorFactory() }
-
     single<IPermissionScreen> { PermissionScreen() }
-    single<IPermissionNavigatorFactory> { PermissionNavigatorFactory() }
-
     single<IIntroductionScreen> { IntroductionScreen() }
-    single<IIntroductionNavigatorFactory> { IntroductionNavigatorFactory() }
-
-    single<ICountryScreen> { CountryScreen() }
-    single<ICountryNavigatorFactory> { CountryNavigatorFactory() }
+    single<ISelectCountryScreen> { SelectCountryScreen() }
 
     // KEEP SINGLE for notify from onboarding Flow and ob from RootStack
     single<INavigationOnboardingStateFactory> {

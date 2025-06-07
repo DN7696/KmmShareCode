@@ -19,11 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavController
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.RequestPermissionScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IPermissionScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IPermissionNavigator
+import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
+import com.datnguyen.a76.mealideal.core.navigation.onboarding.IPermissionScreen
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import dev.icerock.moko.permissions.Permission
@@ -34,14 +35,15 @@ import dev.icerock.moko.permissions.compose.rememberPermissionsControllerFactory
 import dev.icerock.moko.permissions.location.LOCATION
 import dev.icerock.moko.permissions.notifications.REMOTE_NOTIFICATION
 
-class PermissionScreen: IPermissionScreen {
+class PermissionScreen : IPermissionScreen {
 
     @Composable
     override fun getScreen(
-        navController: IPermissionNavigator,
-        modifier: Modifier
+        screenParams: Nothing?,
+        goToScreenInRoot: (ScreenRouter) -> Unit,
+        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
     ) {
-                val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
+        val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
         val controller: PermissionsController =
             remember(factory) { factory.createPermissionsController() }
         val lifecycleOwner = LocalLifecycleOwner.current
@@ -74,9 +76,7 @@ class PermissionScreen: IPermissionScreen {
                     enter = fadeIn(),
                     exit = fadeOut()
                 ) {
-                    LaunchedEffect(Unit) {
-                        navController.onGoToCountry()
-                    }
+                    goToScreenInOnboardingFlow.invoke(ScreenRouter.SelectCountryRoute)
                 }
 
                 AnimatedVisibility(

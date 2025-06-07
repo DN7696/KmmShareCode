@@ -17,7 +17,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.arkivanov.decompose.defaultComponentContext
-import com.datnguyen.a76.mealideal.core.navigation.DefaultAppStackHost
 
 /**
  * Xử lý theme changed
@@ -66,7 +65,6 @@ class MainActivity : ComponentActivity() {
         }
 
         // Always create the root component outside Compose on the main thread
-        val rootComponent = DefaultAppStackHost(defaultComponentContext())
         lastUiNightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
 
         // Mean: "Hey Android, let my app use FULL screen và give me proper insets,
@@ -75,7 +73,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            App(rootComponent)
+            App()
         }
     }
 

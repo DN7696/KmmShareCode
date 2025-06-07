@@ -19,7 +19,6 @@ import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFacto
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
 import com.datnguyen.a76.mealideal.core.database.DatabaseDriver
-import com.datnguyen.a76.mealideal.core.navigation.DefaultAppStackHost
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
 //import dev.gitlive.firebase.Firebase
 //import dev.gitlive.firebase.crashlytics.crashlytics
@@ -36,11 +35,9 @@ fun MainViewController() = ComposeUIViewController(
 
     }
 ) {
-    val rootComponent = remember {
-        DefaultAppStackHost(DefaultComponentContext(ApplicationLifecycle()))
-    }
+
 //    throw Exception("test crash firebase from ios")
-    App(appStackHost = rootComponent)
+    App()
 }
 
 private val iosPlatformKoinModules: List<Module>

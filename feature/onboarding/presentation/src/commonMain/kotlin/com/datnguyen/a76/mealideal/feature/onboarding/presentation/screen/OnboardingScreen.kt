@@ -22,8 +22,6 @@ import androidx.compose.material.Icon
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
@@ -40,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
@@ -50,8 +49,8 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.CommonDialo
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.ErrorScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScreen
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.onboarding.IOnboardingScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.onboarding.IOnboardingNavigator
+import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
+import com.datnguyen.a76.mealideal.core.navigation.onboarding.IOnboardingScreen
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
@@ -79,11 +78,17 @@ class OnboardingScreen : IOnboardingScreen {
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
-    override fun getScreen(navController: IOnboardingNavigator, modifier: Modifier) {
+    override fun getScreen(
+        screenParams: String?,
+        goToScreenInRoot: (ScreenRouter) -> Unit,
+        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
+    ) {
         val viewModel: OnboardingViewModel = koinViewModel()
         val state by viewModel.state.collectAsState()
         var showExplainDialog by rememberSaveable { mutableStateOf(true) }
         var showSkipWarningDialog by rememberSaveable { mutableStateOf(false) }
+
+        var selectedCountryName = screenParams ?: ""
 
         val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
         val controller: PermissionsController = factory.createPermissionsController()
@@ -98,9 +103,6 @@ class OnboardingScreen : IOnboardingScreen {
             }
         }
 
-        // Access country name from navController
-        val countryName = navController.countryName
-
         if (showExplainDialog) {
             CommonDialog(
                 messageId = SharedRes.strings.metric_explain,
@@ -113,7 +115,7 @@ class OnboardingScreen : IOnboardingScreen {
                 messageId = SharedRes.strings.metric_warning,
                 onDismiss = { showSkipWarningDialog = false },
                 onConfirm = {
-                    viewModel.completeOnboarding(countryName)
+                    viewModel.completeOnboarding(selectedCountryName)
                 }
             )
         }
@@ -166,7 +168,7 @@ class OnboardingScreen : IOnboardingScreen {
 
                     PrimaryButton(
                         text = appString(SharedRes.strings.onboarding_continue_button),
-                        onClick = { viewModel.completeOnboarding(countryName) },
+                        onClick = { viewModel.completeOnboarding(selectedCountryName) },
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .padding(16.dp)
@@ -335,12 +337,12 @@ private fun MetricDetailSheet(
                             style = MaterialTheme.typography.labelMedium,
                             color = AppTheme.Colors.primary
                         )
-                        Icon(
-                            imageVector = Icons.Default.Delete,
-                            contentDescription = "Clear Metrics selections",
-                            tint = AppTheme.Colors.primary,
-                            modifier = Modifier.size(20.dp)
-                        )
+//                        Icon(
+//                            imageVector = Icons.Default.Delete,
+//                            contentDescription = "Clear Metrics selections",
+//                            tint = AppTheme.Colors.primary,
+//                            modifier = Modifier.size(20.dp)
+//                        )
                     }
                 })
 

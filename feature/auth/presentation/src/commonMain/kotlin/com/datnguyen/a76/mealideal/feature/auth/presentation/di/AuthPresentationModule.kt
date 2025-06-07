@@ -1,31 +1,11 @@
 package com.datnguyen.a76.mealideal.feature.auth.presentation.di
 
-import com.datnguyen.a76.mealideal.core.navigation.navigators.ICreateNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.IDetailNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.IListNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.ICreateScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IDetailScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.IListScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.ILoginScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.auth.IRegisterScreen
-import com.datnguyen.a76.mealideal.core.navigation.detailscreens.tabsetting.ISettingTabScreen
-import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.ILoginNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.auth.IRegisterNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.tabhome.IHomeTabNavigatorFactory
-import com.datnguyen.a76.mealideal.core.navigation.navigators.tabsetting.ISettingTabNavigatorFactory
+import com.datnguyen.a76.mealideal.core.navigation.auth.ILoginScreen
+import com.datnguyen.a76.mealideal.core.navigation.auth.IRegisterScreen
 import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.NavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
-import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateScreen
-import com.datnguyen.a76.mealideal.feature.auth.presentation.CreateViewModel
-import com.datnguyen.a76.mealideal.feature.auth.presentation.DetailNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.DetailScreen
-import com.datnguyen.a76.mealideal.feature.auth.presentation.ListNavigatorFactory
-import com.datnguyen.a76.mealideal.feature.auth.presentation.ListScreen
-import com.datnguyen.a76.mealideal.feature.auth.presentation.LoginNavigatorFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.MyViewModel
-import com.datnguyen.a76.mealideal.feature.auth.presentation.RegisterNavigatorFactory
+import com.datnguyen.a76.mealideal.feature.auth.presentation.NavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.feature.auth.presentation.screens.login.LoginScreen
 import com.datnguyen.a76.mealideal.feature.auth.presentation.screens.register.RegisterScreen
 import org.koin.core.module.dsl.viewModel
@@ -41,24 +21,13 @@ val provideAuthFeaturePresentationModule = module {
         singInWithGoogleUseCase = get(),
         authStateFactory = get()
     ) }
-    viewModel { CreateViewModel() }
 
     // KEEP SINGLE for notify from Auth Flow and ob from RootStack
     single<INavigationAuthStateFactory> {
         NavigationAuthStateFactory(get())
     }
 
-    single<IListScreen> { ListScreen() }
-    single<IDetailScreen> { DetailScreen() }
-    single<ICreateScreen> { CreateScreen() }
 
     single<ILoginScreen> { LoginScreen() }
     single<IRegisterScreen> { RegisterScreen() }
-
-    single<IListNavigatorFactory> { ListNavigatorFactory() }
-    single<IDetailNavigatorFactory> { DetailNavigatorFactory() }
-    single<ICreateNavigatorFactory> { CreateNavigatorFactory() }
-
-    single<ILoginNavigatorFactory> { LoginNavigatorFactory() }
-    single<IRegisterNavigatorFactory> { RegisterNavigatorFactory() }
 }
