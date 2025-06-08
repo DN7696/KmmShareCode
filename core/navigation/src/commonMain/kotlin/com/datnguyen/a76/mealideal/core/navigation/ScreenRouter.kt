@@ -33,15 +33,11 @@ sealed class ScreenRouter {
 
     // Tab Home
     @Serializable
-    object HomeTabFlowEntryRoute: ScreenRouter()
-    @Serializable
     object HomeScreenRoute: ScreenRouter()
     @Serializable
     object HomeDetailRoute: ScreenRouter()
 
     // Tab setting
-    @Serializable
-    object SettingTabFlowEntryRoute: ScreenRouter()
     @Serializable
     object SettingTabRoute: ScreenRouter()
 

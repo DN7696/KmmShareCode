@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.Icon
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
@@ -38,6 +40,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickableWithRipple
@@ -347,12 +351,12 @@ private fun MetricDetailSheet(
                             color = AppTheme.Colors.primary
                         )
 
-//                        Icon(
-//                            imageVector = Icons.Default.Delete,
-//                            contentDescription = "Clear Metrics selections",
-//                            tint = AppTheme.Colors.primary,
-//                            modifier = Modifier.size(20.dp)
-//                        )
+                        Icon(
+                            imageVector = Icons.Default.Delete,
+                            contentDescription = "Clear Metrics selections",
+                            tint = AppTheme.Colors.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
                     }
                 })
 

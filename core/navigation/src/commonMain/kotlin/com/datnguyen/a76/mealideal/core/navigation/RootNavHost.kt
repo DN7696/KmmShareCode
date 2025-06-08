@@ -51,33 +51,31 @@ fun appNavHost() {
             onboardingGraph(rootNavController)
         }
 
-        // Nested graph: Home Wrapper
-        navigation<ScreenRouter.HomeWrapperFlowEntryRoute>(startDestination = ScreenRouter.HomeTabFlowEntryRoute) {
-            composable<ScreenRouter.HomeTabFlowEntryRoute> {
-                val homeWrapperWithBottomNavigationScreen: IHomeWrapperScreen = koinInject()
-                val tabHomeNavController = rememberNavController()
-                val tabSettingNavController = rememberNavController()
-                var currentTabSelected by rememberSaveable {
-                    mutableIntStateOf(
-                        0
-                    )
-                }
-
-                homeWrapperWithBottomNavigationScreen.getScreen(
-                    currentTabIndex = currentTabSelected,
-                    onTabIndexChange = {
-                        currentTabSelected = it
-                    },
-                    homeWrapperNavHost = {
-                        homeWrapperNavHost(
-                            currentTabSelected,
-                            rootNavController,
-                            tabHomeNavController,
-                            tabSettingNavController
-                        )
-                    }
+        // Nested host: Home Wrapper
+        composable<ScreenRouter.HomeWrapperFlowEntryRoute> {
+            val homeWrapperWithBottomNavigationScreen: IHomeWrapperScreen = koinInject()
+            val tabHomeNavController = rememberNavController()
+            val tabSettingNavController = rememberNavController()
+            var currentTabSelected by rememberSaveable {
+                mutableIntStateOf(
+                    0
                 )
             }
+
+            homeWrapperWithBottomNavigationScreen.getScreen(
+                currentTabIndex = currentTabSelected,
+                onTabIndexChange = {
+                    currentTabSelected = it
+                },
+                homeWrapperNavHost = {
+                    homeWrapperNavHost(
+                        currentTabSelected,
+                        rootNavController,
+                        tabHomeNavController,
+                        tabSettingNavController
+                    )
+                }
+            )
         }
     }
 }

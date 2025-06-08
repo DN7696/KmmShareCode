@@ -22,6 +22,8 @@ fun NavGraphBuilder.homeWrapperNavHost(
     tabSettingNavController: NavHostController
 ) {
 
+print("currentTabSelected sdfsfsdf ${currentTabSelected}")
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -29,7 +31,7 @@ fun NavGraphBuilder.homeWrapperNavHost(
     ) {
         NavHost(
             navController = tabHomeNavController,
-            startDestination = ScreenRouter.HomeTabFlowEntryRoute
+            startDestination = ScreenRouter.HomeScreenRoute
         ) {
             homeTabGraph(tabHomeNavController, tabSettingNavController, rootNavController)
         }
@@ -42,7 +44,7 @@ fun NavGraphBuilder.homeWrapperNavHost(
     ) {
         NavHost(
             navController = tabSettingNavController,
-            startDestination = ScreenRouter.SettingTabFlowEntryRoute
+            startDestination = ScreenRouter.SettingTabRoute
         ) {
             settingTabGraph(tabHomeNavController, tabSettingNavController, rootNavController)
         }
