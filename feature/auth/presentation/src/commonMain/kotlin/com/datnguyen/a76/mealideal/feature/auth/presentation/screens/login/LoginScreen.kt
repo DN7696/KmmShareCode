@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.Button
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Divider
 import androidx.compose.material.Text
@@ -48,10 +49,10 @@ import org.koin.compose.viewmodel.koinViewModel
 class LoginScreen : ILoginScreen {
     @Composable
     override fun getScreen(
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInAuthFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     ) {
         val viewModel: AuthViewModel = koinViewModel()
+
         var email by rememberSaveable { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
         val authState by viewModel.authState.collectAsState()
@@ -60,6 +61,15 @@ class LoginScreen : ILoginScreen {
         LaunchedEffect(Unit) {
             viewModel.resetState()
             password = ""
+        }
+
+        LaunchedEffect(user) {
+            if (user != null) {
+                // Nav phai trong Launch Effect
+                rootNavController.navigate(ScreenRouter.OnboardingFlowEntryRoute) {
+                    popUpTo(ScreenRouter.AuthFlowEntryRoute) { inclusive = true }
+                }
+            }
         }
 
         Box(
@@ -96,9 +106,7 @@ class LoginScreen : ILoginScreen {
                 // Login Form
                 if (user == null) {
                     // Google Sign In
-                    LoginWithGoogleView(viewModel) {
-                        // Handle Google sign in success
-                    }
+                    LoginWithGoogleView(viewModel)
 
                     Spacer(modifier = Modifier.height(32.dp))
 
@@ -159,6 +167,7 @@ class LoginScreen : ILoginScreen {
                                 color = AppTheme.Colors.primary
                             )
                         }
+
                         is AuthState.Error -> {
                             Text(
                                 text = "Error: ${(authState as AuthState.Error).errorEntity}",
@@ -175,6 +184,7 @@ class LoginScreen : ILoginScreen {
                                     .height(48.dp),
                             )
                         }
+
                         else -> {
                             PrimaryButton(
                                 text = appString(SharedRes.strings.login_button),
@@ -205,7 +215,7 @@ class LoginScreen : ILoginScreen {
                             style = AppTheme.Typography.body2,
                             color = AppTheme.Colors.primary,
                             modifier = Modifier.clickableWithRipple {
-                                goToScreenInAuthFlow.invoke(ScreenRouter.RegisterRoute)
+                                rootNavController.navigate(ScreenRouter.RegisterRoute)
                             }
                         )
                     }

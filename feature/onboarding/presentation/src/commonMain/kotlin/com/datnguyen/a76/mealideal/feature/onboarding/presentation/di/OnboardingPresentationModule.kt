@@ -4,14 +4,12 @@ import com.datnguyen.a76.mealideal.core.navigation.onboarding.IIntroductionScree
 import com.datnguyen.a76.mealideal.core.navigation.onboarding.IOnboardingScreen
 import com.datnguyen.a76.mealideal.core.navigation.onboarding.IPermissionScreen
 import com.datnguyen.a76.mealideal.core.navigation.onboarding.ISelectCountryScreen
-import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.di.viewModelHandler
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.DetailScreenData
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedDetailViewModel
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedItem
 import com.datnguyen.a76.mealideal.core.presentation.screenbase.FeedRepository
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.OnboardingScreen
-import com.datnguyen.a76.mealideal.feature.onboarding.presentation.navigation.NavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.OnboardingViewModel
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country.SelectCountryScreen
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen.country.CountryScreenState
@@ -26,7 +24,7 @@ val provideOnboardingFeaturePresentationModule = module {
     viewModelHandler<OnboardingSuccessDataState>()
     viewModelHandler<CountryScreenState>()
     viewModel {
-        OnboardingViewModel(get(), get(), get(), get(), get())
+        OnboardingViewModel(get(), get(), get(), get())
     }
     viewModel {
         CountryViewModel(get(), get())
@@ -44,9 +42,4 @@ val provideOnboardingFeaturePresentationModule = module {
     single<IPermissionScreen> { PermissionScreen() }
     single<IIntroductionScreen> { IntroductionScreen() }
     single<ISelectCountryScreen> { SelectCountryScreen() }
-
-    // KEEP SINGLE for notify from onboarding Flow and ob from RootStack
-    single<INavigationOnboardingStateFactory> {
-        NavigationOnboardingStateFactory(get())
-    }
 }

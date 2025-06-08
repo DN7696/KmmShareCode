@@ -30,7 +30,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButt
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 
 @Composable
-actual fun LoginWithGoogleView(viewModel: AuthViewModel, onSignInDone: () -> Unit) {
+actual fun LoginWithGoogleView(viewModel: AuthViewModel) {
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
 
@@ -49,7 +49,7 @@ actual fun LoginWithGoogleView(viewModel: AuthViewModel, onSignInDone: () -> Uni
             val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
             try {
                 val account = task.getResult(ApiException::class.java)
-                viewModel.signInWithGoogle(account.idToken, onSignInDone)
+                viewModel.signInWithGoogle(account.idToken)
             } catch (e: ApiException) {
                 println("Google Sign In Failed: ${e.message}")
             }

@@ -5,37 +5,27 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
-import com.datnguyen.a76.mealideal.core.navigation.auth.ILoginScreen
 import org.koin.compose.koinInject
 
 fun NavGraphBuilder.onboardingGraph(
-    onboardingFlowNavController: NavController,
     rootNavController: NavController
 ) {
-    val goToScreenInRoot: (ScreenRouter) -> Unit = {
-        rootNavController.navigate(it)
-    }
-
-    val goToScreenInOnBoardingFlow: (ScreenRouter) -> Unit = {
-        onboardingFlowNavController.navigate(it)
-    }
-
     composable<ScreenRouter.SelectCountryRoute> {
         val selectCountryScreen: ISelectCountryScreen = koinInject()
-        selectCountryScreen.getScreen(null, goToScreenInRoot, goToScreenInOnBoardingFlow)
+        selectCountryScreen.getScreen(null, rootNavController)
     }
     composable<ScreenRouter.IntroductionRoute> {
         val introductionScreen: IIntroductionScreen = koinInject()
-        introductionScreen.getScreen(null, goToScreenInRoot, goToScreenInOnBoardingFlow)
+        introductionScreen.getScreen(null, rootNavController)
     }
     composable<ScreenRouter.PermissionRoute> {
         val permissionScreen: IPermissionScreen = koinInject()
-        permissionScreen.getScreen(null, goToScreenInRoot, goToScreenInOnBoardingFlow)
+        permissionScreen.getScreen(null, rootNavController)
     }
     composable<ScreenRouter.OnboardingRoute> { backStackEntry ->
         val onboardingScreen: IOnboardingScreen = koinInject()
-        val selectedCountryFromRoute = backStackEntry.toRoute<String>()
+        val onboardingRouteData = backStackEntry.toRoute<ScreenRouter.OnboardingRoute>()
 
-        onboardingScreen.getScreen(selectedCountryFromRoute, goToScreenInRoot, goToScreenInOnBoardingFlow)
+        onboardingScreen.getScreen(onboardingRouteData.countryName, rootNavController)
     }
 }

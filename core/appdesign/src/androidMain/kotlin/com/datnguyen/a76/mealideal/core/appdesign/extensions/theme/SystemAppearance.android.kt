@@ -3,11 +3,13 @@ package com.datnguyen.a76.mealideal.core.appdesign.extensions.theme
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
+import android.telecom.Call.Details.can
 import android.util.Log
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
@@ -107,13 +109,19 @@ private fun HandleSystemBarForAndroidFrom15(
     }
 
     // Code ve color bg = modifier ext
-    Box(
-        modifier = Modifier.drawColorBackgroundForSystemBarsInAndroidFrom15(
-            systemBarColor = systemBarColor
-        )
-    ) {
-        content()
-    }
+//     Update: tu khi chuyen qua Edge to Edge
+//     Commit ae2cc77f thi khong can code draw bg drawColorBackgroundForSystemBarsInAndroidFrom15() nay nua
+//    vi bg se co color cua screen (dang full screen)
+    // Nhuwng van keep code mau cua icon ben tren
+//    Box(
+//        modifier = Modifier.drawColorBackgroundForSystemBarsInAndroidFrom15(
+//            systemBarColor = systemBarColor
+//        )
+//    ) {
+//        content()
+//    }
+
+    content()
 }
 
 /**
@@ -178,6 +186,10 @@ private fun HandleSystemBarForAndroidBellow15(
  * Với Android >=15 thì dùng fun này để vẽ màu bg cho statusBar/navi bar
  * Note: chỉ là màu của bg
  * Còn icon nằm trên đó dark hay light thì phải là code trong
+ *
+ * Update: tu khi chuyen qua Edge to Edge
+ * Commit ae2cc77f thi khong can code draw bg nay nua
+ * vi bg se co color cua screen (dang full screen)
  */
 private fun Modifier.drawColorBackgroundForSystemBarsInAndroidFrom15(
     systemBarColor: Color

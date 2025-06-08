@@ -1,7 +1,6 @@
 package com.datnguyen.a76.mealideal.feature.onboarding.presentation.screen
 
 import com.datnguyen.a76.mealideal.core.domain.extensions.replaceBy
-import com.datnguyen.a76.mealideal.core.navigation.state.INavigationOnboardingStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
 import com.datnguyen.a76.mealideal.core.presentation.viewmodel.BaseViewModel
@@ -15,7 +14,6 @@ import com.datnguyen.a76.mealideal.feature.onboarding.presentation.state.Onboard
 
 class OnboardingViewModel(
     viewModelHandler: ViewModelHandler<OnboardingSuccessDataState>,
-    private val onboardingStateFactory: INavigationOnboardingStateFactory,
     private val onboardingUseCase: IOnboardingUseCase,
     private val getInitialMetricsUseCase: IGetInitialMetricsUseCase,
     private val getMetricsStringUtilUseCase: IGetMetricsStringUtilUseCase,
@@ -156,15 +154,19 @@ class OnboardingViewModel(
 
     fun completeOnboarding(currentCountry: String) {
         state.value.doOnSuccessState { currentState ->
-
-            val currentMetricSetting = currentState.data.availableMetrics.map { it.metricData }.filter {
+            val currentData = currentState.data
+            val currentMetricSetting = currentData.availableMetrics.map { it.metricData }.filter {
                 it.isMetricHasSetting()
             }
             appResultExecute(
                 { onboardingUseCase(currentMetricSetting, currentCountry)
                 },
                 onSuccess = {
-                    onboardingStateFactory.setOnboarded(true)
+                    updateState(BaseScreenState.Success(
+                        currentData.copy(
+                            isPassOnBoarding = true
+                        )
+                    ))
                 }
             )
         }

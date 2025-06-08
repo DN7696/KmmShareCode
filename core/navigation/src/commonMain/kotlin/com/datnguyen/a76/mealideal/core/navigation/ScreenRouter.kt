@@ -3,6 +3,10 @@ package com.datnguyen.a76.mealideal.core.navigation
 import kotlinx.serialization.Serializable
 
 sealed class ScreenRouter {
+
+    @Serializable
+    object SplashRoute: ScreenRouter()
+
     // Auth
     @Serializable
     object AuthFlowEntryRoute: ScreenRouter()

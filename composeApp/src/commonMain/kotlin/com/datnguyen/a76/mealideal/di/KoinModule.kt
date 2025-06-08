@@ -1,13 +1,16 @@
 package com.datnguyen.a76.mealideal.di
 
-import com.datnguyen.a76.mealideal.AppViewModel
+import com.datnguyen.a76.mealideal.splash.SplashViewModel
+import com.datnguyen.a76.mealideal.splash.SplashScreen
 import com.datnguyen.a76.mealideal.core.data.di.provideCoreDataModule
 import com.datnguyen.a76.mealideal.core.database.di.provideDatabaseModule
 import com.datnguyen.a76.mealideal.core.domain.di.provideCoreDomainModule
 import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.IHomeWrapperScreen
+import com.datnguyen.a76.mealideal.core.navigation.splash.ISplashScreen
 import com.datnguyen.a76.mealideal.core.network.di.provideHttpClientModule
 import com.datnguyen.a76.mealideal.core.presentation.LocationViewModel
 import com.datnguyen.a76.mealideal.core.presentation.di.coreViewModelModule
+import com.datnguyen.a76.mealideal.core.presentation.di.viewModelHandler
 import com.datnguyen.a76.mealideal.feature.auth.data.di.provideAuthFeatureDataModule
 import com.datnguyen.a76.mealideal.feature.auth.domain.di.provideAuthFeatureDomainModule
 import com.datnguyen.a76.mealideal.feature.auth.presentation.di.provideAuthFeaturePresentationModule
@@ -28,6 +31,7 @@ import com.datnguyen.a76.mealideal.feature.onboarding.data.di.provideOnboardingD
 import com.datnguyen.a76.mealideal.feature.onboarding.domain.di.provideOnboardingDomainModule
 import com.datnguyen.a76.mealideal.feature.onboarding.presentation.di.provideOnboardingFeaturePresentationModule
 import com.datnguyen.a76.mealideal.homeWrapper.HomeWrapperScreen
+import com.datnguyen.a76.mealideal.splash.SplashScreenState
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -69,8 +73,9 @@ fun sharedPlatformKoinModules() = listOf(
 
 
 val appScopeModule = module {
+    viewModelHandler<SplashScreenState>()
     viewModel {
-        AppViewModel(get())
+        SplashViewModel(get(), get(), get(), get())
     }
 
     viewModel {
@@ -78,4 +83,5 @@ val appScopeModule = module {
     }
 
     factory<IHomeWrapperScreen> { HomeWrapperScreen() }
+    single<ISplashScreen> { SplashScreen() }
 }

@@ -40,8 +40,7 @@ class PermissionScreen : IPermissionScreen {
     @Composable
     override fun getScreen(
         screenParams: Nothing?,
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     ) {
         val factory: PermissionsControllerFactory = rememberPermissionsControllerFactory()
         val controller: PermissionsController =
@@ -69,16 +68,13 @@ class PermissionScreen : IPermissionScreen {
         val showPermissionDialog by appPermissionViewModel.showPermissionDialog.collectAsState()
         val showPermissionUI by appPermissionViewModel.showPermissionUI.collectAsState()
 
+        LaunchedEffect(showPermissionDialog, allPermissionsGranted, showPermissionUI) {
+            if (showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false))
+                rootNavController.navigate(ScreenRouter.SelectCountryRoute)
+        }
+
         Box(modifier = Modifier.fillMaxSize().background(AppTheme.Colors.background)) {
             Box(modifier = Modifier.fillMaxSize()) {
-                AnimatedVisibility(
-                    visible = showPermissionDialog == false && (allPermissionsGranted || showPermissionUI == false),
-                    enter = fadeIn(),
-                    exit = fadeOut()
-                ) {
-                    goToScreenInOnboardingFlow.invoke(ScreenRouter.SelectCountryRoute)
-                }
-
                 AnimatedVisibility(
                     visible = showPermissionUI == true,
                     enter = fadeIn(),

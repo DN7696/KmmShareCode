@@ -8,8 +8,7 @@ interface IOnboardingFLowScreen<in T> {
     @Composable
     fun getScreen(
         screenParams: T?,
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     )
 }
 

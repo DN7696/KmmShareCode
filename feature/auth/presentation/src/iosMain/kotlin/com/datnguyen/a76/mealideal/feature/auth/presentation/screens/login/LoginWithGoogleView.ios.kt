@@ -7,7 +7,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButt
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 
 @Composable
-actual fun LoginWithGoogleView(viewModel: AuthViewModel, onSignInDone: () -> Unit) {
+actual fun LoginWithGoogleView(viewModel: AuthViewModel) {
     PrimaryButton(
         onClick = {
 

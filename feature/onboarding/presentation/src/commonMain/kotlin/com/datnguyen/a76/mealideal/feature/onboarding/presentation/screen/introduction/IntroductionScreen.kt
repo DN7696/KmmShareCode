@@ -10,9 +10,7 @@ class IntroductionScreen: IIntroductionScreen {
     @Composable
     override fun getScreen(
         screenParams: Nothing?,
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     ) {
-        TODO("Not yet implemented")
     }
 }

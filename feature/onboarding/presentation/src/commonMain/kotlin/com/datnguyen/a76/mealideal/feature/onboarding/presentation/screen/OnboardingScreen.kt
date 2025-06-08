@@ -12,13 +12,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Icon
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
@@ -28,6 +26,7 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,6 +52,7 @@ import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import com.datnguyen.a76.mealideal.core.navigation.onboarding.IOnboardingScreen
 import com.datnguyen.a76.mealideal.core.presentation.AppPermissionViewModel
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
+import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.age.AgeMetrics
@@ -80,8 +80,7 @@ class OnboardingScreen : IOnboardingScreen {
     @Composable
     override fun getScreen(
         screenParams: String?,
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     ) {
         val viewModel: OnboardingViewModel = koinViewModel()
         val state by viewModel.state.collectAsState()
@@ -100,6 +99,16 @@ class OnboardingScreen : IOnboardingScreen {
         val sheetState = remember {
             object {
                 var bottomSheetState: SheetState? = null
+            }
+        }
+
+        LaunchedEffect(state) {
+            state.doOnSuccessState {
+                if (it.data.isPassOnBoarding) {
+                    rootNavController.navigate(ScreenRouter.HomeWrapperFlowEntryRoute) {
+                        popUpTo(ScreenRouter.OnboardingFlowEntryRoute) { inclusive = true }
+                    }
+                }
             }
         }
 
@@ -337,6 +346,7 @@ private fun MetricDetailSheet(
                             style = MaterialTheme.typography.labelMedium,
                             color = AppTheme.Colors.primary
                         )
+
 //                        Icon(
 //                            imageVector = Icons.Default.Delete,
 //                            contentDescription = "Clear Metrics selections",

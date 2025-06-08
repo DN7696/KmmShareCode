@@ -7,24 +7,14 @@ import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import org.koin.compose.koinInject
 
 fun NavGraphBuilder.authGraph(
-    authFlowNavController: NavController,
     rootNavController: NavController
 ) {
-
-    val goToScreenInRoot: (ScreenRouter) -> Unit = {
-        rootNavController.navigate(it)
-    }
-
-    val goToScreenInAuthFlow: (ScreenRouter) -> Unit = {
-        authFlowNavController.navigate(it)
-    }
-
     composable<ScreenRouter.LoginRoute> {
         val loginScreen: ILoginScreen = koinInject()
-        loginScreen.getScreen(goToScreenInRoot, goToScreenInAuthFlow)
+        loginScreen.getScreen(rootNavController)
     }
     composable<ScreenRouter.RegisterRoute> {
         val registerScreen: IRegisterScreen = koinInject()
-        registerScreen.getScreen(goToScreenInRoot, goToScreenInAuthFlow)
+        registerScreen.getScreen(rootNavController)
     }
 }

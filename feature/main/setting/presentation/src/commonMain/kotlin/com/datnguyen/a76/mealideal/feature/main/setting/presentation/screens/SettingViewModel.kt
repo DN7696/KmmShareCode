@@ -1,7 +1,6 @@
 package com.datnguyen.a76.mealideal.feature.main.setting.presentation.screens
 
 import com.datnguyen.a76.mealideal.core.domain.model.AppThemeSetting
-import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.presentation.doOnSuccessState
 import com.datnguyen.a76.mealideal.core.presentation.viewmodel.BaseViewModel
@@ -16,7 +15,6 @@ class SettingViewModel(
     private val getAppSettingUseCase: IGetAppSettingUseCase,
     private val updateAppSettingUseCase: IUpdateAppSettingUseCase,
     private val signOutUseCase: ISignOutUseCase,
-    private val navigationAuthStateFactory: INavigationAuthStateFactory
 ) : BaseViewModel<SettingSuccessDataState>(viewModelHandler) {
 
     init {
@@ -71,7 +69,6 @@ class SettingViewModel(
         appResultExecute(
             { signOutUseCase() },
             onSuccess = {
-                navigationAuthStateFactory.setAuthenticated(false)
             }
         )
     }

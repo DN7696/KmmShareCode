@@ -2,7 +2,6 @@ package com.datnguyen.a76.mealideal.feature.auth.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.datnguyen.a76.mealideal.core.navigation.state.INavigationAuthStateFactory
 import com.datnguyen.a76.mealideal.core.presentation.handleResult
 import com.datnguyen.a76.mealideal.core.domain.model.User
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
@@ -21,7 +20,6 @@ class AuthViewModel(
     private val sendPasswordResetUseCase: ISendPasswordResetUseCase,
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,
     private val singInWithGoogleUseCase: ISignInWithGoogleUseCase,
-    private val authStateFactory: INavigationAuthStateFactory
 ) : ViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)
@@ -39,9 +37,6 @@ class AuthViewModel(
             getCurrentUserUseCase().handleResult(
                 onSuccess = { user ->
                     _user.value = user
-                    if (user != null) {
-                        authStateFactory.setAuthenticated(true)
-                    }
                 }
             )
         }
@@ -61,7 +56,6 @@ class AuthViewModel(
                     user?.let {
                         _user.value = user
                         _authState.value = AuthState.Success(user)
-                        authStateFactory.setAuthenticated(true)
                     }
                 },
                 onError = { error ->
@@ -71,12 +65,11 @@ class AuthViewModel(
         }
     }
 
-    fun signInWithGoogle(googleIdToken: String?, onSignInDone: () -> Unit) {
+    fun signInWithGoogle(googleIdToken: String?) {
         viewModelScope.launch {
             val result = singInWithGoogleUseCase.invoke(googleIdToken)
             result.handleResult(
                 onSuccess = { data ->
-                    onSignInDone.invoke()
                     checkCurrentUser()
                 }
             )

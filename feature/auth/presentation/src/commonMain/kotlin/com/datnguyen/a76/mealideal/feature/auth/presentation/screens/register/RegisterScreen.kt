@@ -28,8 +28,7 @@ import org.koin.compose.viewmodel.koinViewModel
 class RegisterScreen : IRegisterScreen{
     @Composable
     override fun getScreen(
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInAuthFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     ) {
         val viewModel: AuthViewModel = koinViewModel()
         var email by remember { mutableStateOf("") }
@@ -183,7 +182,7 @@ class RegisterScreen : IRegisterScreen{
                         style = AppTheme.Typography.body2,
                         color = AppTheme.Colors.primary,
                         modifier = Modifier.clickable {
-                            goToScreenInAuthFlow(ScreenRouter.LoginRoute)
+                            rootNavController.navigate(ScreenRouter.LoginRoute)
                         }
                     )
                 }

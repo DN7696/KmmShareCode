@@ -4,4 +4,4 @@ import androidx.compose.runtime.Composable
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 
 @Composable
-expect fun LoginWithGoogleView(viewModel: AuthViewModel, onSignInDone: () -> Unit)
+expect fun LoginWithGoogleView(viewModel: AuthViewModel)

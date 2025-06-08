@@ -6,7 +6,8 @@ data class OnboardingSuccessDataState(
     val availableMetrics: List<MetricDataUiItem>,
     val showingDetailMetric: MetricDataUiItem? = null,
     val canProceed: Boolean,
-    val isSheetLoading: Boolean = false
+    val isSheetLoading: Boolean = false,
+    val isPassOnBoarding: Boolean = false
 ) {
     fun isThisMetricSelected(metricDataUiItem: MetricDataUiItem): Boolean {
         return availableMetrics.firstOrNull { it == metricDataUiItem }?.isSelected == true

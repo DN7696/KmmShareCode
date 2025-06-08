@@ -6,10 +6,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Text
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+//import androidx.compose.material.icons.Icons
+//import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,9 +36,9 @@ class SelectCountryScreen : ISelectCountryScreen {
     @Composable
     override fun getScreen(
         screenParams: Nothing?,
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInOnboardingFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController
     ) {
+
         val viewModel: CountryViewModel = koinViewModel()
         val state by viewModel.state.collectAsState()
         val currentLanguage = appString(SharedRes.strings.current_language)
@@ -105,7 +106,7 @@ class SelectCountryScreen : ISelectCountryScreen {
                                     "vi" -> data.selectedCountry.name.viName
                                     else -> data.selectedCountry.name.commonName
                                 }
-                                goToScreenInOnboardingFlow.invoke(ScreenRouter.OnboardingRoute(countryName))
+                                rootNavController.navigate(ScreenRouter.OnboardingRoute(countryName))
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -139,7 +140,7 @@ fun SearchBar(
         modifier = Modifier
             .fillMaxWidth(),
         placeholder = appString(SharedRes.strings.search_countries),
-        leadingIcon = Icons.Default.Search,
+//        leadingIcon = Icons.Default.Search,
         singleLine = true,
     )
 }

@@ -16,7 +16,6 @@ val provideSettingFeaturePresentationModule = module {
             getAppSettingUseCase = get(),
             updateAppSettingUseCase = get(),
             signOutUseCase = get(),
-            navigationAuthStateFactory = get()
         )
     }
 
