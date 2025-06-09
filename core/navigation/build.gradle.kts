@@ -18,5 +18,18 @@ kotlin {
             implementation(libs.navigation.compose)
             implementation(libs.compose.material3)
         }
+
+        androidMain.dependencies {
+            // Nav compose ver 3 for android native test
+            // Integrate to KMM when supported
+            // Now kmm only supports ver 2
+            implementation(libs.androidx.navigation3.runtime)
+            implementation(libs.androidx.navigation3.ui)
+
+            // Require target min 36
+            implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+//            implementation(libs.androidx.material3.adaptive.navigation3)
+            implementation(libs.kotlinx.serialization.core)
+        }
     }
 }

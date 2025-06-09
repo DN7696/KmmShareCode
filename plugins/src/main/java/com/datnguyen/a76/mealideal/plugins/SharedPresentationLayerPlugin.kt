@@ -130,9 +130,6 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
 
                     implementation(libs.findLibrary("kotlinx-coroutines-core").get())
 
-                    implementation(libs.findLibrary("decompose").get())
-                    implementation(libs.findLibrary("decompose-extensions-compose").get())
-
                     implementation(libs.findLibrary("koin-core").get())
                     implementation(libs.findLibrary("koin-composeVM-multiplatform").get())
 
