@@ -13,16 +13,13 @@ import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.tabHome.homeTabGraph
 import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.tabSetting.settingTabGraph
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NavGraphBuilder.homeWrapperNavHost(
+fun homeWrapperNavHost(
     currentTabSelected: Int,
     rootNavController: NavHostController,
     tabHomeNavController: NavHostController,
     tabSettingNavController: NavHostController
 ) {
-
-print("currentTabSelected sdfsfsdf ${currentTabSelected}")
 
     Box(
         modifier = Modifier

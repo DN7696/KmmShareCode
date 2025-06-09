@@ -42,6 +42,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutli
 import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import com.datnguyen.a76.mealideal.core.navigation.auth.ILoginScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
+import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthShareViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthState
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -51,7 +52,14 @@ class LoginScreen : ILoginScreen {
     override fun getScreen(
         rootNavController: NavController
     ) {
+        // Default scope == current composable
         val viewModel: AuthViewModel = koinViewModel()
+
+        // Share scope = singleton in Auth Graph
+        val authGraphEntry = remember { rootNavController.getBackStackEntry(ScreenRouter.AuthFlowEntryRoute) }
+        val authViewModel = koinViewModel<AuthShareViewModel>(viewModelStoreOwner = authGraphEntry)
+        // Ver hilt
+//        val authViewModel: AuthFlowViewModel = hiltViewModel(authGraphEntry)
 
         var email by rememberSaveable { mutableStateOf("") }
         var password by remember { mutableStateOf("") }

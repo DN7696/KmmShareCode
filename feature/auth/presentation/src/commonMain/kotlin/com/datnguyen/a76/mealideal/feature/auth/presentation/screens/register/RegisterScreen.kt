@@ -13,6 +13,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
@@ -20,7 +21,9 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButt
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
 import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import com.datnguyen.a76.mealideal.core.navigation.auth.IRegisterScreen
+import com.datnguyen.a76.mealideal.core.navigation.navigateSingleTopTo
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
+import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthShareViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthState
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
 import org.koin.compose.viewmodel.koinViewModel
@@ -30,7 +33,15 @@ class RegisterScreen : IRegisterScreen{
     override fun getScreen(
         rootNavController: NavController
     ) {
+        // Default scope == current composable
         val viewModel: AuthViewModel = koinViewModel()
+
+        // Share scope = singleton in Auth Graph
+        val authGraphEntry = remember { rootNavController.getBackStackEntry(ScreenRouter.AuthFlowEntryRoute) }
+        val authViewModel = koinViewModel<AuthShareViewModel>(viewModelStoreOwner = authGraphEntry)
+        // Ver hilt
+//        val authViewModel: AuthFlowViewModel = hiltViewModel(authGraphEntry)
+
         var email by remember { mutableStateOf("") }
         var password by remember { mutableStateOf("") }
         var confirmPassword by remember { mutableStateOf("") }
@@ -182,7 +193,11 @@ class RegisterScreen : IRegisterScreen{
                         style = AppTheme.Typography.body2,
                         color = AppTheme.Colors.primary,
                         modifier = Modifier.clickable {
-                            rootNavController.navigate(ScreenRouter.LoginRoute)
+                            // Cach 1
+                            rootNavController.navigateSingleTopTo(ScreenRouter.LoginRoute)
+
+                            // Cach 2
+//                            rootNavController.popBackStack()
                         }
                     )
                 }

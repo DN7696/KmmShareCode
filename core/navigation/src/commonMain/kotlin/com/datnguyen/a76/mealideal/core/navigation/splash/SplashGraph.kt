@@ -13,13 +13,19 @@ fun NavGraphBuilder.splashGraph(
         val splashScreen: ISplashScreen = koinInject()
         splashScreen.getScreen(
             onGoToAuthFlow = {
-                rootNavController.navigate(ScreenRouter.AuthFlowEntryRoute)
+                rootNavController.navigate(ScreenRouter.AuthFlowEntryRoute) {
+                    popUpTo(ScreenRouter.SplashRoute) { inclusive = true }
+                }
             },
             onGoToOnboardingFlow = {
-                rootNavController.navigate(ScreenRouter.OnboardingFlowEntryRoute)
+                rootNavController.navigate(ScreenRouter.OnboardingFlowEntryRoute) {
+                    popUpTo(ScreenRouter.SplashRoute) { inclusive = true }
+                }
             },
             onGoToMainFlow = {
-                rootNavController.navigate(ScreenRouter.HomeWrapperFlowEntryRoute)
+                rootNavController.navigate(ScreenRouter.HomeWrapperFlowEntryRoute) {
+                    popUpTo(ScreenRouter.SplashRoute) { inclusive = true }
+                }
             }
         )
     }

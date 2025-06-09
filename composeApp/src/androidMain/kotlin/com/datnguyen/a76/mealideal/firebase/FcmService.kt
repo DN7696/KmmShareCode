@@ -30,7 +30,7 @@ class FcmService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        println("android fcm: onNewToken")
+//        println("android fcm: onNewToken")
         // Handle new token
         // save to storage
     }
