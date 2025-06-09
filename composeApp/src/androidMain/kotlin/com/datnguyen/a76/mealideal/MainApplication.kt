@@ -17,6 +17,7 @@ import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFacto
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
 import com.datnguyen.a76.mealideal.core.database.DatabaseDriver
+import com.datnguyen.a76.mealideal.core.navigation.MyViewModel
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -32,6 +33,7 @@ import org.koin.android.ext.koin.androidLogger
 import org.koin.core.component.KoinComponent
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 
@@ -112,5 +114,9 @@ private val androidFlatFormFirebaseModule = module {
     }
     factory<FbCloudFunc> {
         FbAndroidCloudFunctions()
+    }
+
+    viewModel {
+        MyViewModel()
     }
 }

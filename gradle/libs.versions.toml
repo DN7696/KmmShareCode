@@ -60,7 +60,6 @@ firebase-gitlive-sdk = "2.1.0"
 nav3Core = "1.0.0-alpha03"
 material3AdaptiveNav3 = "1.0.0-SNAPSHOT"
 lifecycleViewmodelNav3 = "1.0.0-alpha01"
-kotlinSerialization = "2.1.21"
 kotlinxSerializationCore = "1.8.1"
 
 [libraries]

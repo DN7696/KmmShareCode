@@ -33,7 +33,7 @@ fun getOrientationAndCutoutAwarePadding(basePadding: PaddingValues): PaddingValu
     val configuration = LocalConfiguration.current
 
     // Check if we need extra padding (Android 14 with insufficient insets)
-    val needsExtraPadding = Build.VERSION.SDK_INT < 35 && hasInsetCutout()
+    val needsExtraPadding = hasInsetCutout()
 
     if (!needsExtraPadding) return basePadding
 

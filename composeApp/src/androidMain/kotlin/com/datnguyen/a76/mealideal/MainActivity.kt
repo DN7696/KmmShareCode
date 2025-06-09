@@ -16,7 +16,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.arkivanov.decompose.defaultComponentContext
+import com.datnguyen.a76.mealideal.core.navigation.MyAppComposeV3
 
 /**
  * Xử lý theme changed
@@ -74,6 +74,9 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             App()
+
+            // Code test compose v3 - only for android - does not support kmm
+//            MyAppComposeV3()
         }
     }
 
