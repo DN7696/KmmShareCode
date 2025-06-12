@@ -125,6 +125,7 @@ class SharedPresentationLayerPlugin : Plugin<Project> {
                     implementation(libs.findLibrary("compose-components-uiToolingPreview").get())
                     implementation(libs.findLibrary("androidx-lifecycle-viewmodel").get())
                     implementation(libs.findLibrary("androidx-lifecycle-runtime-compose").get())
+                    implementation(libs.findLibrary("material-icons-extended").get())
 
                     implementation(libs.findLibrary("kotlinx-datetime").get())
 
