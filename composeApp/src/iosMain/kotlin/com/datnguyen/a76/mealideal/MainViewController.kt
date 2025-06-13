@@ -2,7 +2,6 @@ package com.datnguyen.a76.mealideal
 
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.ComposeUIViewController
-import com.arkivanov.essenty.lifecycle.ApplicationLifecycle
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
 import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
