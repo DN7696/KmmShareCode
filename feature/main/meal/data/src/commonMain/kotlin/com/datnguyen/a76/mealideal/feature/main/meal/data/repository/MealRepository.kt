@@ -8,7 +8,6 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.model.Nutrition
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.usecase.IGetNutritionUseCase
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.usecase.ISaveNutritionUseCase
-import io.ktor.client.HttpClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -20,7 +19,6 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class MealRepository(
-    private val httpClient: HttpClient,
     private val database: AppDatabase,
     private val getNutritionUseCase: IGetNutritionUseCase,
     private val saveNutritionUseCase: ISaveNutritionUseCase) : MealGateway {

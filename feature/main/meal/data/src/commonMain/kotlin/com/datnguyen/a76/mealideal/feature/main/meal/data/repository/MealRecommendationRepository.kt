@@ -4,6 +4,7 @@ import com.datnguyen.a76.db.AppDatabase
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
+import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationDataSource
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealGateway
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealRecommendationGateway
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.Meal
@@ -14,7 +15,6 @@ import com.datnguyen.a76.mealideal.feature.main.metrics.domain.usecase.IGetMetri
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.utils.MetricsHashUtil
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.model.Nutrition
 import dev.icerock.moko.resources.format
-import io.ktor.client.HttpClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -25,7 +25,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 class MealRecommendationRepository(
-    private val httpClient: HttpClient,
+    private val mealRecommendationDataSource: MealRecommendationDataSource,
     private val database: AppDatabase,
     private val mealGateway: MealGateway,
     private val getMetricsPromptUseCase: IGetMetricsPromptUseCase,

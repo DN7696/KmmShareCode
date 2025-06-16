@@ -1,30 +1,25 @@
 package com.datnguyen.a76.mealideal.feature.main.metrics.data.repository
 
 import com.datnguyen.a76.db.AppDatabase
-import com.datnguyen.a76.mealideal.core.data.utils.safeApiCall
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.domain.result.mapResultToSuccessData
 import com.datnguyen.a76.mealideal.core.domain.result.mapResultToType
 import com.datnguyen.a76.mealideal.core.domain.result.returnOnSuccessOrElse
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentLocationFromCacheUseCase
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
-import com.datnguyen.a76.mealideal.core.domain.usecase.IGetWeatherKeyUseCase
+import com.datnguyen.a76.mealideal.feature.main.metrics.data.datasource.WeatherDataSource
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.mapper.toWeatherMetrics
-import com.datnguyen.a76.mealideal.feature.main.metrics.data.model.WeatherApiResponse
 import com.datnguyen.a76.mealideal.feature.main.metrics.data.repository.base.BaseMetricsRepository
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.location.LocationMetrics
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.weather.WeatherMetrics
-import io.ktor.client.HttpClient
-import io.ktor.client.request.get
 import kotlinx.datetime.Clock
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 
 class ByWeatherMetricsRepository(
-    private val httpClient: HttpClient,
-    private val getWeatherKeyUseCase: IGetWeatherKeyUseCase,
+    private val weatherDataSource: WeatherDataSource,
     private val getLocationFromCacheUseCase: IGetCurrentLocationFromCacheUseCase,
     database: AppDatabase,
     json: Json,
@@ -40,10 +35,7 @@ class ByWeatherMetricsRepository(
         val weatherFromDb = super.collect()
 
         val invokeGetWeatherDataFromApi: suspend (Double, Double) -> AppResult<MetricData> = { lat, lng ->
-            val apiWeatherRes = safeApiCall<WeatherApiResponse> {
-                val key = getWeatherKeyUseCase().mapResultToSuccessData()
-                httpClient.get(urlString = "https://api.openweathermap.org/data/2.5/weather?lat=$lat&lon=$lng&appid=$key")
-            }
+            val apiWeatherRes = weatherDataSource.getWeather(lat, lng)
 
             val newMetricsWithLatestWeather =
                 apiWeatherRes.mapResultToType { it.toWeatherMetrics() }
@@ -92,10 +84,7 @@ class ByWeatherMetricsRepository(
 
         val locationFromCache = getLocationFromCacheUseCase()
         if (locationFromCache?.lat != null && locationFromCache.long != null) {
-            val apiWeatherRes = safeApiCall<WeatherApiResponse> {
-                val key = getWeatherKeyUseCase().mapResultToSuccessData()
-                httpClient.get(urlString = "https://api.openweathermap.org/data/2.5/weather?lat=${locationFromCache.lat}&lon=${locationFromCache.long}&appid=$key")
-            }
+            val apiWeatherRes = weatherDataSource.getWeather(locationFromCache.lat!!, locationFromCache.long!!)
 
             val newMetricsWithLatestWeather =
                 apiWeatherRes.mapResultToType { it.toWeatherMetrics() }

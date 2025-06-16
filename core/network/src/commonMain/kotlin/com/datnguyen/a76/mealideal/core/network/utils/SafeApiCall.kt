@@ -1,4 +1,4 @@
-package com.datnguyen.a76.mealideal.core.data.utils
+package com.datnguyen.a76.mealideal.core.network.utils
 
 import com.datnguyen.a76.mealideal.core.domain.exception.AppSpecificCustomException
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult

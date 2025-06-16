@@ -43,6 +43,7 @@ include(":core:database")
 include(":core:resources")
 include(":core:appdesign")
 include(":core:navigation")
+include(":core:ads")
 
 include(":feature:onboarding:presentation")
 include(":feature:onboarding:domain")
@@ -54,6 +55,7 @@ include(":feature:main:home:data")
 
 include(":feature:main:metrics:domain")
 include(":feature:main:metrics:data")
+include(":feature:main:metrics:datasource")
 include(":feature:main:metrics:presentation")
 
 include(":feature:main:history:domain")
@@ -62,6 +64,7 @@ include(":feature:main:history:presentation")
 
 include(":feature:main:meal:domain")
 include(":feature:main:meal:data")
+include(":feature:main:meal:datasource")
 include(":feature:main:meal:presentation")
 
 include(":feature:main:nutrition:domain")

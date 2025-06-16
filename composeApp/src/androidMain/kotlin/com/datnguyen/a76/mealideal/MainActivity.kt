@@ -16,6 +16,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.datnguyen.a76.mealideal.core.ads.initAndroidAds
 import com.datnguyen.a76.mealideal.core.navigation.MyAppComposeV3
 
 /**
@@ -71,6 +72,8 @@ class MainActivity : ComponentActivity() {
         // i will set padding by myself!"
         // Enabled automatically From android 15
         enableEdgeToEdge()
+
+        initAndroidAds(this)
 
         setContent {
             App()

@@ -26,6 +26,7 @@ junit = "4.13.2"
 kotlin = "2.1.20"
 kotlinStdlib = "2.1.20"
 materialIconsExtended = "1.7.3"
+playServicesAds = "24.4.0"
 runner = "1.6.2"
 core = "1.10.1"
 material3 = "1.3.2"
@@ -117,6 +118,7 @@ compose-components-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling",
 androidx-ui-android = { group = "androidx.compose.ui", name = "ui-android", version.ref = "uiAndroid" }
 material-icons-extended = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "materialIconsExtended" }
 navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
 screen-size = { module = "dev.chrisbanes.material3:material3-window-size-class-multiplatform", version.ref = "size" }
 
 # Compose Nav Ver 3 for android only

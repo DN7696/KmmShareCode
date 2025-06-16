@@ -12,6 +12,8 @@ kotlin {
             implementation(projects.core.domain)
             implementation(projects.core.data)
             implementation(projects.core.appdesign)
+            api(projects.core.ads)
+
             api(projects.core.resources)
             api(projects.config)
         }

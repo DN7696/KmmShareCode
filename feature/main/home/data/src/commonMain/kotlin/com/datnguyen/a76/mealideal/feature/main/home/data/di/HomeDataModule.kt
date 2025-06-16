@@ -6,6 +6,6 @@ import org.koin.dsl.module
 
 val provideHomeFeatureDataModule = module {
     factory<ChatGateway> {
-        ChatRepository(get())
+        ChatRepository()
     }
 }

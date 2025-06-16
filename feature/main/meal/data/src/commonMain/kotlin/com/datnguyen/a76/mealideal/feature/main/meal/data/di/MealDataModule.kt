@@ -9,7 +9,7 @@ import org.koin.dsl.module
 
 val provideMealFeatureDataModule = module {
     factory<MealGateway> {
-        MealRepository(get(), get(), get(), get())
+        MealRepository(get(), get(), get())
     }
     factory<MealRecommendationGateway> {
         MealRecommendationRepository(get(), get(), get(), get(), get())

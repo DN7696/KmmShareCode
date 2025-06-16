@@ -5,7 +5,6 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(projects.core.network)
             implementation(projects.core.domain)
             implementation(projects.core.data)
 

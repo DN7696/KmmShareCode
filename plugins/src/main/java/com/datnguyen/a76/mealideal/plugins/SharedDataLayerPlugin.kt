@@ -61,8 +61,6 @@ class SharedDataLayerPlugin : Plugin<Project> {
         kotlinExt.sourceSets.apply {
             getByName("androidMain").apply {
                 dependencies {
-                    implementation(libs.findLibrary("ktor-client-okhttp").get())
-                    implementation(libs.findLibrary("ktor-client-android").get())
                     implementation(libs.findLibrary("kotlinx-coroutines-android").get())
 
                     implementation(libs.findLibrary("koin-android").get())
@@ -91,18 +89,12 @@ class SharedDataLayerPlugin : Plugin<Project> {
             ).forEach { iosTarget ->
                 with(iosTarget) {
                     dependencies {
-                        implementation(libs.findLibrary("ktor-client-darwin").get())
                         implementation(libs.findLibrary("delight-native-driver").get())
                     }
                 }
             }
             getByName("commonMain").apply {
                 dependencies {
-
-                    implementation(libs.findLibrary("ktor-client-core").get())
-                    implementation(libs.findLibrary("ktor-client-auth").get())
-                    implementation(libs.findLibrary("ktor-client-logging-jvm").get())
-                    implementation(libs.findLibrary("ktor-client-content-negotiation").get())
                     implementation(libs.findLibrary("ktor-serialization-kotlinx-json").get())
                     implementation(libs.findLibrary("kotlinx-coroutines-core").get())
                     implementation(libs.findLibrary("kotlinx-datetime").get())

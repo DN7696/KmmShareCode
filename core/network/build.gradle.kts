@@ -1,5 +1,5 @@
 plugins {
-    id("com.datnguyen.a76.mealideal.plugins.shared.data")
+    id("com.datnguyen.a76.mealideal.plugins.shared.datasource")
 }
 
 android {

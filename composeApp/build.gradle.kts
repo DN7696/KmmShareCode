@@ -27,6 +27,7 @@ kotlin {
             implementation(projects.core.presentation)
             implementation(projects.core.appdesign)
             implementation(projects.core.navigation)
+            implementation(projects.core.ads)
 
             implementation(projects.feature.auth.presentation)
             implementation(projects.feature.auth.data)
@@ -41,9 +42,11 @@ kotlin {
             implementation(projects.feature.main.setting.domain)
 
             implementation(projects.feature.main.metrics.data)
+            implementation(projects.feature.main.metrics.datasource)
             implementation(projects.feature.main.metrics.domain)
 
             implementation(projects.feature.main.meal.data)
+            implementation(projects.feature.main.meal.datasource)
             implementation(projects.feature.main.meal.domain)
             implementation(projects.feature.main.meal.presentation)
 

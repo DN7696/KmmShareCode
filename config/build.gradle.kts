@@ -22,6 +22,9 @@ kotlin {
             buildConfigField(FieldSpec.Type.STRING, "GOOGLE_SIGN_IN_CLIENT_ID", getLocalProperty("GOOGLE_SIGN_IN_CLIENT_ID_DEBUG"))
             buildConfigField(FieldSpec.Type.STRING, "AI_KEY", getLocalProperty("AI_KEY"))
             buildConfigField(FieldSpec.Type.STRING, "WEATHER_KEY", getLocalProperty("WEATHER_KEY"))
+            buildConfigField(FieldSpec.Type.STRING, "ADS_BANNER_TEST", getLocalProperty("ADS_BANNER_TEST"))
+            buildConfigField(FieldSpec.Type.STRING, "ADS_INTERSTITIAL_TEST", getLocalProperty("ADS_INTERSTITIAL_TEST"))
+            buildConfigField(FieldSpec.Type.STRING, "ADS_REWARDS_TEST", getLocalProperty("ADS_REWARDS_TEST"))
         }
 
         defaultConfigs("release") {

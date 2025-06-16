@@ -1,5 +1,8 @@
 package com.datnguyen.a76.mealideal.feature.auth.data.repository
 
+//import dev.gitlive.firebase.Firebase
+//import dev.gitlive.firebase.firestore.FirebaseFirestoreException
+//import dev.gitlive.firebase.messaging.messaging
 import com.datnguyen.a76.mealideal.core.appfirebase.AnalyticsEvent
 import com.datnguyen.a76.mealideal.core.appfirebase.AnalyticsParam
 import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
@@ -7,27 +10,18 @@ import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
 import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
 import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
 import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
-import com.datnguyen.a76.mealideal.core.data.db.RocketLaunch
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
-import com.datnguyen.a76.mealideal.core.data.repository.CurrentUserRepository
-import com.datnguyen.a76.mealideal.core.data.utils.safeApiCall
 import com.datnguyen.a76.mealideal.core.domain.gateway.CurrentUserGateway
+import com.datnguyen.a76.mealideal.core.domain.model.User
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorEntity
 import com.datnguyen.a76.mealideal.core.domain.result.ErrorType
 import com.datnguyen.a76.mealideal.feature.auth.domain.AuthGateway
-import com.datnguyen.a76.mealideal.core.domain.model.User
-//import dev.gitlive.firebase.Firebase
-//import dev.gitlive.firebase.firestore.FirebaseFirestoreException
-//import dev.gitlive.firebase.messaging.messaging
-import io.ktor.client.HttpClient
-import io.ktor.client.request.get
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
 class AuthRepository(
-    private val httpClient: HttpClient,
     private val defaultFactory: SettingsFactory,
     private val encryptedFactory: EncryptedSettingsFactory,
     private val nativeRemoteConfig: FbRemoteConfig,
@@ -59,15 +53,16 @@ class AuthRepository(
 //    }
 
     override suspend fun loginSuspend(): AppResult<String> {
-        return safeApiCall {
-            httpClient.get(urlString = "https://ktor.io/docs/") {
-//            parameter("key", "value")
-//            header("key", "value")
-//            contentType(ContentType.Application.Json)
-//            setBody(body)
-//            setRetryPolicy(RetryPolicy())
-            }
-        }
+        return AppResult.Success("")
+//        return safeApiCall {
+//            httpClient.get(urlString = "https://ktor.io/docs/") {
+////            parameter("key", "value")
+////            header("key", "value")
+////            contentType(ContentType.Application.Json)
+////            setBody(body)
+////            setRetryPolicy(RetryPolicy())
+//            }
+//        }
     }
 
     override fun loginFlow(): Flow<AppResult<String>> {

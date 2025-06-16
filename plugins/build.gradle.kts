@@ -36,6 +36,10 @@ gradlePlugin {
             id = "com.datnguyen.a76.mealideal.plugins.shared.data"
             implementationClass = "com.datnguyen.a76.mealideal.plugins.SharedDataLayerPlugin"
         }
+        create("sharedDataSourcePlugin") {
+            id = "com.datnguyen.a76.mealideal.plugins.shared.datasource"
+            implementationClass = "com.datnguyen.a76.mealideal.plugins.SharedDataSourcePlugin"
+        }
         create("sharedDomainPlugin") {
             id = "com.datnguyen.a76.mealideal.plugins.shared.domain"
             implementationClass = "com.datnguyen.a76.mealideal.plugins.SharedDomainLayerPlugin"
