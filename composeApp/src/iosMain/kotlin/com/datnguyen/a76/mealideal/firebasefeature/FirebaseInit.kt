@@ -35,6 +35,17 @@ object FirebaseInit {
 
             // Clean up temp file
             cleanupTempFile(tempPlistPath)
+
+            val app = FIRApp.defaultApp()
+            if (app != null) {
+                println("✅ Firebase configured successfully")
+                println("📱 App name: ${app.name}")
+                true
+            } else {
+                println("❌ Firebase configuration failed")
+                false
+            }
+
         } else {
             println("❌ Failed to create temporary plist file")
             initializeFirebaseDefault()

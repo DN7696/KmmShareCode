@@ -1,10 +1,42 @@
 package com.datnguyen.a76.mealideal.firebasefeature
 
+import cocoapods.FirebaseAuth.FIRAuth
+import cocoapods.FirebaseAuth.FIRAuthResultCallback
 import com.datnguyen.a76.mealideal.composeappgateway.FbUser
+import com.datnguyen.a76.mealideal.core.domain.model.User
+import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
+import platform.Foundation.NSError
+import kotlin.coroutines.resume
 
-class FbIosAuth: FbAuth {
+@OptIn(ExperimentalForeignApi::class)
+class FbIosAuth : FbAuth {
+
+    private val auth: FIRAuth  by lazy {
+        FIRAuth.auth()
+    }
+
     override suspend fun signInWithEmail(email: String, password: String): Boolean {
-        return true
+        return withContext(Dispatchers.IO) {
+            suspendCancellableCoroutine { continuation ->
+
+                auth.signInWithEmail(email = email, password = password) { authResult, error ->
+                    println("AUTH --- ${authResult} -- ${error}")
+                    if (error == null) {
+                        continuation.resume(
+                            true
+                        )
+                    } else {
+                        continuation.resume(
+                            false
+                        )
+                    }
+                }
+            }
+        }
     }
 
     override suspend fun signUpWithEmail(email: String, password: String): Boolean {
@@ -16,7 +48,14 @@ class FbIosAuth: FbAuth {
     }
 
     override fun getCurrentUser(): FbUser? {
-        return null
+        return auth.currentUser()?.let { firebaseUser ->
+            FbUser(
+                uid = firebaseUser.uid(),
+                email = firebaseUser.email(),
+                displayName = firebaseUser.displayName(),
+                photoUrl = firebaseUser.photoURL()?.toString()
+            )
+        }
     }
 
     override suspend fun sendPasswordReset(email: String) {
@@ -24,9 +63,9 @@ class FbIosAuth: FbAuth {
     }
 
     override suspend fun signInWithGoogle(googleIdToken: String): FbUser {
-       return FbUser(
-           "", "", "", ""
-       )
+        return FbUser(
+            "", "", "", ""
+        )
 //        return try {
 //            // 1. Configure Google Sign In
 //            GIDSignIn.sharedInstance.configuration = GIDConfiguration(
