@@ -47,6 +47,13 @@ class RegisterScreen : IRegisterScreen{
         var confirmPassword by remember { mutableStateOf("") }
         var displayName by remember { mutableStateOf("") }
         val authState by viewModel.authState.collectAsState()
+        val user by viewModel.user.collectAsState()
+
+        LaunchedEffect(user) {
+          if (user != null) {
+              rootNavController.navigateSingleTopTo(ScreenRouter.LoginRoute)
+          }
+        }
 
         Box(
             modifier = Modifier
@@ -149,7 +156,7 @@ class RegisterScreen : IRegisterScreen{
                             text = appString(SharedRes.strings.register_button),
                             onClick = {
                                 if (password == confirmPassword) {
-//                                    viewModel.signUp(email, password, displayName)
+                                    viewModel.signUp(email, password, displayName)
                                 }
                             },
                             enabled = email.isNotEmpty() && password.isNotEmpty() &&
@@ -162,7 +169,7 @@ class RegisterScreen : IRegisterScreen{
                             text = appString(SharedRes.strings.register_button),
                             onClick = {
                                 if (password == confirmPassword) {
-//                                    viewModel.signUp(email, password, displayName)
+                                    viewModel.signUp(email, password, displayName)
                                 }
                             },
                             enabled = email.isNotEmpty() && password.isNotEmpty() &&

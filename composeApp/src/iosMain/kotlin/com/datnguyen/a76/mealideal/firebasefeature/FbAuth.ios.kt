@@ -40,11 +40,27 @@ class FbIosAuth : FbAuth {
     }
 
     override suspend fun signUpWithEmail(email: String, password: String): Boolean {
-        return true
+        return withContext(Dispatchers.IO) {
+            suspendCancellableCoroutine { continuation ->
+
+                auth.createUserWithEmail(email = email, password = password) { authResult, error ->
+
+                    if (error == null && authResult?.user() != null) {
+                        continuation.resume(true)
+                    } else {
+                        continuation.resume(false)
+                    }
+                }
+            }
+        }
     }
 
     override suspend fun signOut() {
-
+        try {
+            auth.signOut(null)
+        } catch (e: Exception) {
+            println("❌ Sign out error: ${e.message}")
+        }
     }
 
     override fun getCurrentUser(): FbUser? {
@@ -59,7 +75,6 @@ class FbIosAuth : FbAuth {
     }
 
     override suspend fun sendPasswordReset(email: String) {
-
     }
 
     override suspend fun signInWithGoogle(googleIdToken: String): FbUser {
@@ -68,7 +83,7 @@ class FbIosAuth : FbAuth {
         )
 //        return try {
 //            // 1. Configure Google Sign In
-//            GIDSignIn.sharedInstance.configuration = GIDConfiguration(
+//            GIDS.sharedInstance.configuration = GIDConfiguration(
 //                clientID: FIRApp.defaultApp()?.options?.clientID ?? ""
 //            )
 //

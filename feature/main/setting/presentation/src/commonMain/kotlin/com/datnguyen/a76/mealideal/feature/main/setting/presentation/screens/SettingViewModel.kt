@@ -69,6 +69,10 @@ class SettingViewModel(
         appResultExecute(
             { signOutUseCase() },
             onSuccess = {
+                state.value.doOnSuccessState { currentState ->
+                    val currentData = currentState.data
+                    updateState(currentState.copy(data = currentData.copy(isLoggedOut = true)))
+                }
             }
         )
     }

@@ -55,4 +55,13 @@
         <light>@color/valueColor</light>
         <dark>@color/referenceColor</dark>
     </color>
+
+    <color name="selected">
+        <light>#388E3C</light>
+        <dark>#A5D6A7</dark>
+    </color>
+    <color name="unselected">
+        <light>#9E9E9E</light>
+        <dark>#616161</dark>
+    </color>
 </resources>

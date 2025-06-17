@@ -22,10 +22,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.BlendMode.Companion.Screen
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -38,6 +40,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.LoadingScre
 import com.datnguyen.a76.mealideal.core.domain.model.AppThemeSetting
 import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.tabSetting.ISettingTabScreen
+import com.datnguyen.a76.mealideal.core.navigation.navigateSingleTopTo
 import com.datnguyen.a76.mealideal.core.presentation.BaseScreenState
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.main.setting.presentation.state.SettingSuccessDataState
@@ -47,12 +50,26 @@ class SettingTabScreen : ISettingTabScreen {
 
     @Composable
     override fun getScreen(
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInHomeTabFlow: (ScreenRouter) -> Unit,
-        goToScreenInSettingTabFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController,
+        tabHomeNavController: NavController,
+        tabSettingNavController: NavController
     ) {
         val viewModel: SettingViewModel = koinViewModel()
         val appSetting by viewModel.state.collectAsState()
+
+
+        LaunchedEffect(appSetting) {
+            if (appSetting is BaseScreenState.Success) {
+                val data = (appSetting as BaseScreenState.Success<SettingSuccessDataState>).data
+                if (data.isLoggedOut) {
+                    rootNavController.navigate(ScreenRouter.AuthFlowEntryRoute) {
+                        popUpTo<ScreenRouter.HomeWrapperFlowEntryRoute> {
+                            inclusive = true
+                        }
+                    }
+                }
+            }
+        }
         Box {
             when (appSetting) {
                 is BaseScreenState.Loading -> {

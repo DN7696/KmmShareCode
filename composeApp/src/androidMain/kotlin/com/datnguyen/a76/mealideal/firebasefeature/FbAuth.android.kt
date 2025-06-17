@@ -50,7 +50,11 @@ class AndroidFbAuth : FbAuth {
     }
 
     override suspend fun signOut() {
-        auth.signOut()
+        try {
+            auth.signOut()
+        } catch (e: Exception) {
+            println("❌ Sign out error: ${e.message}")
+        }
     }
 
     override fun getCurrentUser(): FbUser? {

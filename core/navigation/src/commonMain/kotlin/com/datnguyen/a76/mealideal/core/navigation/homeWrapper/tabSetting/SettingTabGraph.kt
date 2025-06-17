@@ -13,20 +13,8 @@ fun NavGraphBuilder.settingTabGraph(
     rootNavController: NavController
 ) {
 
-    val goToScreenInRoot: (ScreenRouter) -> Unit = {
-        rootNavController.navigate(it)
-    }
-
-    val goToScreenInHomeTabFlow: (ScreenRouter) -> Unit = {
-        homeTabNavController.navigate(it)
-    }
-
-    val goToScreenInSettingTabFlow: (ScreenRouter) -> Unit = {
-        settingTabNavController.navigate(it)
-    }
-
     composable<ScreenRouter.SettingTabRoute> {
         val settingTabScreen: ISettingTabScreen = koinInject()
-        settingTabScreen.getScreen(goToScreenInRoot, goToScreenInHomeTabFlow, goToScreenInSettingTabFlow)
+        settingTabScreen.getScreen(rootNavController, homeTabNavController, settingTabNavController)
     }
 }

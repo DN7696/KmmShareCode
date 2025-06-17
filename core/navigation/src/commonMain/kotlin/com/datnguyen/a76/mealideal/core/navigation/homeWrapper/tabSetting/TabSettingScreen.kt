@@ -7,9 +7,9 @@ import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 interface ISettingTabFlowScreen {
     @Composable
     fun getScreen(
-        goToScreenInRoot: (ScreenRouter) -> Unit,
-        goToScreenInHomeTabFlow: (ScreenRouter) -> Unit,
-        goToScreenInSettingTabFlow: (ScreenRouter) -> Unit
+        rootNavController: NavController,
+        tabHomeNavController: NavController,
+        tabSettingNavController: NavController
     )
 }
 

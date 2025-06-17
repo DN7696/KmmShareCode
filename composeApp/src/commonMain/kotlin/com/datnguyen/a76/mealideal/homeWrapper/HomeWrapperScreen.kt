@@ -16,10 +16,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.unit.dp
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appColor
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.IHomeWrapperScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 
@@ -54,8 +56,8 @@ class HomeWrapperScreen : IHomeWrapperScreen {
             BottomNavigation(
                 elevation = 0.dp,
                 modifier = Modifier.Companion.fillMaxWidth(),
-                backgroundColor = Color.Companion.White,
-                contentColor = Color.Companion.Black,
+                backgroundColor = AppTheme.Colors.surface,
+                contentColor = AppTheme.Colors.onSurface,
             ) {
                 bottomNavigationItems.forEach { bottomItem ->
                     val isTabSelected = {
@@ -64,21 +66,32 @@ class HomeWrapperScreen : IHomeWrapperScreen {
                     val label = @Composable {
                         Text(
                             appString(id = bottomItem.tabStringId!!),
-                            color = if (isTabSelected()) appColor(
-                                SharedRes.colors.primary
-                            ) else Color.Black
+                            color = appColor(
+                                if (isTabSelected()) SharedRes.colors.selected else SharedRes.colors.unselected
+                            )
                         )
                     }
                     BottomNavigationItem(
                         icon = {
                             (if (isTabSelected()) bottomItem.selectedIcon else bottomItem.unSelectedIcon)?.let {
-                                Image(painter = appLocalImagePainter(it), "")
+                                Image(
+                                    painter = appLocalImagePainter(it),
+                                    "",
+                                    colorFilter = ColorFilter.tint(
+                                        appColor(
+                                            if (isTabSelected()) SharedRes.colors.selected else SharedRes.colors.unselected
+                                        )
+                                    )
+                                )
                             }
                         },
                         label = if (bottomItem.tabStringId != null) label else null,
                         selected = isTabSelected(),
                         selectedContentColor = appColor(
-                            SharedRes.colors.primary
+                            SharedRes.colors.selected
+                        ),
+                        unselectedContentColor = appColor(
+                            SharedRes.colors.unselected
                         ),
                         onClick = {
                             onTabIndexChange.invoke(bottomItem.tabIndex)

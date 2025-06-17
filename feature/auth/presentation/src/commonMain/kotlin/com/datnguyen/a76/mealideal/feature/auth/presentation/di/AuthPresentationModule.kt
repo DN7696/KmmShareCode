@@ -20,6 +20,7 @@ val provideAuthFeaturePresentationModule = module {
             sendPasswordResetUseCase = get(),
             getCurrentUserUseCase = get(),
             singInWithGoogleUseCase = get(),
+            logoutUseCase = get()
         )
     }
 

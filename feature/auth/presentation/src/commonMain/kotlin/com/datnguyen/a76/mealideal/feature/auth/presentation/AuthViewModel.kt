@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.datnguyen.a76.mealideal.core.presentation.handleResult
 import com.datnguyen.a76.mealideal.core.domain.model.User
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetCurrentUserUseCase
+import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ILogoutUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISendPasswordResetUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignInWithEmailUseCase
 import com.datnguyen.a76.mealideal.feature.auth.domain.usecases.ISignInWithGoogleUseCase
@@ -20,6 +21,7 @@ class AuthViewModel(
     private val sendPasswordResetUseCase: ISendPasswordResetUseCase,
     private val getCurrentUserUseCase: IGetCurrentUserUseCase,
     private val singInWithGoogleUseCase: ISignInWithGoogleUseCase,
+    private val logoutUseCase: ILogoutUseCase,
 ) : ViewModel() {
 
     private val _user = MutableStateFlow<User?>(null)
@@ -68,6 +70,28 @@ class AuthViewModel(
     fun signInWithGoogle(googleIdToken: String?) {
         viewModelScope.launch {
             val result = singInWithGoogleUseCase.invoke(googleIdToken)
+            result.handleResult(
+                onSuccess = { data ->
+                    checkCurrentUser()
+                }
+            )
+        }
+    }
+
+    fun signUp(email: String, passWord: String, displayName: String) {
+        viewModelScope.launch {
+            val result = signUpWithEmailUseCase.invoke(email, passWord)
+            result.handleResult(
+                onSuccess = { data ->
+                    checkCurrentUser()
+                }
+            )
+        }
+    }
+
+    fun signOut() {
+        viewModelScope.launch {
+            val result = logoutUseCase.invoke()
             result.handleResult(
                 onSuccess = { data ->
                     checkCurrentUser()
