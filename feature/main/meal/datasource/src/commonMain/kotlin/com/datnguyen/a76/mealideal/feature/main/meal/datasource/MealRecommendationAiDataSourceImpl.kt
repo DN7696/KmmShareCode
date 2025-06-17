@@ -2,49 +2,27 @@ package com.datnguyen.a76.mealideal.feature.main.meal.datasource
 
 import com.datnguyen.a76.mealideal.config.AppPublicConfig
 import com.datnguyen.a76.mealideal.core.domain.result.AppResult
-import com.datnguyen.a76.mealideal.core.domain.result.mapResultToSuccessData
 import com.datnguyen.a76.mealideal.core.domain.usecase.IGetAiKeyUseCase
-import com.datnguyen.a76.mealideal.core.network.requestLogger
-import com.datnguyen.a76.mealideal.core.network.utils.InstantSerializer
 import com.datnguyen.a76.mealideal.core.network.utils.safeApiCall
-import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationDataSource
+import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationAiDataSource
+import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationLocalDbDataSource
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.Meal
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.MealRecommendation
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MealType
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 import com.datnguyen.a76.mealideal.feature.main.nutrition.domain.model.Nutrition
 import io.ktor.client.HttpClient
-import io.ktor.client.plugins.HttpTimeout
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.client.plugins.defaultRequest
-import io.ktor.client.plugins.logging.LogLevel
-import io.ktor.client.plugins.logging.Logging
-import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
-import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
-import io.ktor.http.HttpHeaders.ContentType
-import io.ktor.http.contentType
-import io.ktor.http.headers
-import io.ktor.serialization.kotlinx.json.json
-import kotlinx.datetime.Instant
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
-import kotlinx.serialization.json.putJsonArray
-import kotlinx.serialization.modules.SerializersModule
 
-class MealRecommendationDataSourceImpl(
+class MealRecommendationAiDataSourceImpl(
     private val httpClient: HttpClient,
     private val getAiKeyUseCase: IGetAiKeyUseCase
-) : MealRecommendationDataSource {
+) : MealRecommendationAiDataSource {
 
     override suspend fun getMealRecommendation(prompt: String): AppResult<MealRecommendation?> {
         return AppResult.Success(mockMealRecommendations.random())
@@ -61,14 +39,6 @@ class MealRecommendationDataSourceImpl(
         }
 
         return AppResult.Success(null)
-    }
-
-    override suspend fun saveRecommendation(
-        metrics: List<MetricData>,
-        meal: Meal,
-        score: Float
-    ): AppResult<String> {
-        TODO("Not yet implemented")
     }
 
     private val mockMealRecommendations = listOf(

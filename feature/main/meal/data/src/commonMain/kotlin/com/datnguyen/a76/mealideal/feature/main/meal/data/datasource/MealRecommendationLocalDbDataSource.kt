@@ -5,11 +5,10 @@ import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.Meal
 import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.MealRecommendation
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
-interface MealRecommendationDataSource {
-    suspend fun getMealRecommendation(prompt: String): AppResult<MealRecommendation?>
+interface MealRecommendationLocalDbDataSource {
+    suspend fun getMealRecommendation(metricsHash: String): AppResult<MealRecommendation?>
     suspend fun saveRecommendation(
-        metrics: List<MetricData>,
-        meal: Meal,
-        score: Float
+        metricsHash: String,
+        mealRecommendation: MealRecommendation
     ): AppResult<String>
 }

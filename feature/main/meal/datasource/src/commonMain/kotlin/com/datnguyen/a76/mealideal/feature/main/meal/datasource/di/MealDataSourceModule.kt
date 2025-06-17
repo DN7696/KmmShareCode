@@ -1,16 +1,22 @@
 package com.datnguyen.a76.mealideal.feature.main.meal.datasource.di
 
 
-import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationDataSource
-import com.datnguyen.a76.mealideal.feature.main.meal.data.repository.MealRecommendationRepository
-import com.datnguyen.a76.mealideal.feature.main.meal.data.repository.MealRepository
-import com.datnguyen.a76.mealideal.feature.main.meal.datasource.MealRecommendationDataSourceImpl
-import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealGateway
-import com.datnguyen.a76.mealideal.feature.main.meal.domain.gateway.MealRecommendationGateway
+import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationAiDataSource
+import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationFireStoreDataSource
+import com.datnguyen.a76.mealideal.feature.main.meal.data.datasource.MealRecommendationLocalDbDataSource
+import com.datnguyen.a76.mealideal.feature.main.meal.datasource.MealRecommendationAiDataSourceImpl
+import com.datnguyen.a76.mealideal.feature.main.meal.datasource.MealRecommendationFireStoreSourceImpl
+import com.datnguyen.a76.mealideal.feature.main.meal.datasource.MealRecommendationLocalDbDataSourceImpl
 import org.koin.dsl.module
 
 val provideMealFeatureDataSourceModule = module {
-    factory<MealRecommendationDataSource> {
-        MealRecommendationDataSourceImpl(get(), get())
+    factory<MealRecommendationAiDataSource> {
+        MealRecommendationAiDataSourceImpl(get(), get())
+    }
+    factory<MealRecommendationFireStoreDataSource> {
+        MealRecommendationFireStoreSourceImpl()
+    }
+    factory<MealRecommendationLocalDbDataSource> {
+        MealRecommendationLocalDbDataSourceImpl(get(), get())
     }
 }
