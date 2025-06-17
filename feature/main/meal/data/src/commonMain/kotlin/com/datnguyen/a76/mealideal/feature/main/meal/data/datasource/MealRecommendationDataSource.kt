@@ -6,7 +6,7 @@ import com.datnguyen.a76.mealideal.feature.main.meal.domain.model.MealRecommenda
 import com.datnguyen.a76.mealideal.feature.main.metrics.domain.model.MetricData
 
 interface MealRecommendationDataSource {
-    suspend fun getMealRecommendation(metrics: List<MetricData>): AppResult<MealRecommendation?>
+    suspend fun getMealRecommendation(prompt: String): AppResult<MealRecommendation?>
     suspend fun saveRecommendation(
         metrics: List<MetricData>,
         meal: Meal,

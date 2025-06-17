@@ -11,6 +11,6 @@ import org.koin.dsl.module
 
 val provideMealFeatureDataSourceModule = module {
     factory<MealRecommendationDataSource> {
-        MealRecommendationDataSourceImpl(get())
+        MealRecommendationDataSourceImpl(get(), get())
     }
 }

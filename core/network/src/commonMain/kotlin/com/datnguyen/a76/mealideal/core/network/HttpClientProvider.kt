@@ -17,6 +17,7 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import io.ktor.client.request.header
+import io.ktor.http.contentType
 import kotlinx.datetime.Instant
 import kotlinx.serialization.modules.SerializersModule
 
@@ -32,7 +33,7 @@ class HttpClientProvider(
         install(DefaultRequest) {
             // Default header
             header("Accept", "application/json")
-//            header("Authorization", "Bearer ${getAuthToken()}")
+            contentType(ContentType.Application.Json)
         }
 
         install(Logging) {
@@ -57,7 +58,7 @@ class HttpClientProvider(
             socketTimeoutMillis = timeout
         }
 
-        applyApiKeyInterceptor(getCurrentUserUseCase, getAiKeyUseCase)
+//        applyApiKeyInterceptor(getCurrentUserUseCase, getAiKeyUseCase)
 //        applyResponseAuthInterceptor()
 //        applyRetryInterceptor()
     }
