@@ -1,6 +1,7 @@
 package com.datnguyen.a76.mealideal.homeWrapper
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +23,7 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appColor
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appLocalImagePainter
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.appString
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
+import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.Colors
 import com.datnguyen.a76.mealideal.core.navigation.homeWrapper.IHomeWrapperScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 
@@ -53,11 +55,12 @@ class HomeWrapperScreen : IHomeWrapperScreen {
                 homeWrapperNavHost()
             }
             Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(1.dp).fillMaxWidth().background(AppTheme.Colors.surface))
             BottomNavigation(
-                elevation = 0.dp,
+                elevation = 30.dp,
                 modifier = Modifier.Companion.fillMaxWidth(),
-                backgroundColor = AppTheme.Colors.surface,
-                contentColor = AppTheme.Colors.onSurface,
+                backgroundColor = AppTheme.Colors.background,
+                contentColor = AppTheme.Colors.onBackground,
             ) {
                 bottomNavigationItems.forEach { bottomItem ->
                     val isTabSelected = {
