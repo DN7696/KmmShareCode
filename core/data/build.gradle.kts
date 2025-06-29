@@ -10,7 +10,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(projects.core.domain)
-            api(projects.composeAppGateway)
+            api(projects.core.appfirebase)
 
             api(projects.config)
             api(projects.core.resources)

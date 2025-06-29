@@ -31,7 +31,6 @@ dependencyResolutionManagement {
 includeBuild("plugins")
 
 include(":composeApp")
-include(":composeAppGateway")
 include(":config")
 
 include(":core:nativelib")
@@ -44,6 +43,7 @@ include(":core:resources")
 include(":core:appdesign")
 include(":core:navigation")
 include(":core:ads")
+include(":core:appfirebase")
 
 include(":feature:onboarding:presentation")
 include(":feature:onboarding:domain")

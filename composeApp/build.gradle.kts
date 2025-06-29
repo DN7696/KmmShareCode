@@ -9,19 +9,6 @@ plugins {
 
 kotlin {
     sourceSets {
-
-        androidMain.dependencies {
-            implementation(dependencies.platform(libs.firebase.android.bom))
-            implementation(libs.firebase.android.crashlytics.ktx)
-            implementation(libs.firebase.config.ktx)
-            implementation(libs.firebase.analytics.ktx)
-            implementation(libs.firebase.android.fcm)
-            implementation(libs.firebase.android.auth)
-            implementation(libs.firebase.android.google.auth)
-            implementation(libs.firebase.android.firestore)
-            implementation(libs.firebase.android.functions)
-        }
-
         commonMain.dependencies {
             // Limitation: Hiện tại cái này chưa đưa vào plugin được
             // Dòng viết ở đây nó = depend + generate Res behind the scene
@@ -32,8 +19,6 @@ kotlin {
             // THIẾU PHẦN GENERATE CODE -> chưa làm đc
             implementation(compose.components.resources)
 
-            implementation(projects.composeAppGateway)
-
             implementation(projects.core.nativelib)
             implementation(projects.core.network)
             implementation(projects.core.database)
@@ -43,6 +28,7 @@ kotlin {
             implementation(projects.core.appdesign)
             implementation(projects.core.navigation)
             implementation(projects.core.ads)
+            implementation(projects.core.appfirebase)
 
             api(projects.core.resources)
             implementation(projects.feature.auth.presentation)
@@ -88,31 +74,7 @@ kotlin {
         podfile = project.file("../iosApp/Podfile")
         framework {
             baseName = "composeApp"
-            isStatic = true
-        }
-
-        // Limitation: KMM pod plugin dang chua work với multiple mopdule
-        // nên việc tách 1 submodule :firebaseApp dùng riêng cho firebase pod này hiện k đc
-        // https://docs.google.com/document/d/11HlzmprW8ZQIkDcQ6AOiKxUTpSk9c9FUHvuIvkHcNHE/edit?tab=t.0#heading=h.7g9guqawci37
-        pod("FirebaseCore") {
-            version = "11.11.0"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-            moduleName = "FirebaseCore"
-        }
-        pod("FirebaseAuth") {
-            version = "11.11.0"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-            moduleName = "FirebaseAuth"
-        }
-        pod("FirebaseCrashlytics") {
-            version = "11.11.0"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-            moduleName = "FirebaseCrashlytics"
-        }
-        pod("FirebaseAnalytics") {
-            version = "11.11.0"
-            extraOpts += listOf("-compiler-option", "-fmodules")
-            moduleName = "FirebaseAnalytics"
+            isStatic = false
         }
     }
 }

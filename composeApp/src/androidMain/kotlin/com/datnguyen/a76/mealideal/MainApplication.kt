@@ -3,25 +3,20 @@ package com.datnguyen.a76.mealideal
 //import dev.gitlive.firebase.initialize
 
 import android.app.Application
-import com.datnguyen.a76.mealideal.composeappgateway.FbAnalyticsGateway
-import com.datnguyen.a76.mealideal.composeappgateway.FbAuthGateway
-import com.datnguyen.a76.mealideal.composeappgateway.FbCloudFuncGateway
-import com.datnguyen.a76.mealideal.composeappgateway.FbFireStoreGateway
-import com.datnguyen.a76.mealideal.composeappgateway.FbMessengerGateway
-import com.datnguyen.a76.mealideal.composeappgateway.FbRemoteConfigGateway
 import com.datnguyen.a76.mealideal.config.AppPublicConfig
+import com.datnguyen.a76.mealideal.core.appfirebase.FbAnalytics
+import com.datnguyen.a76.mealideal.core.appfirebase.FbAuth
+import com.datnguyen.a76.mealideal.core.appfirebase.FbCloudFunc
+import com.datnguyen.a76.mealideal.core.appfirebase.FbFireStore
+import com.datnguyen.a76.mealideal.core.appfirebase.FbMessenger
+import com.datnguyen.a76.mealideal.core.appfirebase.FbRemoteConfig
+import com.datnguyen.a76.mealideal.core.appfirebase.LoginGoogleView
 import com.datnguyen.a76.mealideal.core.data.localsetting.EncryptedSettingsFactory
 import com.datnguyen.a76.mealideal.core.data.localsetting.SettingsFactory
 import com.datnguyen.a76.mealideal.core.data.utils.MokoResByNativeCall
 import com.datnguyen.a76.mealideal.core.database.DatabaseDriver
 import com.datnguyen.a76.mealideal.core.navigation.MyViewModel
 import com.datnguyen.a76.mealideal.di.sharedPlatformKoinModules
-import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbAnalytics
-import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbAuth
-import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbFireStore
-import com.datnguyen.a76.mealideal.firebasefeature.AndroidFbMessenger
-import com.datnguyen.a76.mealideal.firebasefeature.FbAndroidCloudFunctions
-import com.datnguyen.a76.mealideal.firebasefeature.FbAndroidRemoteConfig
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.appcheck.FirebaseAppCheck
@@ -98,25 +93,28 @@ private val androidFlatFormDataLayerModule = module {
 }
 
 private val androidFlatFormFirebaseModule = module {
-    factory<FbRemoteConfigGateway> {
-        FbAndroidRemoteConfig()
+    factory<FbRemoteConfig> {
+        FbRemoteConfig()
     }
-    factory<FbMessengerGateway> {
-        AndroidFbMessenger()
+    factory<FbMessenger> {
+        FbMessenger()
     }
-    factory<FbAuthGateway> {
-        AndroidFbAuth()
+    factory<FbAuth> {
+        FbAuth()
     }
-    factory<FbAnalyticsGateway> {
-        AndroidFbAnalytics()
+    factory<FbAnalytics> {
+        FbAnalytics()
     }
-    factory<FbFireStoreGateway> {
-        AndroidFbFireStore()
+    factory<FbFireStore> {
+        FbFireStore()
     }
-    factory<FbCloudFuncGateway> {
-        FbAndroidCloudFunctions()
+    factory<FbCloudFunc> {
+        FbCloudFunc()
     }
 
+    factory<LoginGoogleView> {
+        LoginGoogleView()
+    }
     viewModel {
         MyViewModel()
     }

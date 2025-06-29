@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.Button
 import androidx.compose.material.CircularProgressIndicator
@@ -28,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key.Companion.R
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -39,24 +41,30 @@ import com.datnguyen.a76.mealideal.core.appdesign.extensions.extensions.clickabl
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.theme.AppTheme
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.PrimaryButton
 import com.datnguyen.a76.mealideal.core.appdesign.extensions.widgets.SimpleOutlinedTextField
+import com.datnguyen.a76.mealideal.core.appfirebase.LoginGoogleView
 import com.datnguyen.a76.mealideal.core.navigation.ScreenRouter
 import com.datnguyen.a76.mealideal.core.navigation.auth.ILoginScreen
 import com.datnguyen.a76.mealideal.core.resources.SharedRes
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthShareViewModel
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthState
 import com.datnguyen.a76.mealideal.feature.auth.presentation.AuthViewModel
+import dev.icerock.moko.resources.compose.painterResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 class LoginScreen : ILoginScreen {
+
     @Composable
     override fun getScreen(
         rootNavController: NavController
     ) {
         // Default scope == current composable
         val viewModel: AuthViewModel = koinViewModel()
+        val loginGoogleView: LoginGoogleView = koinInject()
 
         // Share scope = singleton in Auth Graph
-        val authGraphEntry = remember { rootNavController.getBackStackEntry(ScreenRouter.AuthFlowEntryRoute) }
+        val authGraphEntry =
+            remember { rootNavController.getBackStackEntry(ScreenRouter.AuthFlowEntryRoute) }
         val authViewModel = koinViewModel<AuthShareViewModel>(viewModelStoreOwner = authGraphEntry)
         // Ver hilt
 //        val authViewModel: AuthFlowViewModel = hiltViewModel(authGraphEntry)
@@ -114,7 +122,9 @@ class LoginScreen : ILoginScreen {
                 // Login Form
                 if (user == null) {
                     // Google Sign In
-                    LoginWithGoogleView(viewModel)
+                    loginGoogleView.LoginGoogleView {
+                        viewModel.signInWithGoogle(it)
+                    }
 
                     Spacer(modifier = Modifier.height(32.dp))
 
